@@ -1,0 +1,209 @@
+/* ==========================================================
+   DSSC Reserve - Student Dashboard shell (sidebar + top bar)
+   Design base: 1280 x 720
+   ========================================================== */
+
+.dashboard-root {
+    -fx-background-color: #F4F7FB;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    -fx-background-color: #112A46;
+}
+
+.brand-box {
+    -fx-padding: 22 24 30 24;
+}
+
+.brand-logo {
+    -fx-background-color: #1677FF;
+    -fx-background-radius: 10;
+    -fx-min-width: 40;
+    -fx-pref-width: 40;
+    -fx-max-width: 40;
+    -fx-min-height: 40;
+    -fx-pref-height: 40;
+    -fx-max-height: 40;
+}
+
+.brand-logo-text {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.brand-title {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #B9C7D9;
+    -fx-font-size: 12px;
+}
+
+.nav-menu {
+    -fx-padding: 0 12 0 12;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 8 8 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-radius: 0 8 8 0;
+    -fx-text-fill: #B9C7D9;
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 12;
+    -fx-padding: 0 0 0 14;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+}
+
+.nav-icon {
+    -fx-background-color: #A9B9CE;
+    -fx-background-radius: 4;
+    -fx-min-width: 16;
+    -fx-pref-width: 16;
+    -fx-max-width: 16;
+    -fx-min-height: 16;
+    -fx-pref-height: 16;
+    -fx-max-height: 16;
+}
+
+/* Active item - controller toggles the "nav-button-active" style class */
+.nav-button-active,
+.nav-button-active:hover {
+    -fx-background-color: #183B68;
+    -fx-border-color: transparent transparent transparent #1677FF;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.nav-button-active .nav-icon {
+    -fx-background-color: #1677FF;
+}
+
+.logout-box {
+    -fx-padding: 0 0 20 0;
+}
+
+.logout-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: #B9C7D9;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 30 10 30;
+    -fx-cursor: hand;
+}
+
+.logout-button:hover {
+    -fx-text-fill: white;
+}
+
+/* ---------- Top bar ---------- */
+.top-bar {
+    -fx-background-color: white;
+    -fx-padding: 0 30 0 30;
+}
+
+.page-title {
+    -fx-text-fill: #0F2A47;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.user-chip {
+    -fx-background-color: #F1F5FA;
+    -fx-background-radius: 19;
+    -fx-padding: 0 0 0 4;
+}
+
+.user-avatar {
+    -fx-background-color: #17365D;
+    -fx-background-radius: 15;
+    -fx-min-width: 30;
+    -fx-pref-width: 30;
+    -fx-max-width: 30;
+    -fx-min-height: 30;
+    -fx-pref-height: 30;
+    -fx-max-height: 30;
+}
+
+.user-avatar-text {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.user-info-text {
+    -fx-text-fill: #0F2A47;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.user-dash-text {
+    -fx-text-fill: #0F2A47;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+}
+
+.user-role-text {
+    -fx-text-fill: #0F2A47;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Dynamic content container ---------- */
+.content-area {
+    -fx-background-color: #F4F7FB;
+}
+
+/* Window buttons (Minimize, Fullscreen, Close) */
+.btn-minimize,
+.btn-fullscreen,
+.btn-close {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-text-fill: #5f7694;
+    -fx-font-size: 14px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.btn-minimize:hover,
+.btn-fullscreen:hover {
+    -fx-background-color: #eef2f8;
+    -fx-text-fill: #112a46;
+}
+
+.btn-close:hover {
+    -fx-background-color: #e5484d;
+    -fx-text-fill: white;
+}
+
+
+
+/* =========================================
+   RESERVATION SUCCESS OVERLAY LAYER
+   ========================================= */
+
+.success-overlay-layer {
+    -fx-background-color: transparent;
+    -fx-alignment: center;
+}

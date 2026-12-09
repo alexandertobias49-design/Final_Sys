@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- StackPane: layout that layers its children on top of each other; controller class com.dssc.controller.auth.admin.AdminDashboardController. -->
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.dssc.controller.auth.admin.AdminDashboardController">
+
+    <!-- BorderPane: container with top, bottom, left, right and center areas; CSS style "dashboard-root". -->
+    <BorderPane styleClass="dashboard-root"
+                stylesheets="@/com.dssc/css/admin/admin.css">
+
+        <!-- left: places a node in the left area of the BorderPane. -->
+        <left>
+            <!-- VBox: layout that stacks its children one under another; CSS style "sidebar". -->
+            <VBox maxWidth="220.0" minWidth="200.0" prefWidth="220.0" styleClass="sidebar">
+                <!-- children: lists the child nodes of this container. -->
+                <children>
+                    <!-- HBox: layout that lines its children up in one horizontal row; CSS style "brand-box". -->
+                    <HBox alignment="CENTER_LEFT" minHeight="72.0" spacing="12.0" styleClass="brand-box">
+                        <!-- children: lists the child nodes of this container. -->
+                        <children>
+                            <!-- StackPane: layout that layers its children on top of each other; CSS style "brand-logo". -->
+                            <StackPane styleClass="brand-logo">
+                                <!-- children: lists the child nodes of this container. -->
+                                <children>
+                                    <!-- Label: shows read only text; text "D"; CSS style "brand-logo-text". -->
+                                    <Label styleClass="brand-logo-text" text="D"/>
+                                </children>
+                            </StackPane>
+                            <!-- VBox: layout that stacks its children one under another. -->
+                            <VBox spacing="0.0">
+                                <!-- children: lists the child nodes of this container. -->
+                                <children>
+                                    <!-- Label: shows read only text; text "DSSC"; CSS style "brand-title". -->
+                                    <Label styleClass="brand-title" text="DSSC"/>
+                                    <!-- Label: shows read only text; text "Reserve"; CSS style "brand-subtitle". -->
+                                    <Label styleClass="brand-subtitle" text="Reserve"/>
+                                </children>
+                            </VBox>
+                        </children>
+                    </HBox>
+
+                    <!-- VBox: layout that stacks its children one under another; CSS style "nav-menu". -->
+                    <VBox spacing="6.0" styleClass="nav-menu">
+                        <!-- children: lists the child nodes of this container. -->
+                        <children>
+                            <!-- Button: clickable button that runs a handler; text "Dashboard"; controller field "dashboardButton". -->
+                            <Button fx:id="dashboardButton" maxWidth="1.7976931348623157E308"
+                                    minHeight="44.0" mnemonicParsing="false"
+                                    onAction="#handleDashboardNav" styleClass="nav-button" text="Dashboard">
+                                <!-- graphic: sets the icon node shown on the control. -->
+                                <graphic>
+                                    <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "nav-icon". -->
+                                    <Region styleClass="nav-icon"/>
+                                </graphic>
+                            </Button>
+                            <!-- Button: clickable button that runs a handler; text "Classrooms"; controller field "classroomButton". -->
+                            <Button fx:id="classroomButton" maxWidth="1.7976931348623157E308"
+                                    minHeight="44.0" mnemonicParsing="false"
+                                    onAction="#handleClassroomNav" styleClass="nav-button" text="Classrooms">
+                                <!-- graphic: sets the icon node shown on the control. -->
+                                <graphic>
+                                    <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "nav-icon". -->
+                                    <Region styleClass="nav-icon"/>
+                                </graphic>
+                            </Button>
+                            <!-- Button: clickable button that runs a handler; text "Equipment"; controller field "equipmentButton". -->
+                            <Button fx:id="equipmentButton" maxWidth="1.7976931348623157E308"
+                                    minHeight="44.0" mnemonicParsing="false"
+                                    onAction="#handleEquipmentNav" styleClass="nav-button" text="Equipment">
+                                <!-- graphic: sets the icon node shown on the control. -->
+                                <graphic>
+                                    <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "nav-icon". -->
+                                    <Region styleClass="nav-icon"/>
+                                </graphic>
+                            </Button>
+                            <!-- Button: clickable button that runs a handler; text "Reservations"; controller field "reservationButton". -->
+                            <Button fx:id="reservationButton" maxWidth="1.7976931348623157E308"
+                                    minHeight="44.0" mnemonicParsing="false"
+                                    onAction="#handleReservationNav" styleClass="nav-button" text="Reservations">
+                                <!-- graphic: sets the icon node shown on the control. -->
+                                <graphic>
+                                    <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "nav-icon". -->
+                                    <Region styleClass="nav-icon"/>
+                                </graphic>
+                            </Button>
+                            <!-- Button: clickable button that runs a handler; text "Users"; controller field "usersButton". -->
+                            <Button fx:id="usersButton" maxWidth="1.7976931348623157E308"
+                                    minHeight="44.0" mnemonicParsing="false"
+                                    onAction="#handleUsersNav" styleClass="nav-button" text="Users">
+                                <!-- graphic: sets the icon node shown on the control. -->
+                                <graphic>
+                                    <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "nav-icon". -->
+                                    <Region styleClass="nav-icon"/>
+                                </graphic>
+                            </Button>
+                        </children>
+                    </VBox>
+
+                    <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                    <Region VBox.vgrow="ALWAYS"/>
+
+                    <!-- VBox: layout that stacks its children one under another; CSS style "logout-box". -->
+                    <VBox styleClass="logout-box">
+                        <!-- children: lists the child nodes of this container. -->
+                        <children>
+                            <!-- Button: clickable button that runs a handler; text "Log out"; runs handleLogout() when used. -->
+                            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false"
+                                    onAction="#handleLogout" styleClass="logout-button" text="Log out"/>
+                        </children>
+                    </VBox>
+                </children>
+            </VBox>
+        </left>
+
+        <!-- center: places a node in the center area of the BorderPane. -->
+        <center>
+            <!-- VBox: layout that stacks its children one under another; CSS style "main-column". -->
+            <VBox styleClass="main-column">
+                <!-- children: lists the child nodes of this container. -->
+                <children>
+                    <!-- HBox: layout that lines its children up in one horizontal row; CSS style "top-bar". -->
+                    <HBox alignment="CENTER_LEFT" maxHeight="64.0" minHeight="64.0"
+                          styleClass="top-bar">
+                        <!-- children: lists the child nodes of this container. -->
+                        <children>
+                            <!-- Label: shows read only text; text "Admin Dashboard"; controller field "pageTitleLabel". -->
+                            <Label fx:id="pageTitleLabel" styleClass="page-title" text="Admin Dashboard"/>
+                            <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                            <Region HBox.hgrow="ALWAYS" minWidth="12.0"/>
+
+                            <!-- HBox: layout that lines its children up in one horizontal row; CSS style "user-chip". -->
+                            <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" spacing="10.0"
+                                  styleClass="user-chip">
+                                <!-- children: lists the child nodes of this container. -->
+                                <children>
+                                    <!-- StackPane: layout that layers its children on top of each other; CSS style "user-avatar". -->
+                                    <StackPane styleClass="user-avatar">
+                                        <!-- children: lists the child nodes of this container. -->
+                                        <children>
+                                            <!-- Label: shows read only text; text "A"; controller field "userInitialLabel". -->
+                                            <Label fx:id="userInitialLabel" styleClass="user-avatar-text"
+                                                   text="A"/>
+                                        </children>
+                                    </StackPane>
+                                    <!-- Label: shows read only text; text "Administrator"; controller field "userInfoLabel". -->
+                                    <Label fx:id="userInfoLabel" minWidth="0.0"
+                                           styleClass="user-info-text" text="Administrator"/>
+                                    <!-- Label: shows read only text; text "▪"; CSS style "user-chip-separator". -->
+                                    <Label styleClass="user-chip-separator" text="▪"/>
+                                    <!-- Label: shows read only text; text "Admin"; controller field "roleLabel". -->
+                                    <Label fx:id="roleLabel" minWidth="0.0"
+                                           styleClass="user-role-text" text="Admin"/>
+                                </children>
+                            </HBox>
+                            <!-- HBox: layout that lines its children up in one horizontal row. -->
+                            <HBox alignment="CENTER_RIGHT" spacing="4.0">
+                                <!-- HBox.margin: extra space around this child inside its HBox. -->
+                                <HBox.margin>
+                                    <!-- Insets: space amounts for top, right, bottom and left. -->
+                                    <Insets left="16.0"/>
+                                </HBox.margin>
+                                <!-- children: lists the child nodes of this container. -->
+                                <children>
+                                    <!-- Button: clickable button that runs a handler; text "—"; runs handleMinimize() when used. -->
+                                    <Button focusTraversable="false" minHeight="30.0" minWidth="34.0"
+                                            mnemonicParsing="false" onAction="#handleMinimize"
+                                            prefHeight="30.0" prefWidth="34.0" styleClass="btn-minimize"
+                                            text="—"/>
+                                    <!-- Button: clickable button that runs a handler; text "□"; runs handleFullscreen() when used. -->
+                                    <Button focusTraversable="false" minHeight="30.0" minWidth="34.0"
+                                            mnemonicParsing="false" onAction="#handleFullscreen"
+                                            prefHeight="30.0" prefWidth="34.0" styleClass="btn-fullscreen"
+                                            text="□"/>
+                                    <!-- Button: clickable button that runs a handler; text "✕"; runs handleClose() when used. -->
+                                    <Button focusTraversable="false" minHeight="30.0" minWidth="34.0"
+                                            mnemonicParsing="false" onAction="#handleClose"
+                                            prefHeight="30.0" prefWidth="34.0" styleClass="btn-close"
+                                            text="✕"/>
+                                </children>
+                            </HBox>
+                        </children>
+                    </HBox>
+
+                    <!-- StackPane: layout that layers its children on top of each other; controller field "contentArea"; CSS style "content-area". -->
+                    <StackPane fx:id="contentArea" minHeight="0.0" styleClass="content-area"
+                               VBox.vgrow="ALWAYS"/>
+                </children>
+            </VBox>
+        </center>
+    </BorderPane>
+</StackPane>

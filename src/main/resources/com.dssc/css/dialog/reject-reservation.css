@@ -1,0 +1,331 @@
+/* =========================================================
+   REJECT RESERVATION DIALOG
+   Visual style reference: modern reject confirmation modal
+   (red icon in a pale halo, centred title, detail card,
+   remarks box with counter, Go Back / Yes, Reject).
+   All colours are looked-up colours; change them in one place.
+   ========================================================= */
+
+.root,
+.reject-overlay {
+    -reject-scrim: rgba(11, 27, 48, 0.42);
+    -reject-surface: #FFFFFF;
+    -reject-panel: #F4F7FB;
+    -reject-title: #0F2A47;
+    -reject-muted: #6B7C93;
+    -reject-soft: #93A3B8;
+    -reject-border: #DCE5F1;
+    -reject-danger: #EF4444;
+    -reject-danger-hover: #DC2626;
+    -reject-danger-pressed: #B91C1C;
+    -reject-danger-halo: #FDE8E8;
+    -reject-accent: #1677FF;
+    -reject-accent-hover: #0F63D6;
+    -reject-accent-pressed: #0B54B8;
+    -reject-close: #94A3B8;
+    -reject-shadow: rgba(11, 27, 48, 0.26);
+    -reject-focus: rgba(22, 119, 255, 0.30);
+}
+
+/* =========================================
+   OVERLAY
+   ========================================= */
+
+.reject-overlay {
+    -fx-background-color: -reject-scrim;
+    -fx-alignment: center;
+    -fx-padding: 24;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+
+/* =========================================
+   CARD
+   ========================================= */
+
+.reject-card-container {
+    -fx-background-color: -reject-surface;
+    -fx-background-radius: 26;
+    -fx-effect: dropshadow(gaussian, -reject-shadow, 48, 0.0, 0, 18);
+}
+
+.reject-card {
+    -fx-background-color: transparent;
+    -fx-padding: 34 40 30 40;
+    -fx-spacing: 0;
+    -fx-alignment: TOP_CENTER;
+}
+
+/* =========================================
+   CLOSE
+   ========================================= */
+
+.reject-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 15;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.reject-close-button:hover {
+    -fx-background-color: -reject-panel;
+}
+
+.reject-close-button:pressed {
+    -fx-background-color: -reject-border;
+}
+
+.reject-close-icon {
+    -fx-stroke: -reject-close;
+    -fx-fill: transparent;
+}
+
+.reject-close-button:hover .reject-close-icon {
+    -fx-stroke: -reject-title;
+}
+
+/* =========================================
+   ICON
+   ========================================= */
+
+.reject-halo {
+    -fx-background-color: -reject-danger-halo;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 96;
+    -fx-pref-width: 96;
+    -fx-max-width: 96;
+    -fx-min-height: 96;
+    -fx-pref-height: 96;
+    -fx-max-height: 96;
+}
+
+.reject-icon {
+    -fx-background-color: -reject-danger;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 72;
+    -fx-pref-width: 72;
+    -fx-max-width: 72;
+    -fx-min-height: 72;
+    -fx-pref-height: 72;
+    -fx-max-height: 72;
+}
+
+.reject-icon-glyph {
+    -fx-text-fill: -reject-surface;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+/* =========================================
+   TEXT
+   ========================================= */
+
+.reject-title {
+    -fx-text-fill: -reject-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.reject-subtitle {
+    -fx-text-fill: -reject-muted;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-line-spacing: 3px;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+/* =========================================
+   DETAILS
+   ========================================= */
+
+.reject-details {
+    -fx-background-color: -reject-panel;
+    -fx-background-radius: 14;
+    -fx-padding: 18 20 18 20;
+    -fx-spacing: 10;
+}
+
+.reject-detail-row {
+    -fx-alignment: center-left;
+    -fx-min-height: 20;
+}
+
+.reject-detail-key {
+    -fx-text-fill: -reject-muted;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+.reject-detail-value {
+    -fx-text-fill: -reject-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: right;
+    -fx-alignment: center-right;
+}
+
+/* =========================================
+   REMARKS
+   ========================================= */
+
+.reject-remarks-header {
+    -fx-padding: 20 0 8 0;
+    -fx-alignment: center-left;
+}
+
+.reject-remarks-title {
+    -fx-text-fill: -reject-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+}
+
+.reject-remarks-optional {
+    -fx-text-fill: -reject-soft;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 12.5px;
+}
+
+.reject-input {
+    -fx-background-color: -reject-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: -reject-border;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 12;
+    -fx-padding: 10;
+    -fx-text-fill: -reject-title;
+    -fx-prompt-text-fill: -reject-soft;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-min-height: 96;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.reject-input:focused {
+    -fx-border-color: -reject-accent;
+    -fx-effect: dropshadow(gaussian, -reject-focus, 12, 0.0, 0, 0);
+}
+
+.reject-input .content {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+}
+
+.reject-input .scroll-pane,
+.reject-input .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Thin modern scrollbar inside the remarks box. */
+.reject-input .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+    -fx-padding: 0;
+}
+
+.reject-input .scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.reject-input .scroll-bar .thumb {
+    -fx-background-color: -reject-border;
+    -fx-background-radius: 8;
+    -fx-background-insets: 1;
+}
+
+.reject-input .scroll-bar .thumb:hover {
+    -fx-background-color: -reject-soft;
+}
+
+.reject-input .scroll-bar .increment-button,
+.reject-input .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+}
+
+.reject-input .scroll-bar .increment-arrow,
+.reject-input .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+.reject-counter {
+    -fx-text-fill: -reject-soft;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 11.5px;
+    -fx-alignment: center-right;
+    -fx-text-alignment: right;
+}
+
+/* =========================================
+   ACTIONS
+   ========================================= */
+
+.reject-actions {
+    -fx-padding: 18 0 0 0;
+    -fx-alignment: center;
+}
+
+.reject-secondary-button {
+    -fx-background-color: -reject-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -reject-accent;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-text-fill: -reject-accent;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-min-height: 52;
+    -fx-pref-height: 52;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.reject-secondary-button:hover {
+    -fx-background-color: #EEF5FF;
+    -fx-text-fill: -reject-accent-hover;
+}
+
+.reject-secondary-button:pressed {
+    -fx-background-color: #E2EDFF;
+    -fx-text-fill: -reject-accent-pressed;
+}
+
+.reject-danger-button {
+    -fx-background-color: -reject-danger;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent;
+    -fx-text-fill: -reject-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-min-height: 52;
+    -fx-pref-height: 52;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.reject-danger-button:hover {
+    -fx-background-color: -reject-danger-hover;
+}
+
+.reject-danger-button:pressed {
+    -fx-background-color: -reject-danger-pressed;
+}

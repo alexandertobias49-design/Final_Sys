@@ -1,0 +1,261 @@
+/* =========================================================
+   ADMIN CANCEL RESERVATION DIALOG
+   Visual style reference: modern warning modal (orange "!" in a
+   pale halo, centred white card, optional remarks box with
+   counter, full-width red confirm button, dimmed + blurred app).
+   All colours are looked-up colours; change them in .root only.
+   ========================================================= */
+
+.root,
+.admin-cancel-overlay {
+    -modal-scrim: rgba(11, 27, 48, 0.45);
+    -modal-surface: #FFFFFF;
+    -modal-title: #0F2A47;
+    -modal-message: #6B7C93;
+    -modal-soft: #93A3B8;
+    -modal-border: #DCE5F1;
+    -modal-warn: #F59E0B;
+    -modal-warn-halo: #FEF3C7;
+    -modal-danger: #E01E2B;
+    -modal-danger-hover: #C51724;
+    -modal-danger-pressed: #A8121D;
+    -modal-close: #94A3B8;
+    -modal-shadow: rgba(11, 27, 48, 0.28);
+    -modal-focus: rgba(224, 30, 43, 0.30);
+}
+
+/* =========================================
+   OVERLAY
+   ========================================= */
+
+.admin-cancel-overlay {
+    -fx-background-color: -modal-scrim;
+    -fx-alignment: center;
+    -fx-padding: 24;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+
+/* =========================================
+   CARD
+   ========================================= */
+
+.admin-cancel-card-container {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, -modal-shadow, 46, 0.0, 0, 18);
+}
+
+.admin-cancel-card {
+    -fx-background-color: -modal-surface;
+    -fx-background-radius: 26;
+    -fx-padding: 30 36 32 36;
+    -fx-spacing: 0;
+    -fx-alignment: top-center;
+}
+
+/* =========================================
+   WARNING ICON
+   ========================================= */
+
+.admin-cancel-halo {
+    -fx-background-color: -modal-warn-halo;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 88; -fx-pref-width: 88; -fx-max-width: 88;
+    -fx-min-height: 88; -fx-pref-height: 88; -fx-max-height: 88;
+}
+
+.admin-cancel-icon {
+    -fx-background-color: -modal-warn;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 64; -fx-pref-width: 64; -fx-max-width: 64;
+    -fx-min-height: 64; -fx-pref-height: 64; -fx-max-height: 64;
+}
+
+.admin-cancel-mark {
+    -fx-text-fill: -modal-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 4 0;
+}
+
+/* =========================================
+   TEXT
+   ========================================= */
+
+.admin-cancel-title {
+    -fx-text-fill: -modal-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.admin-cancel-message {
+    -fx-text-fill: -modal-message;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-line-spacing: 3px;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+/* =========================================
+   REMARKS
+   ========================================= */
+
+.admin-cancel-remarks-header {
+    -fx-alignment: center-left;
+}
+
+.admin-cancel-remarks-title {
+    -fx-text-fill: -modal-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+}
+
+.admin-cancel-remarks-optional {
+    -fx-text-fill: -modal-soft;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 12.5px;
+}
+
+.admin-cancel-input {
+    -fx-background-color: -modal-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: -modal-border;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 12;
+    -fx-padding: 10;
+    -fx-text-fill: -modal-title;
+    -fx-prompt-text-fill: -modal-soft;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-min-height: 92;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.admin-cancel-input:focused {
+    -fx-border-color: -modal-danger;
+    -fx-effect: dropshadow(gaussian, -modal-focus, 12, 0.0, 0, 0);
+}
+
+.admin-cancel-input .content {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+}
+
+.admin-cancel-input .scroll-pane,
+.admin-cancel-input .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Thin modern scrollbar inside the remarks box. */
+.admin-cancel-input .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+    -fx-padding: 0;
+}
+
+.admin-cancel-input .scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.admin-cancel-input .scroll-bar .thumb {
+    -fx-background-color: -modal-border;
+    -fx-background-radius: 8;
+    -fx-background-insets: 1;
+}
+
+.admin-cancel-input .scroll-bar .thumb:hover {
+    -fx-background-color: -modal-soft;
+}
+
+.admin-cancel-input .scroll-bar .increment-button,
+.admin-cancel-input .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+}
+
+.admin-cancel-input .scroll-bar .increment-arrow,
+.admin-cancel-input .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+.admin-cancel-counter {
+    -fx-text-fill: -modal-soft;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 11.5px;
+    -fx-alignment: center-right;
+    -fx-text-alignment: right;
+}
+
+/* =========================================
+   CONFIRM BUTTON
+   ========================================= */
+
+.admin-cancel-confirm-button {
+    -fx-background-color: -modal-danger;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: -modal-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-min-height: 50;
+    -fx-pref-height: 50;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.admin-cancel-confirm-button:hover {
+    -fx-background-color: -modal-danger-hover;
+}
+
+.admin-cancel-confirm-button:pressed {
+    -fx-background-color: -modal-danger-pressed;
+}
+
+/* =========================================
+   CLOSE
+   ========================================= */
+
+.admin-cancel-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 15;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.admin-cancel-close-button:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.admin-cancel-close-button:pressed {
+    -fx-background-color: -modal-border;
+}
+
+.admin-cancel-close-icon {
+    -fx-stroke: -modal-close;
+    -fx-fill: transparent;
+}
+
+.admin-cancel-close-button:hover .admin-cancel-close-icon {
+    -fx-stroke: -modal-title;
+}

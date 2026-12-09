@@ -1,0 +1,243 @@
+
+/* ==========================================================
+   DSSC Reserve - Dashboard page
+   Design base: 1280 x 720
+   ========================================================== */
+
+.page-scroll {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.page-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.page-root {
+    -fx-padding: 18 30 30 30;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary,
+.btn-outline {
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+    -fx-padding: 0 6 0 6;
+    -fx-cursor: hand;
+}
+
+.btn-primary {
+    -fx-background-color: #1677FF;
+    -fx-text-fill: white;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #0F63DB;
+}
+
+.btn-outline {
+    -fx-background-color: white;
+    -fx-border-color: #1677FF;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-text-fill: #1677FF;
+}
+
+.btn-outline:hover {
+    -fx-background-color: #EEF5FF;
+}
+
+/* ---------- Status pills ---------- */
+.status-pill {
+    -fx-alignment: CENTER;
+    -fx-min-width: 86;
+    -fx-pref-width: 86;
+    -fx-max-width: 86;
+    -fx-min-height: 24;
+    -fx-pref-height: 24;
+    -fx-background-radius: 12;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.status-pending,
+.status-lowstock {
+    -fx-background-color: #FEF0C7;
+    -fx-text-fill: #B45309;
+}
+
+.status-approved,
+.status-available {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #15803D;
+}
+
+.status-rejected,
+.status-unavailable {
+    -fx-background-color: #FEE2E2;
+    -fx-text-fill: #B91C1C;
+}
+
+/* ---------- Cards ---------- */
+.section-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(16, 42, 71, 0.10), 14, 0, 0, 3);
+}
+
+.section-title {
+    -fx-text-fill: #0F2A47;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Welcome ---------- */
+.welcome-title {
+    -fx-text-fill: #0F2A47;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.welcome-subtitle {
+    -fx-text-fill: #5E7A99;
+    -fx-font-size: 13px;
+}
+
+/* ---------- Stat icon colors ---------- */
+.stat-icon-purple {
+    -fx-background-color: #8B5CF6;
+}
+
+.stat-icon-red {
+    -fx-background-color: #EF4444;
+}
+
+/* ---------- Stat cards ---------- */
+.stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-padding: 0 16 0 16;
+    -fx-effect: dropshadow(gaussian, rgba(16, 42, 71, 0.10), 14, 0, 0, 3);
+}
+
+.stat-icon {
+    -fx-background-radius: 12;
+    -fx-min-width: 44;
+    -fx-pref-width: 44;
+    -fx-max-width: 44;
+    -fx-min-height: 44;
+    -fx-pref-height: 44;
+    -fx-max-height: 44;
+}
+
+.stat-icon-blue {
+    -fx-background-color: #1677FF;
+}
+
+.stat-icon-navy {
+    -fx-background-color: #17365D;
+}
+
+.stat-icon-orange {
+    -fx-background-color: #F59E0B;
+}
+
+.stat-icon-green {
+    -fx-background-color: #22C55E;
+}
+
+/* Rejected reservations: darker red than Reserved Equipment. */
+.stat-icon-dark-red {
+    -fx-background-color: #B91C1C;
+}
+
+.stat-value {
+    -fx-text-fill: #0F2A47;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.stat-label {
+    -fx-text-fill: #5E7A99;
+    -fx-font-size: 12px;
+}
+
+/* ---------- Quick actions card ---------- */
+.quick-actions-card {
+    -fx-padding: 16 22 14 22;
+}
+
+/* ---------- Quick Actions: Normal State ---------- */
+.quick-actions-card .btn-primary,
+.quick-actions-card .btn-outline {
+    -fx-background-color: white;
+    -fx-text-fill: #1677FF;
+    -fx-border-color: #1677FF;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-cursor: hand;
+}
+
+/* ---------- Quick Actions: Hover State ---------- */
+.quick-actions-card .btn-primary:hover,
+.quick-actions-card .btn-outline:hover {
+    -fx-background-color: #1677FF;
+    -fx-text-fill: white;
+    -fx-border-color: #1677FF;
+}
+
+/* ---------- Quick Actions: Pressed State ---------- */
+.quick-actions-card .btn-primary:pressed,
+.quick-actions-card .btn-outline:pressed {
+    -fx-background-color: #0F63DB;
+    -fx-text-fill: white;
+    -fx-border-color: #0F63DB;
+}
+
+/* ---------- Recent reservations ---------- */
+.recent-card {
+    -fx-padding: 17 22 29 22;
+}
+
+.recent-title {
+    -fx-padding: 0 0 13 0;
+}
+
+/* ---------- Table header ---------- */
+.table-header {
+    -fx-background-color: #F4F7FB;
+    -fx-background-radius: 8;
+}
+
+.table-header-text {
+    -fx-text-fill: #5E7A99;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 0 16;
+}
+
+/* ---------- Table rows ---------- */
+.table-row-box {
+    -fx-border-color: transparent transparent #DDE5EE transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.cell-text {
+    -fx-text-fill: #0F2A47;
+    -fx-font-size: 13px;
+    -fx-padding: 0 0 0 16;
+}
+
+.cell-text-bold {
+    -fx-font-weight: bold;
+}

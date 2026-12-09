@@ -1,0 +1,37 @@
+target/
+out/
+build/
+*.class
+*.jar
+
+### Secrets and local runtime data ###
+.env
+.env.local
+DSSCReserve/
+images/classrooms/
+images/equipment/
+
+### IntelliJ IDEA ###
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/libraries/
+*.iws
+*.iml
+*.ipr
+
+### Eclipse / NetBeans / VS Code ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+.vscode/
+.DS_Store

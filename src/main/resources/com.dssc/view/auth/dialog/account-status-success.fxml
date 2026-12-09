@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- StackPane: layout that layers its children on top of each other; controller class com.dssc.controller.auth.admin.AccountStatusSuccessDialogController; CSS style "account-status-success-overlay". -->
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.dssc.controller.auth.admin.AccountStatusSuccessDialogController"
+           styleClass="account-status-success-overlay"
+           stylesheets="@../../../css/dialog/account-status-success.css">
+
+    <!-- children: lists the child nodes of this container. -->
+    <children>
+
+        <!-- StackPane: layout that layers its children on top of each other; CSS style "account-status-success-card-container". -->
+        <StackPane maxHeight="-Infinity"
+                   maxWidth="400.0"
+                   styleClass="account-status-success-card-container"
+                   StackPane.alignment="CENTER">
+
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+
+                <!-- VBox: layout that stacks its children one under another; CSS style "account-status-success-card". -->
+                <VBox alignment="TOP_CENTER"
+                      maxHeight="-Infinity"
+                      maxWidth="400.0"
+                      styleClass="account-status-success-card">
+
+                    <!-- children: lists the child nodes of this container. -->
+                    <children>
+
+                        <!-- StackPane: layout that layers its children on top of each other; CSS style "account-status-success-halo". -->
+                        <StackPane styleClass="account-status-success-halo">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- StackPane: layout that layers its children on top of each other; CSS style "account-status-success-icon". -->
+                                <StackPane styleClass="account-status-success-icon">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "✓"; CSS style "account-status-success-check". -->
+                                        <Label text="✓"
+                                               styleClass="account-status-success-check"/>
+                                    </children>
+                                </StackPane>
+                            </children>
+                        </StackPane>
+
+                        <!-- Label: shows read only text; text "Account Status Updated"; CSS style "account-status-success-title". -->
+                        <Label text="Account Status Updated"
+                               wrapText="true"
+                               maxWidth="Infinity"
+                               styleClass="account-status-success-title">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
+                            <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
+                                <Insets top="18.0"/>
+                            </VBox.margin>
+                        </Label>
+
+                        <!-- Label: shows read only text; text "The account status has been u..."; controller field "messageLabel". -->
+                        <Label fx:id="messageLabel"
+                               text="The account status has been updated."
+                               wrapText="true"
+                               maxWidth="Infinity"
+                               styleClass="account-status-success-message">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
+                            <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
+                                <Insets top="8.0"/>
+                            </VBox.margin>
+                        </Label>
+
+                        <!-- Button: clickable button that runs a handler; text "OK"; runs handleOk() when used. -->
+                        <Button text="OK"
+                                minWidth="150.0"
+                                prefWidth="150.0"
+                                styleClass="account-status-success-ok-button"
+                                onAction="#handleOk">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
+                            <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
+                                <Insets top="26.0"/>
+                            </VBox.margin>
+                        </Button>
+
+                    </children>
+                </VBox>
+
+                <!-- Button: clickable button that runs a handler; runs handleOk() when used; CSS style "account-status-success-close-button". -->
+                <Button focusTraversable="false"
+                        minWidth="30.0"
+                        minHeight="30.0"
+                        prefWidth="30.0"
+                        prefHeight="30.0"
+                        maxWidth="30.0"
+                        maxHeight="30.0"
+                        styleClass="account-status-success-close-button"
+                        onAction="#handleOk"
+                        StackPane.alignment="TOP_RIGHT">
+                    <!-- graphic: sets the icon node shown on the control. -->
+                    <graphic>
+                        <!-- SVGPath: vector icon drawn from path commands; CSS style "account-status-success-close-icon". -->
+                        <SVGPath content="M0,0 L11,11 M11,0 L0,11"
+                                 fill="TRANSPARENT"
+                                 strokeLineCap="ROUND"
+                                 strokeWidth="1.8"
+                                 styleClass="account-status-success-close-icon"/>
+                    </graphic>
+                    <!-- StackPane.margin: extra space around this child inside its StackPane. -->
+                    <StackPane.margin>
+                        <!-- Insets: space amounts for top, right, bottom and left. -->
+                        <Insets top="14.0" right="14.0"/>
+                    </StackPane.margin>
+                </Button>
+
+            </children>
+        </StackPane>
+
+    </children>
+</StackPane>

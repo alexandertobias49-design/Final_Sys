@@ -1,0 +1,202 @@
+/* =========================================
+   CLASSROOM DETAILS - PAGE
+   ========================================= */
+
+.details-scroll {
+    -fx-background-color: #f3f6fb;
+    -fx-background: #f3f6fb;
+    -fx-border-color: transparent;
+}
+
+.details-scroll > .viewport {
+    -fx-background-color: #f3f6fb;
+}
+
+.details-page {
+    -fx-background-color: #f3f6fb;
+    -fx-padding: 28px;
+}
+
+/* =========================================
+   PAGE TITLE
+   ========================================= */
+
+.page-heading {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17324f;
+}
+
+.page-subheading {
+    -fx-font-size: 13px;
+    -fx-text-fill: #71839a;
+}
+
+/* =========================================
+   MAIN DETAILS CARD
+   ========================================= */
+
+.details-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-border-color: #e5ebf3;
+    -fx-border-radius: 16px;
+    -fx-padding: 26px;
+}
+
+/* =========================================
+   IMAGE SECTION
+   ========================================= */
+
+.gallery-section {
+    -fx-background-color: transparent;
+}
+
+.image-placeholder {
+    -fx-background-color: #f1f4f8;
+    -fx-background-radius: 12px;
+    -fx-border-color: #dce4ee;
+    -fx-border-radius: 12px;
+    -fx-border-style: dashed;
+    -fx-alignment: center;
+}
+
+.no-image-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #8a96a8;
+    -fx-font-weight: bold;
+}
+
+/* =========================================
+   CLASSROOM INFORMATION
+   ========================================= */
+
+.classroom-information {
+    -fx-background-color: transparent;
+}
+
+.classroom-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17324f;
+}
+
+.classroom-meta {
+    -fx-font-size: 13px;
+    -fx-text-fill: #71839a;
+}
+
+.section-heading {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17324f;
+}
+
+/* =========================================
+   STATUS BADGE
+   ========================================= */
+
+.status-badge {
+    -fx-background-color: #e8f7ee;
+    -fx-text-fill: #24834a;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 13px;
+    -fx-background-radius: 20px;
+}
+
+/* =========================================
+   DESCRIPTION
+   ========================================= */
+
+.description-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: #586d84;
+    -fx-line-spacing: 4px;
+}
+
+/* =========================================
+   CAPACITY AND LOCATION
+   ========================================= */
+
+.information-boxes {
+    -fx-background-color: transparent;
+}
+
+.information-box {
+    -fx-background-color: #f5f8fc;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e5ebf3;
+    -fx-border-radius: 12px;
+    -fx-padding: 16px;
+}
+
+.information-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #71839a;
+}
+
+.information-value {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17324f;
+}
+
+
+
+/* =========================================
+   SELECT CLASSROOM BUTTON
+   Function intentionally disabled for now
+   ========================================= */
+
+.select-button {
+    -fx-background-color: #1a73ff;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-padding: 13px 18px;
+    -fx-cursor: hand;
+}
+
+.select-button:hover {
+    -fx-background-color: #0f62df;
+}
+
+.select-button:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+
+/* =========================================
+   BACK BUTTON
+   ========================================= */
+
+.back-button {
+    -fx-background-color: white;
+    -fx-text-fill: #17324f;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-border-color: #dce4ee;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 13px 18px;
+    -fx-cursor: hand;
+}
+
+.back-button:hover {
+    -fx-background-color: #f1f5fa;
+    -fx-border-color: #c4d2e2;
+}
+
+/* Available / Active */
+.status-available {
+    -fx-background-color: #e8f7ee;
+    -fx-text-fill: #24834a;
+}
+
+/* Not Available / Inactive */
+.status-unavailable {
+    -fx-background-color: #fdecec;
+    -fx-text-fill: #c43d3d;
+}

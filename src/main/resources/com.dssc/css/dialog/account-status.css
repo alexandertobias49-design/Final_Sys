@@ -1,0 +1,240 @@
+/* =========================================================
+   ACCOUNT STATUS DIALOG
+   Visual style reference: modern deactivate confirmation modal
+   (amber warning icon in a pale halo, centred title and message,
+   Cancel outline / Deactivate red button).
+   All colours are looked-up colours; change them in one place.
+   ========================================================= */
+
+.root,
+.account-status-overlay {
+    -account-scrim: rgba(11, 27, 48, 0.45);
+    -account-surface: #FFFFFF;
+    -account-title: #0F2A47;
+    -account-muted: #6B7C93;
+    -account-border: #D5DEE9;
+    -account-warning: #F59E0B;
+    -account-warning-halo: #FEF3D7;
+    -account-danger: #EF4444;
+    -account-danger-hover: #DC2626;
+    -account-danger-pressed: #B91C1C;
+    -account-green: #22C55E;
+    -account-green-hover: #16A34A;
+    -account-green-pressed: #15803D;
+    -account-green-halo: #E7F8EE;
+    -account-close: #94A3B8;
+    -account-panel: #F4F7FB;
+    -account-shadow: rgba(11, 27, 48, 0.26);
+    -account-focus: rgba(22, 119, 255, 0.30);
+}
+
+/* =========================================
+   OVERLAY
+   ========================================= */
+
+.account-status-overlay {
+    -fx-background-color: -account-scrim;
+    -fx-alignment: center;
+    -fx-padding: 24;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+
+/* =========================================
+   CARD
+   ========================================= */
+
+.account-status-card-container {
+    -fx-background-color: -account-surface;
+    -fx-background-radius: 24;
+    -fx-effect: dropshadow(gaussian, -account-shadow, 46, 0.0, 0, 18);
+}
+
+.account-status-card {
+    -fx-background-color: transparent;
+    -fx-padding: 44 40 34 40;
+    -fx-spacing: 0;
+    -fx-alignment: top-center;
+}
+
+/* =========================================
+   CLOSE
+   ========================================= */
+
+.account-status-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 15;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.account-status-close-button:hover {
+    -fx-background-color: -account-panel;
+}
+
+.account-status-close-button:pressed {
+    -fx-background-color: -account-border;
+}
+
+.account-status-close-icon {
+    -fx-stroke: -account-close;
+    -fx-fill: transparent;
+}
+
+.account-status-close-button:hover .account-status-close-icon {
+    -fx-stroke: -account-title;
+}
+
+/* =========================================
+   ICON
+   ========================================= */
+
+.account-status-halo,
+.account-status-green-halo {
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 72; -fx-pref-width: 72; -fx-max-width: 72;
+    -fx-min-height: 72; -fx-pref-height: 72; -fx-max-height: 72;
+}
+
+.account-status-halo {
+    -fx-background-color: -account-warning-halo;
+}
+
+.account-status-green-halo {
+    -fx-background-color: -account-green-halo;
+}
+
+.account-status-icon,
+.account-status-green-icon {
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 54; -fx-pref-width: 54; -fx-max-width: 54;
+    -fx-min-height: 54; -fx-pref-height: 54; -fx-max-height: 54;
+}
+
+.account-status-icon {
+    -fx-background-color: -account-warning;
+}
+
+.account-status-green-icon {
+    -fx-background-color: -account-green;
+}
+
+.account-status-icon-glyph {
+    -fx-text-fill: -account-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 4 0;
+}
+
+/* =========================================
+   TEXT
+   ========================================= */
+
+.account-status-title {
+    -fx-text-fill: -account-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.account-status-message {
+    -fx-text-fill: -account-muted;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-line-spacing: 3px;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+/* =========================================
+   ACTIONS
+   ========================================= */
+
+.account-status-actions {
+    -fx-padding: 36 0 0 0;
+    -fx-alignment: center;
+}
+
+.account-status-secondary-button {
+    -fx-background-color: -account-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -account-border;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-text-fill: -account-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-min-height: 52;
+    -fx-pref-height: 52;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.account-status-secondary-button:hover {
+    -fx-background-color: -account-panel;
+}
+
+.account-status-secondary-button:pressed {
+    -fx-background-color: -account-border;
+}
+
+.account-status-danger-button {
+    -fx-background-color: -account-danger;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent;
+    -fx-text-fill: -account-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-min-height: 52;
+    -fx-pref-height: 52;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.account-status-danger-button:hover {
+    -fx-background-color: -account-danger-hover;
+}
+
+.account-status-danger-button:pressed {
+    -fx-background-color: -account-danger-pressed;
+}
+
+.account-status-green-button {
+    -fx-background-color: -account-green;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent;
+    -fx-text-fill: -account-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-min-height: 52;
+    -fx-pref-height: 52;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.account-status-green-button:hover {
+    -fx-background-color: -account-green-hover;
+}
+
+.account-status-green-button:pressed {
+    -fx-background-color: -account-green-pressed;
+}
+
+.account-status-danger-button:focused,
+.account-status-green-button:focused,
+.account-status-secondary-button:focused {
+    -fx-effect: dropshadow(gaussian, -account-focus, 12, 0.0, 0, 0);
+}

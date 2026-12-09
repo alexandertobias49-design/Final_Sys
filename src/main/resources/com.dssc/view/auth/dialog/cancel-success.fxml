@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- StackPane: layout that layers its children on top of each other; controller class com.dssc.controller.auth.student.CancelSuccessDialogController; CSS style "cancel-success-overlay". -->
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.dssc.controller.auth.student.CancelSuccessDialogController"
+           styleClass="cancel-success-overlay"
+           stylesheets="@../../../css/dialog/cancel-success.css">
+
+    <!-- children: lists the child nodes of this container. -->
+    <children>
+
+        <!-- StackPane: layout that layers its children on top of each other; CSS style "cancel-success-card-container". -->
+        <StackPane maxHeight="-Infinity"
+                   maxWidth="520.0"
+                   styleClass="cancel-success-card-container"
+                   StackPane.alignment="CENTER">
+
+            <!-- VBox: layout that stacks its children one under another; CSS style "cancel-success-card". -->
+            <VBox alignment="TOP_CENTER"
+                  maxHeight="-Infinity"
+                  maxWidth="520.0"
+                  styleClass="cancel-success-card">
+
+                <!-- StackPane: layout that layers its children on top of each other; CSS style "cancel-success-halo". -->
+                <StackPane styleClass="cancel-success-halo">
+
+                    <!-- children: lists the child nodes of this container. -->
+                    <children>
+                        <!-- StackPane: layout that layers its children on top of each other; CSS style "cancel-success-icon". -->
+                        <StackPane styleClass="cancel-success-icon">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- Label: shows read only text; text "✓"; CSS style "cancel-success-check". -->
+                                <Label text="✓"
+                                       styleClass="cancel-success-check"/>
+                            </children>
+                        </StackPane>
+                    </children>
+
+                    <!-- VBox.margin: extra space around this child inside its VBox. -->
+                    <VBox.margin>
+                        <!-- Insets: space amounts for top, right, bottom and left. -->
+                        <Insets bottom="26.0"/>
+                    </VBox.margin>
+                </StackPane>
+
+                <!-- Label: shows read only text; text "Reservation Cancelled"; CSS style "cancel-success-title". -->
+                <Label text="Reservation Cancelled"
+                       wrapText="true"
+                       maxWidth="Infinity"
+                       styleClass="cancel-success-title"/>
+
+                <!-- Label: shows read only text; text "Your reservation has been can..."; controller field "messageLabel". -->
+                <Label fx:id="messageLabel"
+                       text="Your reservation has been cancelled successfully."
+                       wrapText="true"
+                       maxWidth="Infinity"
+                       styleClass="cancel-success-message">
+                    <!-- VBox.margin: extra space around this child inside its VBox. -->
+                    <VBox.margin>
+                        <!-- Insets: space amounts for top, right, bottom and left. -->
+                        <Insets top="10.0"/>
+                    </VBox.margin>
+                </Label>
+
+                <!-- Button: clickable button that runs a handler; text "OK"; runs handleOk() when used. -->
+                <Button text="OK"
+                        maxWidth="Infinity"
+                        styleClass="cancel-success-ok-button"
+                        onAction="#handleOk">
+                    <!-- VBox.margin: extra space around this child inside its VBox. -->
+                    <VBox.margin>
+                        <!-- Insets: space amounts for top, right, bottom and left. -->
+                        <Insets top="34.0"/>
+                    </VBox.margin>
+                </Button>
+
+            </VBox>
+
+            <!-- Button: clickable button that runs a handler; runs handleOk() when used; CSS style "cancel-success-close-button". -->
+            <Button focusTraversable="false"
+                    minWidth="30.0"
+                    minHeight="30.0"
+                    prefWidth="30.0"
+                    prefHeight="30.0"
+                    maxWidth="30.0"
+                    maxHeight="30.0"
+                    styleClass="cancel-success-close-button"
+                    onAction="#handleOk"
+                    StackPane.alignment="TOP_RIGHT">
+                <!-- graphic: sets the icon node shown on the control. -->
+                <graphic>
+                    <!-- SVGPath: vector icon drawn from path commands; CSS style "cancel-success-close-icon". -->
+                    <SVGPath content="M0,0 L11,11 M11,0 L0,11"
+                             fill="TRANSPARENT"
+                             strokeLineCap="ROUND"
+                             strokeWidth="1.8"
+                             styleClass="cancel-success-close-icon"/>
+                </graphic>
+                <!-- StackPane.margin: extra space around this child inside its StackPane. -->
+                <StackPane.margin>
+                    <!-- Insets: space amounts for top, right, bottom and left. -->
+                    <Insets top="14.0" right="14.0"/>
+                </StackPane.margin>
+            </Button>
+
+        </StackPane>
+
+    </children>
+</StackPane>

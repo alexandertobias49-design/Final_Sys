@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- StackPane: layout that layers its children on top of each other; controller class com.dssc.controller.auth.admin.AccountStatusDialogController; CSS style "account-status-overlay". -->
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.dssc.controller.auth.admin.AccountStatusDialogController"
+           styleClass="account-status-overlay"
+           stylesheets="@../../../css/dialog/account-status.css">
+
+    <!-- children: lists the child nodes of this container. -->
+    <children>
+
+        <!-- StackPane: layout that layers its children on top of each other; CSS style "account-status-card-container". -->
+        <StackPane maxHeight="-Infinity"
+                   maxWidth="470.0"
+                   styleClass="account-status-card-container"
+                   StackPane.alignment="CENTER">
+
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+
+                <!-- VBox: layout that stacks its children one under another; CSS style "account-status-card". -->
+                <VBox alignment="TOP_CENTER"
+                      maxHeight="-Infinity"
+                      maxWidth="470.0"
+                      styleClass="account-status-card">
+
+                    <!-- children: lists the child nodes of this container. -->
+                    <children>
+
+                        <!-- StackPane: layout that layers its children on top of each other; controller field "iconHalo"; CSS style "account-status-halo". -->
+                        <StackPane fx:id="iconHalo" styleClass="account-status-halo">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- StackPane: layout that layers its children on top of each other; controller field "iconCircle"; CSS style "account-status-icon". -->
+                                <StackPane fx:id="iconCircle" styleClass="account-status-icon">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "!"; controller field "iconGlyph". -->
+                                        <Label fx:id="iconGlyph"
+                                               text="!"
+                                               styleClass="account-status-icon-glyph"/>
+                                    </children>
+                                </StackPane>
+                            </children>
+                        </StackPane>
+
+                        <!-- Label: shows read only text; text "Deactivate Account?"; controller field "titleLabel". -->
+                        <Label fx:id="titleLabel"
+                               text="Deactivate Account?"
+                               wrapText="true"
+                               maxWidth="Infinity"
+                               styleClass="account-status-title">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
+                            <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
+                                <Insets top="20.0"/>
+                            </VBox.margin>
+                        </Label>
+
+                        <!-- Label: shows read only text; text "Are you sure you want to deac..."; controller field "messageLabel". -->
+                        <Label fx:id="messageLabel"
+                               text="Are you sure you want to deactivate this account?"
+                               wrapText="true"
+                               maxWidth="390.0"
+                               styleClass="account-status-message">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
+                            <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
+                                <Insets top="10.0"/>
+                            </VBox.margin>
+                        </Label>
+
+                        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "account-status-actions". -->
+                        <HBox spacing="13.0" styleClass="account-status-actions">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+
+                                <!-- Button: clickable button that runs a handler; text "Cancel"; runs handleCancel() when used. -->
+                                <Button text="Cancel"
+                                        mnemonicParsing="false"
+                                        minWidth="0.0"
+                                        prefWidth="0.0"
+                                        maxWidth="1.7976931348623157E308"
+                                        HBox.hgrow="ALWAYS"
+                                        onAction="#handleCancel"
+                                        styleClass="account-status-secondary-button"/>
+
+                                <!-- Button: clickable button that runs a handler; text "Deactivate"; controller field "confirmButton". -->
+                                <Button fx:id="confirmButton"
+                                        text="Deactivate"
+                                        mnemonicParsing="false"
+                                        minWidth="0.0"
+                                        prefWidth="0.0"
+                                        maxWidth="1.7976931348623157E308"
+                                        HBox.hgrow="ALWAYS"
+                                        onAction="#handleConfirm"
+                                        styleClass="account-status-danger-button"/>
+
+                            </children>
+                        </HBox>
+
+                    </children>
+                </VBox>
+
+                <!-- Button: clickable button that runs a handler; runs handleCancel() when used; CSS style "account-status-close-button". -->
+                <Button focusTraversable="false"
+                        minWidth="30.0"
+                        minHeight="30.0"
+                        prefWidth="30.0"
+                        prefHeight="30.0"
+                        maxWidth="30.0"
+                        maxHeight="30.0"
+                        styleClass="account-status-close-button"
+                        onAction="#handleCancel"
+                        StackPane.alignment="TOP_RIGHT">
+                    <!-- graphic: sets the icon node shown on the control. -->
+                    <graphic>
+                        <!-- SVGPath: vector icon drawn from path commands; CSS style "account-status-close-icon". -->
+                        <SVGPath content="M0,0 L11,11 M11,0 L0,11"
+                                 fill="TRANSPARENT"
+                                 strokeLineCap="ROUND"
+                                 strokeWidth="1.8"
+                                 styleClass="account-status-close-icon"/>
+                    </graphic>
+                    <!-- StackPane.margin: extra space around this child inside its StackPane. -->
+                    <StackPane.margin>
+                        <!-- Insets: space amounts for top, right, bottom and left. -->
+                        <Insets top="14.0" right="14.0"/>
+                    </StackPane.margin>
+                </Button>
+
+            </children>
+        </StackPane>
+
+    </children>
+</StackPane>

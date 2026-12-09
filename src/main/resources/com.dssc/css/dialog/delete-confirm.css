@@ -1,0 +1,200 @@
+/* =========================================================
+   DELETE CONFIRMATION DIALOG
+   Visual style reference: modern destructive modal (red trash
+   icon in a pale halo, centred title, Cancel + red Delete,
+   dimmed + blurred app).
+   All colours are looked-up colours; change them in .root only.
+   ========================================================= */
+
+.root,
+.delete-confirm-overlay {
+    -modal-scrim: rgba(11, 27, 48, 0.45);
+    -modal-surface: #FFFFFF;
+    -modal-title: #0F2A47;
+    -modal-message: #6B7C93;
+    -modal-danger: #EF4444;
+    -modal-danger-hover: #DC2626;
+    -modal-danger-pressed: #B91C1C;
+    -modal-danger-halo: #FDE8E8;
+    -modal-accent: #1677FF;
+    -modal-secondary-hover: #EEF5FF;
+    -modal-border: #DCE5F1;
+    -modal-close: #94A3B8;
+    -modal-shadow: rgba(11, 27, 48, 0.28);
+    -modal-focus: rgba(239, 68, 68, 0.35);
+}
+
+/* =========================================
+   OVERLAY
+   ========================================= */
+
+.delete-confirm-overlay {
+    -fx-background-color: -modal-scrim;
+    -fx-alignment: center;
+    -fx-padding: 24;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+
+/* =========================================
+   CARD
+   ========================================= */
+
+.delete-confirm-card-container {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, -modal-shadow, 46, 0.0, 0, 18);
+}
+
+.delete-confirm-card {
+    -fx-background-color: -modal-surface;
+    -fx-background-radius: 26;
+    -fx-padding: 40 44 38 44;
+    -fx-spacing: 0;
+    -fx-alignment: top-center;
+}
+
+/* =========================================
+   DANGER ICON
+   ========================================= */
+
+.delete-confirm-halo {
+    -fx-background-color: -modal-danger-halo;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 84; -fx-pref-width: 84; -fx-max-width: 84;
+    -fx-min-height: 84; -fx-pref-height: 84; -fx-max-height: 84;
+}
+
+.delete-confirm-icon {
+    -fx-background-color: -modal-danger;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 60; -fx-pref-width: 60; -fx-max-width: 60;
+    -fx-min-height: 60; -fx-pref-height: 60; -fx-max-height: 60;
+}
+
+.delete-confirm-glyph {
+    -fx-stroke: -modal-surface;
+    -fx-fill: transparent;
+    -fx-scale-x: 1.55;
+    -fx-scale-y: 1.55;
+}
+
+/* =========================================
+   TEXT
+   ========================================= */
+
+.delete-confirm-title {
+    -fx-text-fill: -modal-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.delete-confirm-message {
+    -fx-text-fill: -modal-message;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-line-spacing: 3px;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+/* =========================================
+   ACTIONS
+   ========================================= */
+
+.delete-confirm-actions {
+    -fx-padding: 28 0 0 0;
+    -fx-alignment: center;
+}
+
+.delete-confirm-secondary-button {
+    -fx-background-color: -modal-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: -modal-border;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 12;
+    -fx-text-fill: -modal-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-min-height: 52;
+    -fx-pref-height: 52;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.delete-confirm-secondary-button:hover {
+    -fx-background-color: -modal-secondary-hover;
+    -fx-border-color: -modal-accent;
+}
+
+.delete-confirm-secondary-button:pressed {
+    -fx-background-color: #E2EDFF;
+}
+
+.delete-confirm-danger-button {
+    -fx-background-color: -modal-danger;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: -modal-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-min-height: 52;
+    -fx-pref-height: 52;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.delete-confirm-danger-button:hover {
+    -fx-background-color: -modal-danger-hover;
+}
+
+.delete-confirm-danger-button:pressed {
+    -fx-background-color: -modal-danger-pressed;
+}
+
+.delete-confirm-danger-button:focused {
+    -fx-background-color: -modal-danger;
+    -fx-effect: dropshadow(gaussian, -modal-focus, 12, 0.0, 0, 0);
+}
+
+/* =========================================
+   CLOSE
+   ========================================= */
+
+.delete-confirm-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 15;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.delete-confirm-close-button:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.delete-confirm-close-button:pressed {
+    -fx-background-color: -modal-border;
+}
+
+.delete-confirm-close-icon {
+    -fx-stroke: -modal-close;
+    -fx-fill: transparent;
+}
+
+.delete-confirm-close-button:hover .delete-confirm-close-icon {
+    -fx-stroke: -modal-title;
+}

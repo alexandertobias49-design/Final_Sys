@@ -1,0 +1,258 @@
+/* =========================================================
+   RECORD DETAILS DIALOG
+   Shared card for the admin Equipment / Classroom "View" popup
+   (visual style reference: modern details modal with an image
+   hero, big heading, quantity cards and quiet info rows).
+   All colours are looked-up colours; change them in .root only.
+   ========================================================= */
+
+.root,
+.record-details-overlay {
+    -details-scrim: rgba(11, 27, 48, 0.45);
+    -details-surface: #FFFFFF;
+    -details-title: #0F2A47;
+    -details-muted: #7A8BA3;
+    -details-row-bg: #F4F7FB;
+    -details-hairline: #E7EEF7;
+    -details-hero-top: #EEF3FA;
+    -details-hero-bottom: #DAE5F2;
+    -details-accent: #1677FF;
+    -details-accent-hover: #0F63D6;
+    -details-accent-pressed: #0B54B8;
+    -details-navy: #14365C;
+    -details-amber: #F59E0B;
+    -details-green: #16A34A;
+    -details-red: #DC2626;
+    -details-close: #94A3B8;
+    -details-shadow: rgba(11, 27, 48, 0.28);
+    -details-focus: rgba(22, 119, 255, 0.35);
+}
+
+/* =========================================
+   OVERLAY
+   ========================================= */
+
+.record-details-overlay {
+    -fx-background-color: -details-scrim;
+    -fx-alignment: center;
+    -fx-padding: 24;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+
+/* =========================================
+   CARD
+   ========================================= */
+
+.record-details-card-container {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, -details-shadow, 46, 0.0, 0, 18);
+}
+
+.record-details-card {
+    -fx-background-color: -details-surface;
+    -fx-background-radius: 24;
+    -fx-padding: 22 26 22 26;
+}
+
+.record-details-header {
+    -fx-padding: 0 34 14 0;
+}
+
+.record-details-title {
+    -fx-text-fill: -details-title;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+/* =========================================
+   IMAGE HERO
+   ========================================= */
+
+.record-details-hero {
+    -fx-background-color: linear-gradient(to bottom, -details-hero-top, -details-hero-bottom);
+    -fx-background-radius: 14;
+    -fx-alignment: center;
+    -fx-padding: 18;
+    -fx-min-height: 150;
+    -fx-pref-height: 150;
+}
+
+/* =========================================
+   HEADING + SECTIONS
+   ========================================= */
+
+.record-details-heading {
+    -fx-text-fill: -details-title;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.record-details-stats {
+    -fx-alignment: center-left;
+}
+
+.record-details-fields {
+    -fx-padding: 0;
+}
+
+/* =========================================
+   ROWS
+   ========================================= */
+
+.record-details-row {
+    -fx-background-color: -details-row-bg;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14 10 14;
+    -fx-alignment: center-left;
+}
+
+.record-details-field-label {
+    -fx-text-fill: -details-muted;
+    -fx-font-size: 12px;
+}
+
+.record-details-field-value {
+    -fx-text-fill: -details-title;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: right;
+}
+
+/* =========================================
+   STATUS BADGE
+   ========================================= */
+
+.record-details-badge {
+    -fx-background-radius: 20;
+    -fx-padding: 4 11 4 9;
+    -fx-spacing: 6;
+    -fx-alignment: center-left;
+}
+
+.record-details-badge-dot {
+    -fx-background-radius: 10;
+    -fx-min-width: 6; -fx-pref-width: 6; -fx-max-width: 6;
+    -fx-min-height: 6; -fx-pref-height: 6; -fx-max-height: 6;
+}
+
+.record-details-badge-text {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+}
+
+.record-details-badge.badge-active { -fx-background-color: #DCF7E6; }
+.record-details-badge.badge-active .record-details-badge-dot { -fx-background-color: -details-green; }
+.record-details-badge.badge-active .record-details-badge-text { -fx-text-fill: #15803D; }
+
+.record-details-badge.badge-inactive { -fx-background-color: #FDE2E2; }
+.record-details-badge.badge-inactive .record-details-badge-dot { -fx-background-color: -details-red; }
+.record-details-badge.badge-inactive .record-details-badge-text { -fx-text-fill: #B42318; }
+
+.record-details-badge.badge-neutral { -fx-background-color: #ECF0F5; }
+.record-details-badge.badge-neutral .record-details-badge-dot { -fx-background-color: #64748B; }
+.record-details-badge.badge-neutral .record-details-badge-text { -fx-text-fill: #556070; }
+
+/* =========================================
+   QUANTITY CARDS
+   ========================================= */
+
+.record-details-stat {
+    -fx-background-color: -details-row-bg;
+    -fx-background-radius: 12;
+    -fx-padding: 12 14 12 0;
+    -fx-max-width: Infinity;
+}
+
+.record-details-stat-bar {
+    -fx-background-radius: 2;
+    -fx-min-width: 3; -fx-pref-width: 3; -fx-max-width: 3;
+    -fx-min-height: 42; -fx-pref-height: 42; -fx-max-height: 42;
+}
+
+.record-details-stat-label {
+    -fx-text-fill: -details-muted;
+    -fx-font-size: 11.5px;
+}
+
+.record-details-stat-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.record-details-stat-bar.tone-navy { -fx-background-color: -details-navy; }
+.record-details-stat-value.tone-navy { -fx-text-fill: -details-navy; }
+.record-details-stat-bar.tone-amber { -fx-background-color: -details-amber; }
+.record-details-stat-value.tone-amber { -fx-text-fill: -details-amber; }
+.record-details-stat-bar.tone-green { -fx-background-color: -details-green; }
+.record-details-stat-value.tone-green { -fx-text-fill: -details-green; }
+.record-details-stat-bar.tone-blue { -fx-background-color: -details-accent; }
+.record-details-stat-value.tone-blue { -fx-text-fill: -details-accent; }
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.record-details-footer {
+    -fx-padding: 20 0 0 0;
+}
+
+.record-details-ok-button {
+    -fx-background-color: -details-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: -details-surface;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-min-height: 46;
+    -fx-pref-height: 46;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.record-details-ok-button:hover {
+    -fx-background-color: -details-accent-hover;
+}
+
+.record-details-ok-button:pressed {
+    -fx-background-color: -details-accent-pressed;
+}
+
+.record-details-ok-button:focused {
+    -fx-background-color: -details-accent;
+    -fx-effect: dropshadow(gaussian, -details-focus, 12, 0.0, 0, 0);
+}
+
+/* =========================================
+   CLOSE
+   ========================================= */
+
+.record-details-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 15;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.record-details-close-button:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.record-details-close-button:pressed {
+    -fx-background-color: -details-hairline;
+}
+
+.record-details-close-icon {
+    -fx-stroke: -details-close;
+    -fx-fill: transparent;
+}
+
+.record-details-close-button:hover .record-details-close-icon {
+    -fx-stroke: -details-title;
+}

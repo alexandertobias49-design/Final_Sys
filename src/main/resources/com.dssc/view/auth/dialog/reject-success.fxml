@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- StackPane: layout that layers its children on top of each other; controller class com.dssc.controller.auth.admin.RejectSuccessDialogController; CSS style "reject-success-overlay". -->
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.dssc.controller.auth.admin.RejectSuccessDialogController"
+           styleClass="reject-success-overlay"
+           stylesheets="@../../../css/dialog/reject-success.css">
+
+    <!-- children: lists the child nodes of this container. -->
+    <children>
+
+        <!-- StackPane: layout that layers its children on top of each other; CSS style "reject-success-card-container". -->
+        <StackPane maxHeight="-Infinity"
+                   maxWidth="470.0"
+                   prefWidth="470.0"
+                   styleClass="reject-success-card-container"
+                   StackPane.alignment="CENTER">
+
+            <!-- VBox: layout that stacks its children one under another; CSS style "reject-success-card". -->
+            <VBox alignment="TOP_CENTER"
+                  maxHeight="-Infinity"
+                  maxWidth="470.0"
+                  prefWidth="470.0"
+                  styleClass="reject-success-card">
+
+                <!-- StackPane: layout that layers its children on top of each other; CSS style "reject-success-halo". -->
+                <StackPane styleClass="reject-success-halo">
+
+                    <!-- children: lists the child nodes of this container. -->
+                    <children>
+                        <!-- StackPane: layout that layers its children on top of each other; CSS style "reject-success-icon". -->
+                        <StackPane styleClass="reject-success-icon">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- Label: shows read only text; text "✕"; CSS style "reject-success-cross". -->
+                                <Label text="✕"
+                                       styleClass="reject-success-cross"/>
+                            </children>
+                        </StackPane>
+                    </children>
+
+                    <!-- VBox.margin: extra space around this child inside its VBox. -->
+                    <VBox.margin>
+                        <!-- Insets: space amounts for top, right, bottom and left. -->
+                        <Insets bottom="26.0"/>
+                    </VBox.margin>
+                </StackPane>
+
+                <!-- Label: shows read only text; text "Rejected Successfully"; CSS style "reject-success-title". -->
+                <Label text="Rejected Successfully"
+                       wrapText="true"
+                       maxWidth="Infinity"
+                       styleClass="reject-success-title"/>
+
+                <!-- Label: shows read only text; text "The reservation has been reje..."; controller field "messageLabel". -->
+                <Label fx:id="messageLabel"
+                       text="The reservation has been rejected."
+                       wrapText="true"
+                       maxWidth="Infinity"
+                       styleClass="reject-success-message">
+                    <!-- VBox.margin: extra space around this child inside its VBox. -->
+                    <VBox.margin>
+                        <!-- Insets: space amounts for top, right, bottom and left. -->
+                        <Insets top="10.0"/>
+                    </VBox.margin>
+                </Label>
+
+                <!-- Button: clickable button that runs a handler; text "OK"; runs handleOk() when used. -->
+                <Button text="OK"
+                        maxWidth="Infinity"
+                        styleClass="reject-success-ok-button"
+                        onAction="#handleOk">
+                    <!-- VBox.margin: extra space around this child inside its VBox. -->
+                    <VBox.margin>
+                        <!-- Insets: space amounts for top, right, bottom and left. -->
+                        <Insets top="34.0"/>
+                    </VBox.margin>
+                </Button>
+
+            </VBox>
+        </StackPane>
+
+    </children>
+</StackPane>

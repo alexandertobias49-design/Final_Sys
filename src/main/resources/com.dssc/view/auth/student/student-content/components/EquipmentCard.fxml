@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- VBox: layout that stacks its children one under another; controller class com.dssc.controller.auth.student.EquipmentCardController; CSS style "equip-card". -->
+<VBox alignment="TOP_LEFT"
+      spacing="0.0"
+      minWidth="270.0"
+      prefWidth="290.0"
+      maxWidth="380.0"
+      styleClass="equip-card"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.dssc.controller.auth.student.EquipmentCardController">
+
+    <!-- children: lists the child nodes of this container. -->
+    <children>
+
+        <!-- StackPane: layout that layers its children on top of each other; controller field "equipmentImageContainer"; CSS style "equipment-image". -->
+        <StackPane fx:id="equipmentImageContainer"
+                   maxWidth="Infinity"
+                   minHeight="130.0"
+                   prefHeight="150.0"
+                   maxHeight="170.0"
+                   styleClass="equipment-image">
+
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+
+                <!-- ImageView: node that shows an image; controller field "equipmentImageView". -->
+                <ImageView fx:id="equipmentImageView"
+                           fitWidth="300.0"
+                           fitHeight="150.0"
+                           smooth="true"
+                           preserveRatio="false"/>
+
+                <!-- Label: shows read only text; text "No Image"; controller field "equipmentNoImageLabel". -->
+                <Label fx:id="equipmentNoImageLabel"
+                       text="No Image"
+                       styleClass="no-image-label"/>
+
+            </children>
+        </StackPane>
+
+        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "equip-row-name". -->
+        <HBox alignment="CENTER_LEFT"
+              spacing="8.0"
+              styleClass="equip-row-name">
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+                <!-- Label: shows read only text; text "Equipment Name"; controller field "equipmentNameLabel". -->
+                <Label fx:id="equipmentNameLabel"
+                       styleClass="equip-name"
+                       text="Equipment Name"
+                       maxWidth="Infinity"
+                       textOverrun="ELLIPSIS"/>
+
+                <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                <Region HBox.hgrow="ALWAYS" minWidth="8.0"/>
+
+                <!-- Label: shows read only text; text "EQ-000"; controller field "equipmentCodeLabel". -->
+                <Label fx:id="equipmentCodeLabel"
+                       styleClass="equip-id"
+                       text="EQ-000"/>
+            </children>
+        </HBox>
+
+        <!-- Label: shows read only text; text "Equipment description"; controller field "equipmentInfoLabel". -->
+        <Label fx:id="equipmentInfoLabel"
+               styleClass="equip-desc"
+               text="Equipment description"
+               maxWidth="Infinity"
+               wrapText="true"/>
+
+        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "equip-row-avail". -->
+        <HBox alignment="CENTER_LEFT"
+              spacing="8.0"
+              styleClass="equip-row-avail">
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+                <!-- Label: shows read only text; text "Available: 0"; controller field "equipmentAvailableLabel". -->
+                <Label fx:id="equipmentAvailableLabel"
+                       styleClass="equip-avail"
+                       text="Available: 0"/>
+
+                <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Label: shows read only text; text "Available"; controller field "equipmentStatusLabel". -->
+                <Label fx:id="equipmentStatusLabel"
+                       styleClass="badge, badge-available"
+                       text="Available"/>
+            </children>
+        </HBox>
+
+        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "equip-btns". -->
+        <HBox alignment="CENTER"
+              spacing="10.0"
+              styleClass="equip-btns">
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+                <!-- Button: clickable button that runs a handler; text "View Details"; controller field "viewDetailsButton". -->
+                <Button fx:id="viewDetailsButton"
+                        text="View Details"
+                        mnemonicParsing="false"
+                        onAction="#handleViewDetails"
+                        maxWidth="1.7976931348623157E308"
+                        HBox.hgrow="ALWAYS"
+                        styleClass="btn-outline, btn-card"/>
+
+                <!-- Button: clickable button that runs a handler; text "Add to Reservation"; controller field "addToReservationButton". -->
+                <Button fx:id="addToReservationButton"
+                        text="Add to Reservation"
+                        mnemonicParsing="false"
+                        onAction="#handleAddToReservation"
+                        maxWidth="1.7976931348623157E308"
+                        HBox.hgrow="ALWAYS"
+                        styleClass="btn-primary, btn-card"/>
+            </children>
+        </HBox>
+
+    </children>
+</VBox>

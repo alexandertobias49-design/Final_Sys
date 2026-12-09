@@ -1,0 +1,250 @@
+/* ===== Base ===== */
+.root-pane {
+    -fx-font-family: "Segoe UI", "Inter", "Arial";
+    -fx-background-color: white;
+}
+
+/* ===== Left panel ===== */
+
+/* Classroom photo fills the panel and is cropped like a cover image. */
+.left-panel {
+    -fx-background-color: #112a46;
+    -fx-background-image: url("../images/Logo.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+/* Gradient shading keeps the white text readable over the photo. */
+.left-panel-overlay {
+    -fx-background-color: linear-gradient(to bottom,
+        rgba(10, 25, 43, 0.82) 0%,
+        rgba(10, 25, 43, 0.30) 35%,
+        rgba(10, 25, 43, 0.30) 62%,
+        rgba(10, 25, 43, 0.88) 100%);
+}
+
+.left-panel-content {
+    -fx-background-color: transparent;
+}
+
+.brand-title {
+    -fx-text-fill: white;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #8fa3bf;
+    -fx-font-size: 15px;
+}
+
+.tagline-white {
+    -fx-text-fill: white;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+
+.tagline-blue {
+    -fx-text-fill: #5b9cf5;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+
+/* ===== Right panel ===== */
+.right-panel {
+    -fx-background-color: white;
+}
+
+.logo-box {
+    -fx-background-color: #1877ff;
+    -fx-background-radius: 10;
+}
+
+.logo-letter {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.brand-name {
+    -fx-text-fill: #112a46;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.form-title {
+    -fx-text-fill: #112a46;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+}
+
+.form-subtitle {
+    -fx-text-fill: #6b84a3;
+    -fx-font-size: 14px;
+}
+
+.field-label {
+    -fx-text-fill: #112a46;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* Text inputs (TextField + PasswordField) */
+.form-input {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: #c9d3e0;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-padding: 0 14 0 14;
+    -fx-font-size: 14px;
+    -fx-text-fill: #112a46;
+    -fx-prompt-text-fill: #8a9bb3;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.form-input:focused {
+    -fx-border-color: #1877ff;
+}
+
+/* Password field: reserves space on the right for the Show / Hide button */
+.password-input {
+    -fx-padding: 0 70 0 14;
+}
+
+/* "Show" / "Hide" sa loob ng password field */
+.show-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-text-fill: #1877ff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 8 6 8;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.show-button:hover {
+    -fx-text-fill: #0f64e0;
+    -fx-underline: true;
+}
+
+/* Remember Me */
+.remember-check {
+    -fx-text-fill: #112a46;
+    -fx-font-size: 14px;
+    -fx-graphic-text-gap: 10;
+    -fx-cursor: hand;
+}
+
+.remember-check .box {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: #8a9bb3;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+    -fx-padding: 8;
+}
+
+.remember-check:selected .box {
+    -fx-background-color: #1877ff;
+    -fx-border-color: #1877ff;
+}
+
+.remember-check .mark {
+    -fx-background-color: transparent;
+}
+
+.remember-check:selected .mark {
+    -fx-background-color: white;
+}
+
+/* Message label */
+.message-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #d93025;
+}
+
+.message-error {
+    -fx-text-fill: #d93025;
+}
+
+.message-success {
+    -fx-text-fill: #188038;
+}
+
+/* Login button */
+.primary-button {
+    -fx-background-color: #1877ff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.primary-button:hover {
+    -fx-background-color: #0f64e0;
+}
+
+.primary-button:pressed {
+    -fx-background-color: #0b55c4;
+}
+
+.primary-button:disabled {
+    -fx-opacity: 0.6;
+}
+
+/* "Don't have an account? Register" */
+.footer-text {
+    -fx-text-fill: #5f7694;
+    -fx-font-size: 14px;
+}
+
+.footer-link,
+.footer-link:visited {
+    -fx-text-fill: #1877ff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-underline: false;
+    -fx-cursor: hand;
+}
+
+.footer-link:hover {
+    -fx-underline: true;
+}
+
+/* ===== Window buttons ===== */
+.btn-minimize,
+.btn-fullscreen,
+.btn-close {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-text-fill: #5f7694;
+    -fx-font-size: 14px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.btn-minimize:hover,
+.btn-fullscreen:hover {
+    -fx-background-color: #eef2f8;
+    -fx-text-fill: #112a46;
+}
+
+.btn-close:hover {
+    -fx-background-color: #e5484d;
+    -fx-text-fill: white;
+}

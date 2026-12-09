@@ -1,0 +1,705 @@
+/* DSSC Reserve - Navy theme (matches 04-student-dashboard-v2) */
+
+.root {
+    -navy: #102A43;
+    -dark: #163B65;
+    -accent: #1677FF;
+    -bg: #F4F7FB;
+    -muted: #627D98;
+    -line: #E1E8F0;
+
+    -fx-font-family: "Segoe UI", "Inter", "System";
+    -fx-font-size: 13px;
+    -fx-text-fill: -navy;
+    -fx-background-color: -bg;
+}
+
+/* ==========================================================
+   SIDEBAR
+   ========================================================== */
+
+.sidebar {
+    -fx-background-color: -navy;
+}
+
+.logo-box {
+    -fx-background-color: -accent;
+    -fx-background-radius: 10;
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-pref-width: 40;
+    -fx-pref-height: 40;
+    -fx-max-width: 40;
+    -fx-max-height: 40;
+}
+
+.logo-letter {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.brand-name {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.brand-sub {
+    -fx-text-fill: #9FB3C8;
+    -fx-font-size: 12px;
+}
+
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #BCCCDC;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 18;
+    -fx-graphic-text-gap: 12;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-pref-height: 40;
+    -fx-min-height: 40;
+}
+
+.nav-item:hover {
+    -fx-background-color: rgba(255,255,255,0.06);
+}
+
+.nav-active {
+    -fx-background-color: -dark;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 0 14;
+    -fx-border-color: transparent transparent transparent -accent;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-radius: 10 0 0 10;
+}
+
+.nav-icon {
+    -fx-background-color: #9FB3C8;
+    -fx-background-radius: 4;
+    -fx-min-width: 16;
+    -fx-min-height: 16;
+    -fx-pref-width: 16;
+    -fx-pref-height: 16;
+    -fx-max-width: 16;
+    -fx-max-height: 16;
+}
+
+.nav-active .nav-icon {
+    -fx-background-color: -accent;
+}
+
+.logout {
+    -fx-background-color: transparent;
+    -fx-text-fill: #9FB3C8;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 18;
+    -fx-cursor: hand;
+}
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+
+.header {
+    -fx-background-color: white;
+}
+
+.page-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -navy;
+}
+
+.user-chip {
+    -fx-background-color: -bg;
+    -fx-background-radius: 19;
+}
+
+.avatar {
+    -fx-background-color: -dark;
+    -fx-background-radius: 15;
+    -fx-min-width: 30;
+    -fx-min-height: 30;
+    -fx-pref-width: 30;
+    -fx-pref-height: 30;
+    -fx-max-width: 30;
+    -fx-max-height: 30;
+}
+
+.avatar-letter {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.user-name {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* ==========================================================
+   CONTENT
+   ========================================================== */
+
+.content-scroll,
+.content-scroll > .viewport {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+}
+
+.welcome {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.welcome-sub {
+    -fx-font-size: 13px;
+    -fx-text-fill: -muted;
+}
+
+/* General card */
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(16,42,67,0.08),
+            12,
+            0,
+            0,
+            3
+    );
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+/* ==========================================================
+   STAT ICONS
+   ========================================================== */
+
+.stat-icon {
+    -fx-background-radius: 12;
+    -fx-min-width: 44;
+    -fx-min-height: 44;
+    -fx-pref-width: 44;
+    -fx-pref-height: 44;
+    -fx-max-width: 44;
+    -fx-max-height: 44;
+}
+
+.icon-blue {
+    -fx-background-color: -accent;
+}
+
+.icon-navy {
+    -fx-background-color: -dark;
+}
+
+.icon-orange {
+    -fx-background-color: #F59E0B;
+}
+
+.icon-purple {
+    -fx-background-color: #8B5CF6;
+}
+
+.icon-red {
+    -fx-background-color: #EF4444;
+}
+
+.icon-green {
+    -fx-background-color: #22C55E;
+}
+
+.stat-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -navy;
+}
+
+.stat-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: -muted;
+}
+
+/* ==========================================================
+   BUTTONS
+   ========================================================== */
+
+.btn-primary,
+.btn-outline {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER;
+}
+
+.btn-primary {
+    -fx-background-color: #1677FF;
+    -fx-text-fill: white;
+    -fx-border-color: #1677FF;
+    -fx-border-width: 1.5;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #146BE6;
+    -fx-border-color: #146BE6;
+}
+
+.btn-outline {
+    -fx-background-color: white;
+    -fx-text-fill: #1677FF;
+    -fx-border-color: #1677FF;
+    -fx-border-width: 1.5;
+}
+
+.btn-outline:hover {
+    -fx-background-color: #1677FF;
+    -fx-text-fill: white;
+    -fx-border-color: #1677FF;
+}
+
+/* ==========================================================
+   TABLE / GRID
+   ========================================================== */
+
+.th-bg {
+    -fx-background-color: -bg;
+    -fx-background-radius: 8;
+}
+
+.th {
+    -fx-text-fill: -muted;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.th-first {
+    -fx-padding: 0 0 0 16;
+}
+
+.td {
+    -fx-font-size: 12px;
+    -fx-padding: 0 0 14 0;
+}
+
+.td-first {
+    -fx-padding: 0 0 14 16;
+}
+
+.row-divider {
+    -fx-background-color: -line;
+    -fx-min-height: 1;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+/* ==========================================================
+   GENERAL STATUS BADGES
+   ========================================================== */
+
+.badge {
+    -fx-background-radius: 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+    -fx-min-width: 86;
+    -fx-pref-width: 86;
+    -fx-max-width: 86;
+    -fx-pref-height: 24;
+    -fx-min-height: 24;
+}
+
+.badge-pending {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #B45309;
+}
+
+.badge-approved {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #15803D;
+}
+
+.badge-rejected {
+    -fx-background-color: #FEE2E2;
+    -fx-text-fill: #B91C1C;
+}
+
+/* ==========================================================
+   EQUIPMENT LIST - SEARCH AND FILTER FIELDS
+   ========================================================== */
+
+.field {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-padding: 0 14;
+    -fx-font-size: 12px;
+    -fx-prompt-text-fill: #829AB1;
+    -fx-pref-height: 38;
+    -fx-min-height: 38;
+    -fx-max-height: 38;
+}
+
+.filter-combo {
+    -fx-padding: 0;
+}
+
+.filter-combo > .list-cell {
+    -fx-padding: 0 0 0 14;
+    -fx-text-fill: #829AB1;
+    -fx-font-size: 12px;
+    -fx-background-color: transparent;
+}
+
+.filter-combo > .arrow-button {
+    -fx-padding: 0;
+    -fx-pref-width: 0;
+    -fx-min-width: 0;
+    -fx-max-width: 0;
+    -fx-background-color: transparent;
+}
+
+.filter-combo > .arrow-button > .arrow {
+    -fx-padding: 0;
+    -fx-shape: null;
+    -fx-background-color: transparent;
+}
+
+/* ==========================================================
+   EQUIPMENT LIST - CARD CONTAINER
+   3 CARDS PER ROW WHEN SPACE ALLOWS
+   ========================================================== */
+
+.equipment-cards-container {
+    -fx-hgap: 20;
+    -fx-vgap: 20;
+    -fx-alignment: TOP_LEFT;
+}
+
+/* ==========================================================
+   EQUIPMENT CARD
+   MATCH CLASSROOM CARD DESIGN
+   ========================================================== */
+
+.equip-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: transparent;
+    -fx-border-radius: 16;
+
+    -fx-padding: 12;
+
+    -fx-min-width: 300;
+    -fx-pref-width: 290;
+    -fx-max-width: 300;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(16,42,67,0.10),
+            14,
+            0,
+            0,
+            3
+    );
+}
+
+/* Equipment image */
+
+.equipment-image {
+    -fx-background-color: #E8ECF3;
+    -fx-background-radius: 8;
+
+    -fx-min-width: 276;
+    -fx-pref-width: 276;
+    -fx-max-width: 276;
+
+    -fx-min-height: 150;
+    -fx-pref-height: 150;
+    -fx-max-height: 150;
+
+    -fx-alignment: CENTER;
+}
+
+/* No image placeholder */
+
+.no-image-label {
+    -fx-text-fill: #829AB1;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
+
+/* ==========================================================
+   EQUIPMENT NAME AND CODE
+   ========================================================== */
+
+.equip-row-name {
+    -fx-padding: 10 0 0 0;
+    -fx-min-height: 20;
+}
+
+.equip-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #102A43;
+}
+
+.equip-id {
+    -fx-font-size: 11px;
+    -fx-text-fill: #627D98;
+}
+
+/* ==========================================================
+   EQUIPMENT DESCRIPTION
+   ========================================================== */
+
+.equip-desc {
+    -fx-font-size: 11px;
+    -fx-text-fill: #627D98;
+    -fx-padding: 2 0 0 0;
+    -fx-min-height: 30;
+}
+
+/* ==========================================================
+   EQUIPMENT AVAILABILITY
+   ========================================================== */
+
+.equip-row-avail {
+    -fx-min-height: 24;
+    -fx-pref-height: 24;
+    -fx-max-height: 24;
+}
+
+.equip-avail {
+    -fx-font-size: 12px;
+    -fx-text-fill: #102A43;
+}
+
+/* ==========================================================
+   EQUIPMENT STATUS BADGES
+   ========================================================== */
+
+.badge-available {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #15803D;
+}
+
+.badge-lowstock {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #B45309;
+}
+
+.badge-unavailable {
+    -fx-background-color: #FEE2E2;
+    -fx-text-fill: #B91C1C;
+}
+
+/* ==========================================================
+   EQUIPMENT CARD BUTTON ROW
+   ========================================================== */
+
+.equip-btns {
+    -fx-padding: 12 0 0 0;
+    -fx-alignment: CENTER;
+    -fx-spacing: 10;
+}
+
+/* Common button styling */
+
+.btn-card {
+    -fx-padding: 0 5;
+    -fx-font-size: 11px;
+    -fx-pref-height: 34;
+    -fx-min-height: 34;
+    -fx-max-height: 34;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+/* Left button - View Details */
+
+.btn-card-left {
+    -fx-pref-width: 133;
+    -fx-min-width: 133;
+    -fx-max-width: 133;
+}
+
+/* Right button - Add to Reservation */
+
+.btn-card-right {
+    -fx-pref-width: 133;
+    -fx-min-width: 133;
+    -fx-max-width: 133;
+}
+/* ==========================================================
+   STUDENT EQUIPMENT GRID - reference restyle
+   Fluid cards, soft media area, equal action buttons.
+   ========================================================== */
+
+.field {
+    -fx-border-color: #DCE5F1;
+    -fx-border-width: 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-font-size: 13px;
+    -fx-pref-height: 44;
+    -fx-min-height: 44;
+    -fx-max-height: 44;
+}
+
+.field:focused {
+    -fx-border-color: #1677FF;
+}
+
+/* Visible caret on the filter combos */
+.filter-combo > .arrow-button {
+    -fx-padding: 0 12 0 0;
+    -fx-pref-width: -1;
+    -fx-min-width: -1;
+    -fx-max-width: -1;
+    -fx-background-color: transparent;
+}
+
+.filter-combo > .arrow-button > .arrow {
+    -fx-padding: 3 5 3 5;
+    -fx-shape: "M 0 0 L 8 0 L 4 5 Z";
+    -fx-background-color: #7F95AD;
+}
+
+.filter-combo > .list-cell {
+    -fx-font-size: 13px;
+    -fx-text-fill: #627D98;
+}
+
+.equipment-cards-container {
+    -fx-hgap: 20;
+    -fx-vgap: 20;
+    -fx-alignment: TOP_LEFT;
+}
+
+.equip-card {
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-padding: 14;
+    -fx-min-width: 270;
+    -fx-pref-width: 290;
+    -fx-max-width: 380;
+    -fx-effect: dropshadow(gaussian, rgba(16, 42, 67, 0.08), 18, 0, 0, 4);
+}
+
+.equipment-image {
+    -fx-background-color: #EFF3F9;
+    -fx-background-radius: 12;
+    -fx-min-width: 0;
+    -fx-pref-width: -1;
+    -fx-max-width: Infinity;
+    -fx-min-height: 130;
+    -fx-pref-height: 150;
+    -fx-max-height: 170;
+    -fx-alignment: CENTER;
+}
+
+.equip-row-name {
+    -fx-padding: 14 0 0 0;
+    -fx-min-height: 22;
+}
+
+.equip-name {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F2A47;
+}
+
+.equip-id {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6B84A0;
+}
+
+.equip-desc {
+    -fx-font-size: 13px;
+    -fx-text-fill: #627D98;
+    -fx-padding: 4 0 0 0;
+    -fx-min-height: 0;
+}
+
+.equip-row-avail {
+    -fx-padding: 12 0 0 0;
+    -fx-min-height: 0;
+    -fx-pref-height: -1;
+    -fx-max-height: -1;
+    -fx-alignment: center-left;
+}
+
+.equip-avail {
+    -fx-font-size: 13px;
+    -fx-text-fill: #102A43;
+}
+
+/* Pills size to their text instead of a fixed box */
+.badge,
+.badge-available,
+.badge-lowstock,
+.badge-unavailable,
+.badge-pending,
+.badge-approved,
+.badge-rejected {
+    -fx-background-radius: 20;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+    -fx-padding: 4 14 4 14;
+    -fx-min-width: 0;
+    -fx-pref-width: -1;
+    -fx-max-width: -1;
+    -fx-min-height: 0;
+    -fx-pref-height: -1;
+    -fx-max-height: -1;
+}
+
+.equip-btns {
+    -fx-padding: 16 0 0 0;
+    -fx-alignment: CENTER;
+    -fx-spacing: 10;
+}
+
+.btn-card {
+    -fx-padding: 0 6 0 6;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-min-height: 40;
+    -fx-pref-height: 40;
+    -fx-max-height: 40;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+.btn-card-left,
+.btn-card-right {
+    -fx-min-width: 0;
+    -fx-pref-width: -1;
+    -fx-max-width: Infinity;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #0B54B8;
+}
+
+.btn-outline:pressed {
+    -fx-background-color: #E2EDFF;
+}

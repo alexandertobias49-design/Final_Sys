@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- GridPane: layout that places children in a grid of rows and columns; controller class com.dssc.controller.auth.student.ReservationRowController; CSS style "table-row-box". -->
+<GridPane styleClass="table-row-box"
+          stylesheets="@../../../../css/student/reservations-content.css"
+          xmlns="http://javafx.com/javafx/21"
+          xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="com.dssc.controller.auth.student.ReservationRowController">
+
+    <!-- columnConstraints: declares the column sizing of this GridPane. -->
+    <columnConstraints>
+        <!-- ColumnConstraints: sizing rule for one GridPane column. -->
+        <ColumnConstraints percentWidth="15"/>
+        <!-- ColumnConstraints: sizing rule for one GridPane column. -->
+        <ColumnConstraints percentWidth="14"/>
+        <!-- ColumnConstraints: sizing rule for one GridPane column. -->
+        <ColumnConstraints percentWidth="18"/>
+        <!-- ColumnConstraints: sizing rule for one GridPane column. -->
+        <ColumnConstraints percentWidth="13"/>
+        <!-- ColumnConstraints: sizing rule for one GridPane column. -->
+        <ColumnConstraints percentWidth="14"/>
+        <!-- ColumnConstraints: sizing rule for one GridPane column. -->
+        <ColumnConstraints percentWidth="12"/>
+        <!-- ColumnConstraints: sizing rule for one GridPane column. -->
+        <ColumnConstraints percentWidth="14"/>
+    </columnConstraints>
+
+    <!-- padding: space between the border and the content. -->
+    <padding>
+        <!-- Insets: space amounts for top, right, bottom and left. -->
+        <Insets top="12.0" right="8.0" bottom="12.0" left="8.0"/>
+    </padding>
+
+    <!-- Label: shows read only text; text "-"; controller field "reservationIdLabel". -->
+    <Label fx:id="reservationIdLabel"
+           text="-"
+           styleClass="cell-text-bold"
+           wrapText="true"
+           maxWidth="1.7976931348623157E308"
+           GridPane.columnIndex="0"/>
+
+    <!-- Label: shows read only text; text "-"; controller field "classroomLabel". -->
+    <Label fx:id="classroomLabel"
+           text="-"
+           styleClass="cell-text"
+           wrapText="true"
+           maxWidth="1.7976931348623157E308"
+           GridPane.columnIndex="1"/>
+
+    <!-- Label: shows read only text; text "-"; controller field "equipmentLabel". -->
+    <Label fx:id="equipmentLabel"
+           text="-"
+           styleClass="cell-text"
+           wrapText="true"
+           maxWidth="1.7976931348623157E308"
+           GridPane.columnIndex="2"/>
+
+    <!-- Label: shows read only text; text "-"; controller field "dateLabel". -->
+    <Label fx:id="dateLabel"
+           text="-"
+           styleClass="cell-text"
+           wrapText="true"
+           maxWidth="1.7976931348623157E308"
+           GridPane.columnIndex="3"/>
+
+    <!-- Label: shows read only text; text "-"; controller field "scheduleLabel". -->
+    <Label fx:id="scheduleLabel"
+           text="-"
+           styleClass="cell-text"
+           wrapText="true"
+           maxWidth="1.7976931348623157E308"
+           GridPane.columnIndex="4"/>
+
+    <!-- StackPane: layout that layers its children on top of each other; CSS style "status-container". -->
+    <StackPane styleClass="status-container"
+               GridPane.columnIndex="5">
+
+        <!-- children: lists the child nodes of this container. -->
+        <children>
+            <!-- Label: shows read only text; text "Unknown"; controller field "statusLabel". -->
+            <Label fx:id="statusLabel"
+                   text="Unknown"
+                   styleClass="status-pill status-unknown"/>
+        </children>
+    </StackPane>
+
+    <!-- VBox: layout that stacks its children one under another; CSS style "table-action-container". -->
+    <VBox spacing="6.0"
+          alignment="CENTER"
+          styleClass="table-action-container"
+          GridPane.columnIndex="6">
+
+        <!-- children: lists the child nodes of this container. -->
+        <children>
+
+            <!-- Button: clickable button that runs a handler; text "View Details"; controller field "viewDetailsButton". -->
+            <Button fx:id="viewDetailsButton"
+                    text="View Details"
+                    onAction="#handleViewDetails"
+                    styleClass="table-action details-button"
+                    maxWidth="1.7976931348623157E308"/>
+
+            <!-- Button: clickable button that runs a handler; text "Cancel"; controller field "cancelButton". -->
+            <Button fx:id="cancelButton"
+                    text="Cancel"
+                    onAction="#handleCancelReservation"
+                    disable="true"
+                    styleClass="table-action cancel-button"
+                    maxWidth="1.7976931348623157E308">
+
+                <!-- tooltip: attaches a hover hint to the control. -->
+                <tooltip>
+                    <!-- Tooltip: small hint shown while the mouse hovers; text "Cancellation feature is not a...". -->
+                    <Tooltip text="Cancellation feature is not available yet."/>
+                </tooltip>
+            </Button>
+
+        </children>
+    </VBox>
+
+</GridPane>

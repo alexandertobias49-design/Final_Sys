@@ -1,0 +1,520 @@
+
+/* =========================================================
+   DSSC RESERVATION SYSTEM
+   MY RESERVATIONS - CONTENT ONLY
+   ========================================================= */
+
+.reservations-content {
+    -fx-background-color: #F4F7FB;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* FILTERS */
+
+.reservation-filters {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.filter-field,
+.filter-date {
+    -fx-background-color: white;
+    -fx-background-radius: 11;
+    -fx-border-color: #D5E1EF;
+    -fx-border-width: 1;
+    -fx-border-radius: 11;
+    -fx-text-fill: #1E2F46;
+    -fx-prompt-text-fill: #8CA0BD;
+    -fx-font-size: 13px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.filter-field {
+    -fx-padding: 0 14 0 14;
+}
+
+.filter-field:focused,
+.filter-date:focused {
+    -fx-border-color: #1677FF;
+    -fx-background-color: white;
+}
+
+/* STATUS COMBOBOX */
+
+.filter-combo {
+    -fx-background-color: white;
+    -fx-background-radius: 11;
+    -fx-border-color: #D5E1EF;
+    -fx-border-width: 1;
+    -fx-border-radius: 11;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.filter-combo .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1E2F46;
+    -fx-font-size: 13px;
+    -fx-padding: 0 0 0 12;
+}
+
+.filter-combo .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 12 0 0;
+}
+
+.filter-combo .arrow {
+    -fx-background-color: #6D87A5;
+}
+
+.filter-combo .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #DCE5F0;
+}
+
+.filter-combo .list-view .list-cell {
+    -fx-padding: 9 12;
+}
+
+.filter-combo .list-view .list-cell:hover {
+    -fx-background-color: #EEF5FF;
+}
+
+/* =========================================================
+   MODERN DATE PICKER FIELD
+   ========================================================= */
+
+.date-picker.filter-date {
+    -fx-background-color: #FFFFFF;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: #CBD6E4;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 12;
+    -fx-pref-height: 44;
+    -fx-padding: 0;
+}
+
+.date-picker.filter-date:hover {
+    -fx-border-color: #A9C8F5;
+}
+
+.date-picker.filter-date:focused {
+    -fx-border-color: #1677FF;
+}
+
+/* Date text field */
+
+.date-picker.filter-date > .text-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12 0 0 12;
+    -fx-border-color: transparent;
+    -fx-padding: 0 0 0 12;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-text-fill: #1E2F46;
+    -fx-prompt-text-fill: #8CA0BD;
+}
+
+/* Calendar icon button */
+
+.date-picker.filter-date > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 12 12 0;
+    -fx-padding: 0 12 0 8;
+    -fx-cursor: hand;
+}
+
+.date-picker.filter-date > .arrow-button:hover {
+    -fx-background-color: #EEF5FF;
+}
+
+/* Calendar icon */
+
+.date-picker.filter-date > .arrow-button > .arrow {
+    -fx-background-color: #647C96;
+}
+
+.date-picker.filter-date:hover > .arrow-button > .arrow {
+    -fx-background-color: #1677FF;
+}
+
+/* =========================================================
+   MODERN CALENDAR POPUP
+   ========================================================= */
+
+.date-picker-popup {
+    -fx-background-color: #FFFFFF;
+    -fx-background-insets: 0;
+    -fx-background-radius: 14;
+    -fx-border-color: #DCE5EF;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-padding: 8;
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(15, 42, 71, 0.12),
+            18,
+            0.15,
+            0,
+            5
+    );
+}
+
+/* Calendar header */
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10 10 0 0;
+    -fx-padding: 10 8 12 8;
+}
+
+.date-picker-popup > .month-year-pane > .label {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F2A47;
+}
+
+/* Month navigation buttons */
+
+.date-picker-popup > .month-year-pane > .spinner > .button {
+    -fx-background-color: #F3F7FC;
+    -fx-background-radius: 8;
+    -fx-padding: 7;
+    -fx-cursor: hand;
+}
+
+.date-picker-popup > .month-year-pane > .spinner > .button:hover {
+    -fx-background-color: #EEF5FF;
+}
+
+/* Navigation arrows */
+
+.date-picker-popup > .month-year-pane > .spinner > .button > .left-arrow,
+.date-picker-popup > .month-year-pane > .spinner > .button > .right-arrow {
+    -fx-background-color: #1677FF;
+}
+
+/* Weekday names */
+
+.date-picker-popup .day-name-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #8DA2B9;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 0;
+}
+
+/* Calendar grid */
+
+.date-picker-popup .calendar-grid {
+    -fx-background-color: #FFFFFF;
+}
+
+/* Normal dates */
+
+.date-picker-popup .day-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 18;
+    -fx-border-color: transparent;
+    -fx-border-radius: 18;
+    -fx-padding: 0;
+    -fx-pref-width: 36;
+    -fx-pref-height: 36;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12px;
+    -fx-text-fill: #0F2A47;
+    -fx-cursor: hand;
+}
+
+/* Date hover */
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #EEF5FF;
+    -fx-text-fill: #1677FF;
+}
+
+/* Selected date */
+
+.date-picker-popup .day-cell:selected {
+    -fx-background-color: #1677FF;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+/* Today */
+
+.date-picker-popup .day-cell:today {
+    -fx-border-color: #1677FF;
+    -fx-border-width: 1;
+    -fx-border-radius: 18;
+}
+
+/* Today selected */
+
+.date-picker-popup .day-cell:today:selected {
+    -fx-background-color: #1677FF;
+    -fx-border-color: #1677FF;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Disabled dates */
+
+.date-picker-popup .day-cell:disabled {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #C5D0DD;
+    -fx-opacity: 0.65;
+    -fx-cursor: default;
+}
+
+/* Dates outside current month */
+
+.date-picker-popup .day-cell:outside {
+    -fx-text-fill: #C5D0DD;
+}
+
+/* =========================================================
+   RESET FILTERS BUTTON
+   ========================================================= */
+
+.reset-filters-button {
+    -fx-background-color: white;
+    -fx-text-fill: #426487;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-border-color: #C9D9EE;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-padding: 0 16 0 16;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.reset-filters-button:hover {
+    -fx-background-color: #EEF5FF;
+    -fx-border-color: #1677FF;
+    -fx-text-fill: #1677FF;
+}
+
+.reset-filters-button:pressed {
+    -fx-background-color: #DCEBFF;
+}
+
+/* TRANSACTION COUNT */
+
+.transaction-info {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 2;
+}
+
+.transaction-count {
+    -fx-text-fill: #5F7FA8;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* TABLE CARD */
+
+.table-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #E7EDF5;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(17, 42, 70, 0.06), 16, 0.0, 0, 3);
+}
+
+/* TABLE HEADER */
+
+.reservations-table-header {
+    -fx-background-color: #F3F6FB;
+    -fx-background-radius: 9;
+    -fx-padding: 12 8 12 8;
+}
+
+.reservations-header-cell {
+    -fx-text-fill: #5F7FA8;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 7 0 7;
+    -fx-wrap-text: true;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* TABLE SCROLL */
+
+.reservations-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.reservations-scroll > .viewport {
+    -fx-background-color: white;
+}
+
+.reservations-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 9;
+}
+
+.reservations-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #CCD8E7;
+    -fx-background-radius: 8;
+}
+
+.reservations-scroll .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.reservations-scroll .scroll-bar:vertical .increment-button,
+.reservations-scroll .scroll-bar:vertical .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* DYNAMIC TABLE ROWS */
+
+.table-row-box {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #E6ECF3 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 8 12 8;
+}
+
+.table-row-box:hover {
+    -fx-background-color: #FAFCFF;
+}
+
+.cell-text,
+.cell-text-bold {
+    -fx-text-fill: #263B55;
+    -fx-font-size: 12px;
+    -fx-padding: 5 7 5 7;
+    -fx-wrap-text: true;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.cell-text-bold {
+    -fx-text-fill: #112A46;
+    -fx-font-weight: bold;
+}
+
+/* STATUS BADGES */
+
+.status-container {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 3 5 3 5;
+}
+
+.status-pill {
+    -fx-padding: 6 10 6 10;
+    -fx-background-radius: 20;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
+
+.status-pending {
+    -fx-background-color: #FFF1CC;
+    -fx-text-fill: #B77912;
+}
+
+.status-approved {
+    -fx-background-color: #DDF5E5;
+    -fx-text-fill: #218346;
+}
+
+.status-rejected {
+    -fx-background-color: #FCE3E3;
+    -fx-text-fill: #C33A3A;
+}
+
+.status-unknown {
+    -fx-background-color: #E8EDF3;
+    -fx-text-fill: #64758A;
+}
+
+/* ACTION BUTTONS */
+
+.table-action-container {
+    -fx-alignment: CENTER;
+    -fx-spacing: 6;
+}
+
+.table-action {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-min-height: 30;
+    -fx-pref-height: 30;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* DETAILS */
+
+.details-button {
+    -fx-background-color: #1677FF;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+    -fx-min-width: 85;
+    -fx-pref-width: 85;
+}
+
+.details-button:hover {
+    -fx-background-color: #1268DE;
+}
+
+/* CANCEL */
+
+.cancel-button {
+    -fx-background-color: white;
+    -fx-text-fill: #E53935;
+    -fx-border-color: #E53935;
+    -fx-border-width: 1;
+    -fx-min-width: 85;
+    -fx-pref-width: 85;
+}
+
+.cancel-button:hover {
+    -fx-background-color: #FFF0F0;
+}
+
+.cancel-button:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+
+/* EMPTY STATES */
+
+.reservations-empty-state {
+    -fx-background-color: white;
+    -fx-alignment: CENTER;
+    -fx-min-height: 260;
+    -fx-pref-height: 260;
+    -fx-padding: 30;
+}
+
+.empty-state-title {
+    -fx-text-fill: #183B63;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.empty-state-message {
+    -fx-text-fill: #8498B1;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+    -fx-text-alignment: CENTER;
+}

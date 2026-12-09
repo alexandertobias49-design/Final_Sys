@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- StackPane: layout that layers its children on top of each other; controller class com.dssc.controller.auth.admin.RejectReservationDialogController; CSS style "reject-overlay". -->
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.dssc.controller.auth.admin.RejectReservationDialogController"
+           styleClass="reject-overlay"
+           stylesheets="@../../../css/dialog/reject-reservation.css">
+
+    <!-- children: lists the child nodes of this container. -->
+    <children>
+
+        <!-- StackPane: layout that layers its children on top of each other; CSS style "reject-card-container". -->
+        <StackPane maxHeight="-Infinity"
+                   maxWidth="560.0"
+                   styleClass="reject-card-container"
+                   StackPane.alignment="CENTER">
+
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+
+                <!-- VBox: layout that stacks its children one under another; CSS style "reject-card". -->
+                <VBox maxHeight="-Infinity"
+                      maxWidth="560.0"
+                      styleClass="reject-card">
+
+                    <!-- children: lists the child nodes of this container. -->
+                    <children>
+
+                        <!-- StackPane: layout that layers its children on top of each other; CSS style "reject-halo". -->
+                        <StackPane styleClass="reject-halo"
+                                   StackPane.alignment="CENTER">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- StackPane: layout that layers its children on top of each other; CSS style "reject-icon". -->
+                                <StackPane styleClass="reject-icon">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "✕"; CSS style "reject-icon-glyph". -->
+                                        <Label text="✕"
+                                               styleClass="reject-icon-glyph"/>
+                                    </children>
+                                </StackPane>
+                            </children>
+                        </StackPane>
+
+                        <!-- Label: shows read only text; text "Reject Reservation?"; CSS style "reject-title". -->
+                        <Label text="Reject Reservation?"
+                               wrapText="true"
+                               maxWidth="Infinity"
+                               styleClass="reject-title">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
+                            <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
+                                <Insets top="16.0"/>
+                            </VBox.margin>
+                        </Label>
+
+                        <!-- Label: shows read only text; text "Are you sure you want to reje..."; CSS style "reject-subtitle". -->
+                        <Label text="Are you sure you want to reject this reservation?&#10;The requester will be notified of your decision."
+                               wrapText="true"
+                               maxWidth="Infinity"
+                               styleClass="reject-subtitle">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
+                            <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
+                                <Insets top="8.0"/>
+                            </VBox.margin>
+                        </Label>
+
+                        <!-- VBox: layout that stacks its children one under another; CSS style "reject-details". -->
+                        <VBox styleClass="reject-details">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
+                            <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
+                                <Insets top="22.0"/>
+                            </VBox.margin>
+
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "reject-detail-row". -->
+                                <HBox styleClass="reject-detail-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Reservation ID"; CSS style "reject-detail-key". -->
+                                        <Label text="Reservation ID" styleClass="reject-detail-key"/>
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                                        <Region HBox.hgrow="ALWAYS" minWidth="10.0"/>
+                                        <!-- Label: shows read only text; text "-"; controller field "reservationIdValue". -->
+                                        <Label fx:id="reservationIdValue" text="-"
+                                               styleClass="reject-detail-value" wrapText="true"/>
+                                    </children>
+                                </HBox>
+
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "reject-detail-row". -->
+                                <HBox styleClass="reject-detail-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Requested by"; CSS style "reject-detail-key". -->
+                                        <Label text="Requested by" styleClass="reject-detail-key"/>
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                                        <Region HBox.hgrow="ALWAYS" minWidth="10.0"/>
+                                        <!-- Label: shows read only text; text "-"; controller field "requesterValue". -->
+                                        <Label fx:id="requesterValue" text="-"
+                                               styleClass="reject-detail-value" wrapText="true"/>
+                                    </children>
+                                </HBox>
+
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "reject-detail-row". -->
+                                <HBox styleClass="reject-detail-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Classroom"; CSS style "reject-detail-key". -->
+                                        <Label text="Classroom" styleClass="reject-detail-key"/>
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                                        <Region HBox.hgrow="ALWAYS" minWidth="10.0"/>
+                                        <!-- Label: shows read only text; text "-"; controller field "classroomValue". -->
+                                        <Label fx:id="classroomValue" text="-"
+                                               styleClass="reject-detail-value" wrapText="true"/>
+                                    </children>
+                                </HBox>
+
+                                <!-- HBox: layout that lines its children up in one horizontal row; controller field "equipmentRow"; CSS style "reject-detail-row". -->
+                                <HBox fx:id="equipmentRow" styleClass="reject-detail-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Equipment"; CSS style "reject-detail-key". -->
+                                        <Label text="Equipment" styleClass="reject-detail-key"/>
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                                        <Region HBox.hgrow="ALWAYS" minWidth="10.0"/>
+                                        <!-- Label: shows read only text; text "-"; controller field "equipmentValue". -->
+                                        <Label fx:id="equipmentValue" text="-"
+                                               styleClass="reject-detail-value" wrapText="true"/>
+                                    </children>
+                                </HBox>
+
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "reject-detail-row". -->
+                                <HBox styleClass="reject-detail-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Date"; CSS style "reject-detail-key". -->
+                                        <Label text="Date" styleClass="reject-detail-key"/>
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                                        <Region HBox.hgrow="ALWAYS" minWidth="10.0"/>
+                                        <!-- Label: shows read only text; text "-"; controller field "dateValue". -->
+                                        <Label fx:id="dateValue" text="-"
+                                               styleClass="reject-detail-value" wrapText="true"/>
+                                    </children>
+                                </HBox>
+
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "reject-detail-row". -->
+                                <HBox styleClass="reject-detail-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Time"; CSS style "reject-detail-key". -->
+                                        <Label text="Time" styleClass="reject-detail-key"/>
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                                        <Region HBox.hgrow="ALWAYS" minWidth="10.0"/>
+                                        <!-- Label: shows read only text; text "-"; controller field "timeValue". -->
+                                        <Label fx:id="timeValue" text="-"
+                                               styleClass="reject-detail-value" wrapText="true"/>
+                                    </children>
+                                </HBox>
+
+                            </children>
+                        </VBox>
+
+                        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "reject-remarks-header". -->
+                        <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="reject-remarks-header">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- Label: shows read only text; text "Remarks"; CSS style "reject-remarks-title". -->
+                                <Label text="Remarks" styleClass="reject-remarks-title"/>
+                                <!-- Label: shows read only text; text "(optional)"; CSS style "reject-remarks-optional". -->
+                                <Label text="(optional)" styleClass="reject-remarks-optional"/>
+                            </children>
+                        </HBox>
+
+                        <!-- TextArea: input for many lines of text; controller field "remarksField"; CSS style "reject-input". -->
+                        <TextArea fx:id="remarksField"
+                                  wrapText="true"
+                                  prefRowCount="3"
+                                  promptText="Add a note for the requester, e.g. why this request was declined..."
+                                  styleClass="reject-input"/>
+
+                        <!-- Label: shows read only text; text "0 / 210"; controller field "counterLabel". -->
+                        <Label fx:id="counterLabel"
+                               text="0 / 210"
+                               maxWidth="Infinity"
+                               styleClass="reject-counter">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
+                            <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
+                                <Insets top="6.0"/>
+                            </VBox.margin>
+                        </Label>
+
+                        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "reject-actions". -->
+                        <HBox spacing="14.0" styleClass="reject-actions">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+
+                                <!-- Button: clickable button that runs a handler; text "Go Back"; runs handleCancel() when used. -->
+                                <Button text="Go Back"
+                                        mnemonicParsing="false"
+                                        prefWidth="0.0"
+                                        maxWidth="1.7976931348623157E308"
+                                        HBox.hgrow="ALWAYS"
+                                        onAction="#handleCancel"
+                                        styleClass="reject-secondary-button"/>
+
+                                <!-- Button: clickable button that runs a handler; text "Yes, Reject"; runs handleConfirm() when used. -->
+                                <Button text="Yes, Reject"
+                                        mnemonicParsing="false"
+                                        prefWidth="0.0"
+                                        maxWidth="1.7976931348623157E308"
+                                        HBox.hgrow="ALWAYS"
+                                        onAction="#handleConfirm"
+                                        styleClass="reject-danger-button"/>
+
+                            </children>
+                        </HBox>
+
+                    </children>
+                </VBox>
+
+                <!-- Button: clickable button that runs a handler; runs handleCancel() when used; CSS style "reject-close-button". -->
+                <Button focusTraversable="false"
+                        minWidth="30.0"
+                        minHeight="30.0"
+                        prefWidth="30.0"
+                        prefHeight="30.0"
+                        maxWidth="30.0"
+                        maxHeight="30.0"
+                        styleClass="reject-close-button"
+                        onAction="#handleCancel"
+                        StackPane.alignment="TOP_RIGHT">
+                    <!-- graphic: sets the icon node shown on the control. -->
+                    <graphic>
+                        <!-- SVGPath: vector icon drawn from path commands; CSS style "reject-close-icon". -->
+                        <SVGPath content="M0,0 L11,11 M11,0 L0,11"
+                                 fill="TRANSPARENT"
+                                 strokeLineCap="ROUND"
+                                 strokeWidth="1.8"
+                                 styleClass="reject-close-icon"/>
+                    </graphic>
+                    <!-- StackPane.margin: extra space around this child inside its StackPane. -->
+                    <StackPane.margin>
+                        <!-- Insets: space amounts for top, right, bottom and left. -->
+                        <Insets top="14.0" right="14.0"/>
+                    </StackPane.margin>
+                </Button>
+
+            </children>
+        </StackPane>
+
+    </children>
+</StackPane>

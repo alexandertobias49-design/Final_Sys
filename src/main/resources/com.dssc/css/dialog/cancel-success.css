@@ -1,0 +1,167 @@
+/* =========================================================
+   CANCELLATION SUCCESS DIALOG
+   Visual style reference: modern success modal (green check,
+   centred white card, full-width blue OK button, dimmed app).
+   All colours are looked-up colours; change them in .root only.
+   ========================================================= */
+
+.root,
+.cancel-success-overlay {
+    -modal-scrim: rgba(11, 27, 48, 0.45);
+    -modal-surface: #FFFFFF;
+    -modal-title: #0F2A47;
+    -modal-message: #6B7C93;
+    -modal-accent: #1677FF;
+    -modal-accent-hover: #0F63D6;
+    -modal-accent-pressed: #0B54B8;
+    -modal-check: #22C55E;
+    -modal-check-halo: #E7F8EE;
+    -modal-close: #94A3B8;
+    -modal-border: #DCE5F1;
+    -modal-shadow: rgba(11, 27, 48, 0.28);
+    -modal-focus: rgba(22, 119, 255, 0.35);
+}
+
+/* =========================================
+   OVERLAY
+   ========================================= */
+
+.cancel-success-overlay {
+    -fx-background-color: -modal-scrim;
+    -fx-alignment: center;
+    -fx-padding: 24;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+
+/* =========================================
+   CARD
+   ========================================= */
+
+.cancel-success-card-container {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, -modal-shadow, 46, 0.0, 0, 18);
+}
+
+.cancel-success-card {
+    -fx-background-color: -modal-surface;
+    -fx-background-radius: 26;
+    -fx-padding: 40 44 40 44;
+    -fx-spacing: 0;
+    -fx-alignment: top-center;
+}
+
+/* =========================================
+   SUCCESS ICON
+   ========================================= */
+
+.cancel-success-halo {
+    -fx-background-color: -modal-check-halo;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 96; -fx-pref-width: 96; -fx-max-width: 96;
+    -fx-min-height: 96; -fx-pref-height: 96; -fx-max-height: 96;
+}
+
+.cancel-success-icon {
+    -fx-background-color: -modal-check;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 72; -fx-pref-width: 72; -fx-max-width: 72;
+    -fx-min-height: 72; -fx-pref-height: 72; -fx-max-height: 72;
+}
+
+.cancel-success-check {
+    -fx-text-fill: -modal-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 6 0;
+}
+
+/* =========================================
+   TEXT
+   ========================================= */
+
+.cancel-success-title {
+    -fx-text-fill: -modal-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.cancel-success-message {
+    -fx-text-fill: -modal-message;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-line-spacing: 3px;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+/* =========================================
+   OK BUTTON
+   ========================================= */
+
+.cancel-success-ok-button {
+    -fx-background-color: -modal-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 14;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: -modal-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-min-height: 60;
+    -fx-pref-height: 60;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.cancel-success-ok-button:hover {
+    -fx-background-color: -modal-accent-hover;
+}
+
+.cancel-success-ok-button:pressed {
+    -fx-background-color: -modal-accent-pressed;
+}
+
+.cancel-success-ok-button:focused {
+    -fx-background-color: -modal-accent;
+    -fx-effect: dropshadow(gaussian, -modal-focus, 12, 0.0, 0, 0);
+}
+
+/* =========================================
+   CLOSE
+   ========================================= */
+
+.cancel-success-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 15;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.cancel-success-close-button:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.cancel-success-close-button:pressed {
+    -fx-background-color: -modal-border;
+}
+
+.cancel-success-close-icon {
+    -fx-stroke: -modal-close;
+    -fx-fill: transparent;
+}
+
+.cancel-success-close-button:hover .cancel-success-close-icon {
+    -fx-stroke: -modal-title;
+}

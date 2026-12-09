@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- VBox: layout that stacks its children one under another; controller class com.dssc.controller.auth.admin.AdminUsersController. -->
+<VBox spacing="16.0" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.dssc.controller.auth.admin.AdminUsersController">
+
+    <!-- HBox: layout that lines its children up in one horizontal row; CSS style "users-filter-bar". -->
+    <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="users-filter-bar">
+        <!-- children: lists the child nodes of this container. -->
+        <children>
+            <!-- TextField: input for a single line of text; controller field "searchField"; hint "Search name or school ID...". -->
+            <TextField fx:id="searchField"
+                       promptText="Search name or school ID..."
+                       minWidth="140.0"
+                       maxWidth="Infinity"
+                       HBox.hgrow="ALWAYS"/>
+
+            <!-- ComboBox: drop down list for choosing one item; controller field "roleFilter"; hint "All Roles". -->
+            <ComboBox fx:id="roleFilter"
+                      promptText="All Roles"
+                      minWidth="110.0"
+                      prefWidth="160.0"
+                      maxWidth="180.0"/>
+
+            <!-- ComboBox: drop down list for choosing one item; controller field "statusFilter"; hint "All Status". -->
+            <ComboBox fx:id="statusFilter"
+                      promptText="All Status"
+                      minWidth="110.0"
+                      prefWidth="160.0"
+                      maxWidth="180.0"/>
+
+        </children>
+    </HBox>
+
+    <!-- VBox: layout that stacks its children one under another; CSS style "card, users-card". -->
+    <VBox spacing="0.0" styleClass="card, users-card" VBox.vgrow="ALWAYS">
+        <!-- children: lists the child nodes of this container. -->
+        <children>
+
+            <!-- HBox: layout that lines its children up in one horizontal row; CSS style "users-card-header". -->
+            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="users-card-header">
+                <!-- children: lists the child nodes of this container. -->
+                <children>
+                    <!-- Label: shows read only text; text "Accounts"; CSS style "card-title". -->
+                    <Label styleClass="card-title" text="Accounts"/>
+                    <!-- Label: shows read only text; text "Admin accounts cannot be self..."; CSS style "users-hint". -->
+                    <Label minWidth="0.0"
+                           maxWidth="320.0"
+                           styleClass="users-hint"
+                           text="Admin accounts cannot be self-registered."
+                           wrapText="true"/>
+                    <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                    <Region HBox.hgrow="ALWAYS" minWidth="8.0"/>
+                    <!-- Label: shows read only text; controller field "countLabel"; CSS style "users-count". -->
+                    <Label fx:id="countLabel" styleClass="users-count" text=""/>
+                </children>
+            </HBox>
+
+            <!-- TableView: table that lists rows of data; controller field "userTable"; CSS style "users-table". -->
+            <TableView fx:id="userTable" styleClass="users-table" VBox.vgrow="ALWAYS">
+                <!-- columns: lists the columns of the table. -->
+                <columns>
+                    <!-- TableColumn: one column definition inside a TableView; controller field "nameColumn"; CSS style "col-name". -->
+                    <TableColumn fx:id="nameColumn" minWidth="100.0" prefWidth="170.0" text="Name"
+                                 styleClass="col-name"/>
+                    <!-- TableColumn: one column definition inside a TableView; controller field "schoolIdColumn"; CSS style "col-mono". -->
+                    <TableColumn fx:id="schoolIdColumn" minWidth="80.0" prefWidth="105.0" text="School ID"
+                                 styleClass="col-mono"/>
+                    <!-- TableColumn: one column definition inside a TableView; controller field "emailColumn". -->
+                    <TableColumn fx:id="emailColumn" minWidth="118.0" prefWidth="180.0" text="Email"/>
+                    <!-- TableColumn: one column definition inside a TableView; controller field "roleColumn". -->
+                    <TableColumn fx:id="roleColumn" minWidth="66.0" prefWidth="85.0" text="Role"/>
+                    <!-- TableColumn: one column definition inside a TableView; controller field "statusColumn"; CSS style "col-status". -->
+                    <TableColumn fx:id="statusColumn" minWidth="98.0" prefWidth="100.0" text="Status"
+                                 styleClass="col-status"/>
+                    <!-- TableColumn: one column definition inside a TableView; controller field "actionColumn"; CSS style "col-action". -->
+                    <TableColumn fx:id="actionColumn" minWidth="114.0" prefWidth="120.0" text="Action"
+                                 styleClass="col-action"/>
+                </columns>
+                <!-- columnResizePolicy: tells the table how the columns share the width. -->
+                <columnResizePolicy>
+                    <!-- TableView: table that lists rows of data. -->
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+
+            <!-- Label: shows read only text; controller field "messageLabel"; CSS style "error-text". -->
+            <Label fx:id="messageLabel" minHeight="0.0" styleClass="error-text" text="">
+                <!-- VBox.margin: extra space around this child inside its VBox. -->
+                <VBox.margin>
+                    <!-- javafx.geometry.Insets: fully qualified Insets element for the space amounts. -->
+                    <javafx.geometry.Insets top="8.0"/>
+                </VBox.margin>
+            </Label>
+
+        </children>
+    </VBox>
+</VBox>
