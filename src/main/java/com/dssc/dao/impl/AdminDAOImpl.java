@@ -174,7 +174,9 @@ public class AdminDAOImpl implements AdminDAO {
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, reservationId);
             try (ResultSet resultSet = statement.executeQuery()) {
-                return !resultSet.next();
+                // COUNT(*) always returns one row: the stock is free when that
+                // count is zero, meaning no line would exceed it.
+                return resultSet.next() && resultSet.getInt(1) == 0;
             }
         }
     }
