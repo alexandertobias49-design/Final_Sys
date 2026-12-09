@@ -47,4 +47,12 @@ public interface EquipmentDAO {
 
     // Quantity committed to Pending/Approved reservations (never released).
     int getCommittedQuantity(int equipmentId) throws SQLException;
+
+    /**
+     * Stock the student can still borrow, for any date.
+     * total_quantity minus every Pending/Approved quantity in reservationitem.
+     * Rejected and Cancelled rows release their stock automatically.
+     * Returns 0 when the item is missing, inactive or fully committed.
+     */
+    int getAvailableStock(int equipmentId) throws SQLException;
 }

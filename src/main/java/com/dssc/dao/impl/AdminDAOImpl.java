@@ -147,26 +147,28 @@ public class AdminDAOImpl implements AdminDAO {
             }
         }
 
+        /*
+         * One stock pool for every date, the same rule the booking and the
+         * screens use. The record under review is left out of the total, and
+         * one row is returned per equipment line that would exceed the stock.
+         */
         String sql = """
                 SELECT COUNT(*)
                 FROM reservationitem target
-                JOIN equipment_reservation ter
-                  ON ter.reservation_id = target.equipment_reservation_id
-                JOIN reservationitem other
-                  ON other.equipment_id = target.equipment_id
-                 AND other.equipment_reservation_id <> target.equipment_reservation_id
-                JOIN equipment_reservation oer
-                  ON oer.reservation_id = other.equipment_reservation_id
-                JOIN reservation r ON r.reservation_id = oer.reservation_id
                 JOIN equipment e ON e.equipment_id = target.equipment_id
                 WHERE target.equipment_reservation_id = ?
-                  AND r.reservation_status IN ('Pending', 'Approved')
-                  AND TIMESTAMP(oer.borrow_date, oer.borrow_time)
-                      < TIMESTAMP(ter.return_date, ter.return_time)
-                  AND TIMESTAMP(oer.return_date, oer.return_time)
-                      > TIMESTAMP(ter.borrow_date, ter.borrow_time)
-                GROUP BY target.equipment_id, target.quantity, e.total_quantity
-                HAVING SUM(other.quantity) + target.quantity > e.total_quantity
+                  AND target.quantity + COALESCE((
+                        SELECT SUM(other.quantity)
+                        FROM reservationitem other
+                        JOIN equipment_reservation oer
+                          ON oer.reservation_id = other.equipment_reservation_id
+                        JOIN reservation r
+                          ON r.reservation_id = oer.reservation_id
+                        WHERE other.equipment_id = target.equipment_id
+                          AND other.equipment_reservation_id
+                              <> target.equipment_reservation_id
+                          AND r.reservation_status IN ('Pending', 'Approved')
+                      ), 0) > e.total_quantity
                 """;
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {

@@ -16,7 +16,6 @@ import javafx.scene.layout.VBox;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -118,9 +117,9 @@ public class EquipmentCartManager {
                 if (item.getQuantity() >= availableQuantity) {
                     showError(
                             "Only " + availableQuantity
-                                    + " unit(s) available for "
+                                    + " unit(s) of "
                                     + selectedEquipment.getEquipmentName()
-                                    + " during the selected period."
+                                    + " are left in stock."
                     );
                     return false;
                 }
@@ -140,7 +139,7 @@ public class EquipmentCartManager {
         if (availableQuantity <= 0) {
             showError(
                     selectedEquipment.getEquipmentName()
-                            + " is unavailable for the selected period."
+                            + " has no stock left."
             );
             return false;
         }
@@ -169,6 +168,14 @@ public class EquipmentCartManager {
         return true;
     }
 
+    /**
+     * Remaining stock for the item, for any date.
+     *
+     * Stock is total_quantity minus every Pending/Approved quantity, so the
+     * cart, the card, the details page and the save check all use one number.
+     * This is why the dates are no longer needed here: a unit that is reserved
+     * is not free on any date until that reservation is rejected or cancelled.
+     */
     public int getAvailableQuantityForCurrentForm(
             Equipment equipment
     ) {
@@ -177,75 +184,9 @@ public class EquipmentCartManager {
             return 0;
         }
 
-        LocalDate borrowDate =
-                equipmentBorrowDateSupplier.get();
-
-        LocalTime borrowTime =
-                equipmentBorrowTimeSupplier.get();
-
-        LocalDate selectedReturnDate =
-                returnDateSupplier.get();
-
-        LocalTime selectedReturnTime =
-                returnTimeSupplier.get();
-
-        LocalDate eventDate =
-                reservationDateSupplier.get();
-
-        LocalTime eventEnd =
-                eventEndTimeSupplier.get();
-
-        if (borrowDate != null
-                && borrowTime != null
-                && selectedReturnDate != null
-                && selectedReturnTime != null) {
-
-            return equipmentService.getAvailableQuantity(
-                    equipment.getEquipmentId(),
-                    borrowDate,
-                    borrowTime,
-                    selectedReturnDate,
-                    selectedReturnTime
-            );
-        }
-
-        /*
-         * When the borrowing schedule is selected but the return
-         * schedule is incomplete, use the event end as a temporary
-         * availability estimate.
-         */
-        if (borrowDate != null
-                && borrowTime != null
-                && eventDate != null
-                && eventEnd != null) {
-
-            LocalDateTime borrowStart = LocalDateTime.of(
-                    borrowDate,
-                    borrowTime
-            );
-
-            LocalDateTime eventEndDateTime = LocalDateTime.of(
-                    eventDate,
-                    eventEnd
-            );
-
-            if (borrowStart.isBefore(eventEndDateTime)) {
-
-                return equipmentService.getAvailableQuantity(
-                        equipment.getEquipmentId(),
-                        borrowDate,
-                        borrowTime,
-                        eventDate,
-                        eventEnd
-                );
-            }
-        }
-
-        /*
-         * Equipment can be added before schedules are selected.
-         * Final validation still requires the applicable schedules.
-         */
-        return equipment.getTotalQuantity();
+        return equipmentService.getAvailableStock(
+                equipment.getEquipmentId()
+        );
     }
 
     public void rebuildEquipmentRows() {
@@ -276,15 +217,13 @@ public class EquipmentCartManager {
         Label nameLabel = new Label(item.getEquipmentName());
         nameLabel.getStyleClass().add("equipment-row-name");
 
-        Equipment equipment =
-                equipmentCache.get(item.getEquipmentId());
-
-        int totalStock = equipment != null
-                ? equipment.getTotalQuantity()
-                : 0;
+        int availableStock =
+                getAvailableQuantityForCurrentForm(
+                        equipmentCache.get(item.getEquipmentId())
+                );
 
         Label availableLabel = new Label(
-                "Total stock: " + totalStock
+                "Available stock: " + availableStock
         );
 
         availableLabel.getStyleClass().add(
@@ -358,7 +297,9 @@ public class EquipmentCartManager {
             if (newQuantity > available) {
                 showError(
                         "Only " + available
-                                + " unit(s) are available for the selected period."
+                                + " unit(s) of "
+                                + item.getEquipmentName()
+                                + " are left in stock."
                 );
                 return;
             }

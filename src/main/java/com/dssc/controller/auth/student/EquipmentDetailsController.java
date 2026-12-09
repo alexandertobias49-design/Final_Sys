@@ -13,8 +13,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.sql.SQLException;
 
 public class EquipmentDetailsController {
@@ -81,10 +79,6 @@ public class EquipmentDetailsController {
                         + safe(equipment.getCategoryName())
         );
 
-        equipmentStatusLabel.setText(
-                safe(equipment.getEquipmentStatus())
-        );
-
         equipmentDescriptionLabel.setText(
                 safe(equipment.getDescription())
         );
@@ -93,13 +87,12 @@ public class EquipmentDetailsController {
                 String.valueOf(equipment.getTotalQuantity())
         );
 
-        // Calculate available quantity for today's schedule
+        // Remaining stock for any date: total minus Pending/Approved quantities
+        int availableQuantity = 0;
+
         try {
-            int availableQuantity = equipmentDAO.getAvailableQuantity(
-                    equipment.getEquipmentId(),
-                    LocalDate.now(),
-                    LocalTime.MIN,
-                    LocalTime.MAX
+            availableQuantity = equipmentDAO.getAvailableStock(
+                    equipment.getEquipmentId()
             );
 
             equipmentAvailableQuantityLabel.setText(
@@ -115,7 +108,17 @@ public class EquipmentDetailsController {
 
         setEquipmentImage(equipment.getImagePath());
 
-        updateStatusStyle(equipment.getEquipmentStatus());
+        /*
+         * Same rule as the equipment card and the list filter:
+         * Unavailable means the item is inactive or has no stock left.
+         */
+        boolean active = "Active".equalsIgnoreCase(equipment.getEquipmentStatus());
+        boolean unavailable = !active || availableQuantity <= 0;
+        String statusText = unavailable ? "Unavailable" : "Available";
+
+        equipmentStatusLabel.setText(statusText);
+
+        updateStatusStyle(statusText);
     }
 
     // Load equipment image or show fallback

@@ -16,8 +16,6 @@ import javafx.scene.image.ImageView;
 import javafx.event.ActionEvent;
 
 import java.sql.SQLException;
-import java.time.LocalDate;
-import java.time.LocalTime;
 
 
 public class EquipmentCardController {
@@ -103,15 +101,15 @@ public class EquipmentCardController {
         );
 
         // ======================================================
-        // AVAILABILITY (units left for today)
+        // AVAILABILITY (units left for any date)
         // ======================================================
 
-        Integer availableToday = availableToday(equipment);
+        Integer availableNow = availableUnits(equipment);
 
-        if (availableToday != null) {
+        if (availableNow != null) {
 
             equipmentAvailableLabel.setText(
-                    "Available: " + availableToday
+                    "Available: " + availableNow
                             + " of " + equipment.getTotalQuantity()
             );
 
@@ -128,12 +126,12 @@ public class EquipmentCardController {
 
         boolean active = "Active".equalsIgnoreCase(equipment.getEquipmentStatus());
         boolean soldOut = active
-                && availableToday != null
-                && availableToday <= 0;
+                && availableNow != null
+                && availableNow <= 0;
         boolean unavailable = !active || soldOut;
         boolean lowStock = !unavailable
-                && availableToday != null
-                && availableToday < equipment.getTotalQuantity();
+                && availableNow != null
+                && availableNow < equipment.getTotalQuantity();
 
         String equipmentStatus;
         String badgeClass;
@@ -187,20 +185,20 @@ public class EquipmentCardController {
     }
 
     // ==========================================================
-    // AVAILABILITY FOR TODAY
+    // AVAILABILITY FOR ANY DATE
     // ==========================================================
 
-    /** @return remaining units for today, or null when it cannot be read. */
-    private Integer availableToday(Equipment equipment) {
+    /**
+     * Remaining stock for any date, or null when it cannot be read.
+     * A Pending or Approved reservation holds its quantity, so a fully
+     * committed item shows 0 units and the card becomes Unavailable.
+     */
+    private Integer availableUnits(Equipment equipment) {
 
         try {
 
-            return equipmentDAO.getAvailableQuantity(
-                    equipment.getEquipmentId(),
-                    LocalDate.now(),
-                    LocalTime.MIN,
-                    LocalTime.MAX
-            );
+            return equipmentDAO.getAvailableStock(
+                    equipment.getEquipmentId());
 
         } catch (SQLException exception) {
 

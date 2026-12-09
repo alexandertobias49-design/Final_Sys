@@ -154,4 +154,16 @@ public class EquipmentServiceImpl implements EquipmentService {
             return false;
         }
     }
+
+    @Override
+    public int getAvailableStock(int equipmentId) {
+        try {
+            return equipmentDAO.getAvailableStock(equipmentId);
+        } catch (SQLException e) {
+            System.err.println(
+                    "Error reading equipment stock: " + e.getMessage()
+            );
+            return 0;
+        }
+    }
 }

@@ -118,8 +118,11 @@ Availability rules
 
 * Classroom: overlapping `Pending`/`Approved` records on the same room block a
   new slot.
-* Equipment: available stock = `total_quantity` minus quantities committed to
-  overlapping `Pending`/`Approved` reservations. Stock is never stored twice.
+* Equipment: one stock pool for every date. Available stock =
+  `total_quantity` minus every quantity committed to `Pending`/`Approved`
+  reservations. The booking check refuses a request that would exceed it, so
+  the same unit cannot be promised twice on different dates. Stock is never
+  stored twice.
 * `Rejected` and `Cancelled` release resources automatically.
 * Approving re-checks while excluding the record itself.
 * A booking locks the classroom or equipment row while it re-checks and inserts,

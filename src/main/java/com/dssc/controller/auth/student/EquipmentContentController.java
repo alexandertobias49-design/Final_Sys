@@ -16,8 +16,10 @@ import javafx.scene.control.ComboBox;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 public class EquipmentContentController {
@@ -28,6 +30,10 @@ public class EquipmentContentController {
 
     // Original equipment data from database
     private List<Equipment> equipmentList = new ArrayList<>();
+
+    // Remaining stock per equipment id, read once when the list loads.
+    // The Available/Unavailable filter uses the same number as the card.
+    private final Map<Integer, Integer> stockByEquipmentId = new HashMap<>();
 
     // For View Details
     private StudentDashboardController dashboardController;
@@ -120,6 +126,15 @@ public class EquipmentContentController {
 
         if (equipmentList == null) {
             equipmentList = new ArrayList<>();
+        }
+
+        // One stock read per item, so filtering never queries again.
+        stockByEquipmentId.clear();
+        for (Equipment equipment : equipmentList) {
+            stockByEquipmentId.put(
+                    equipment.getEquipmentId(),
+                    equipmentService.getAvailableStock(equipment.getEquipmentId())
+            );
         }
     }
 
@@ -243,7 +258,7 @@ public class EquipmentContentController {
                     );
                 })
 
-                // Availability filter
+                // Availability filter: same meaning as the card badge.
                 .filter(equipment -> {
 
                     if (selectedAvailability == null
@@ -251,18 +266,12 @@ public class EquipmentContentController {
                         return true;
                     }
 
-                    String status = equipment.getEquipmentStatus();
-
-                    if (status == null) {
-                        return false;
-                    }
-
                     if (selectedAvailability.equals("Available")) {
-                        return status.equalsIgnoreCase("Active");
+                        return isAvailable(equipment);
                     }
 
                     if (selectedAvailability.equals("Unavailable")) {
-                        return status.equalsIgnoreCase("Unavailable");
+                        return !isAvailable(equipment);
                     }
 
                     return true;
@@ -340,46 +349,22 @@ public class EquipmentContentController {
 
 
     // =========================================================
-    // AVAILABILITY FILTER - FIXED
+    // AVAILABILITY (same rule as the card badge)
     // =========================================================
 
-    private boolean matchesAvailabilityFilter(
-            String equipmentStatus,
-            String selectedAvailability
-    ) {
+    /**
+     * Available means: the item is Active and it still has stock.
+     * Stock is total_quantity minus every Pending/Approved quantity, any date.
+     */
+    private boolean isAvailable(Equipment equipment) {
 
-        // No filter selected
-        if (selectedAvailability == null
-                || selectedAvailability.equalsIgnoreCase("All Status")) {
-            return true;
-        }
-
-        // Ignore null or empty database status
-        if (equipmentStatus == null || equipmentStatus.isBlank()) {
+        if (!"Active".equalsIgnoreCase(equipment.getEquipmentStatus())) {
             return false;
         }
 
-        // Normalize database status
-        String status = equipmentStatus
-                .trim()
-                .replace("_", " ")
-                .replace("-", " ")
-                .replaceAll("\\s+", " ")
-                .toLowerCase(Locale.ROOT);
+        Integer stock = stockByEquipmentId.get(equipment.getEquipmentId());
 
-        // Available filter
-        if (selectedAvailability.equalsIgnoreCase("Available")) {
-            return status.equals("available");
-        }
-
-        // Unavailable filter
-        if (selectedAvailability.equalsIgnoreCase("Unavailable")) {
-            return status.equals("unavailable")
-                    || status.equals("not available")
-                    || status.equals("out of stock");
-        }
-
-        return true;
+        return stock != null && stock > 0;
     }
 
 

@@ -405,6 +405,61 @@ public class EquipmentDAOImpl implements EquipmentDAO {
         }
     }
 
+    /**
+     * Stock left for ANY date: total_quantity minus every Pending/Approved
+     * quantity. The card and the details page use this number, so a fully
+     * committed item shows as Unavailable even when the reservation is on
+     * another date. Nothing is stored twice and nothing is deducted, so a
+     * rejected or cancelled row gives the stock back at once.
+     */
+    @Override
+    public int getAvailableStock(int equipmentId) throws SQLException {
+
+        if (equipmentId <= 0) {
+            return 0;
+        }
+
+        String sql = """
+                SELECT e.total_quantity,
+                       e.equipment_status,
+                       COALESCE((
+                           SELECT SUM(ri.quantity)
+                           FROM reservationitem ri
+                           JOIN equipment_reservation er
+                               ON er.reservation_id = ri.equipment_reservation_id
+                           JOIN reservation r
+                               ON r.reservation_id = er.reservation_id
+                           WHERE ri.equipment_id = e.equipment_id
+                             AND r.reservation_status IN ('Pending', 'Approved')
+                       ), 0) AS committed
+                FROM equipment e
+                WHERE e.equipment_id = ?
+                """;
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, equipmentId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                if (!resultSet.next()) {
+                    return 0;
+                }
+
+                if (!"Active".equalsIgnoreCase(
+                        resultSet.getString("equipment_status"))) {
+                    return 0;
+                }
+
+                int total = resultSet.getInt("total_quantity");
+                int committed = resultSet.getInt("committed");
+
+                return Math.max(0, total - committed);
+            }
+        }
+    }
+
     // --------------------------------------------------
     // RESULT MAPPING
     // --------------------------------------------------

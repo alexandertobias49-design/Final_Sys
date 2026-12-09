@@ -37,4 +37,10 @@ public interface EquipmentService {
     boolean updateEquipment(Equipment equipment);
 
     boolean deleteEquipment(int equipmentId);
+
+    /**
+     * Remaining stock for any date: total_quantity minus every Pending/Approved
+     * quantity. Returns 0 when the item is inactive or the read fails.
+     */
+    int getAvailableStock(int equipmentId);
 }

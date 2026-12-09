@@ -536,6 +536,12 @@ public class ReservationDAOImpl implements ReservationDAO {
                 return false;
             }
 
+            /*
+             * One stock pool for every date. Every Pending/Approved quantity
+             * counts, whatever its borrow period, because the screens show one
+             * "available" number for the item. A Rejected or Cancelled row
+             * stops counting and gives its stock back.
+             */
             String reservedSql = """
                     SELECT COALESCE(SUM(ri.quantity), 0)
                     FROM reservationitem ri
@@ -543,16 +549,10 @@ public class ReservationDAOImpl implements ReservationDAO {
                     JOIN reservation r ON r.reservation_id = er.reservation_id
                     WHERE ri.equipment_id = ?
                       AND r.reservation_status IN ('Pending', 'Approved')
-                      AND TIMESTAMP(er.borrow_date, er.borrow_time) < TIMESTAMP(?, ?)
-                      AND TIMESTAMP(er.return_date, er.return_time) > TIMESTAMP(?, ?)
                     """;
             int reservedQuantity;
             try (PreparedStatement statement = connection.prepareStatement(reservedSql)) {
                 statement.setInt(1, equipmentId);
-                statement.setDate(2, Date.valueOf(returnDate));
-                statement.setTime(3, Time.valueOf(returnTime));
-                statement.setDate(4, Date.valueOf(borrowDate));
-                statement.setTime(5, Time.valueOf(borrowTime));
                 try (ResultSet resultSet = statement.executeQuery()) {
                     reservedQuantity = resultSet.next() ? resultSet.getInt(1) : 0;
                 }
