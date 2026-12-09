@@ -41,8 +41,10 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 import java.net.URL;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -93,6 +95,8 @@ public class AdminReservationController extends AdminRefreshable {
     private final ClassroomDAO classroomDAO;
     private final ImageStorageService imageStorageService;
     private final ObservableList<Reservation> rows = FXCollections.observableArrayList();
+    /** Item names per equipment reservation, for the Classroom / Equipment column. */
+    private final Map<Integer, String> equipmentNames = new HashMap<>();
 
     private List<Reservation> allReservations = List.of();
     private Reservation selected;
@@ -153,9 +157,12 @@ public class AdminReservationController extends AdminRefreshable {
 
         resourceColumn.setCellValueFactory(data -> {
             Reservation reservation = data.getValue();
-            return new SimpleStringProperty(reservation.isEquipmentReservation()
-                    ? "No classroom"
-                    : (reservation.getClassroomName() == null ? "-" : reservation.getClassroomName()));
+            if (reservation.isEquipmentReservation()) {
+                String names = equipmentNames.get(reservation.getReservationId());
+                return new SimpleStringProperty(names == null ? "-" : names);
+            }
+            return new SimpleStringProperty(reservation.getClassroomName() == null
+                    ? "-" : reservation.getClassroomName());
         });
 
         scheduleColumn.setCellValueFactory(data ->
@@ -189,7 +196,38 @@ public class AdminReservationController extends AdminRefreshable {
     @Override
     public void refreshData() {
         allReservations = reservationService.getAllReservations();
+        loadEquipmentNames();
         applyFilters();
+    }
+
+    /**
+     * Reads the reserved item names once per refresh, so the table column shows
+     * "Laptop, Projector" instead of a classroom name for equipment requests.
+     */
+    private void loadEquipmentNames() {
+        equipmentNames.clear();
+        for (Reservation reservation : allReservations) {
+            if (reservation.isEquipmentReservation()) {
+                equipmentNames.put(
+                        reservation.getReservationId(),
+                        equipmentNamesFor(reservation.getReservationId()));
+            }
+        }
+    }
+
+    private String equipmentNamesFor(int reservationId) {
+        List<ReservationItem> items = reservationService.getEquipmentItems(reservationId);
+        if (items.isEmpty()) {
+            return "No equipment";
+        }
+        StringBuilder names = new StringBuilder();
+        for (ReservationItem item : items) {
+            if (names.length() > 0) {
+                names.append(", ");
+            }
+            names.append(item.getEquipmentName());
+        }
+        return names.toString();
     }
 
     private void applyFilters() {
@@ -206,7 +244,8 @@ public class AdminReservationController extends AdminRefreshable {
                 .filter(reservation -> query.isEmpty()
                         || contains(reservation.getReservationCode(), query)
                         || contains(reservation.getUserName(), query)
-                        || contains(reservation.getClassroomName(), query))
+                        || contains(reservation.getClassroomName(), query)
+                        || contains(equipmentNames.get(reservation.getReservationId()), query))
                 .toList();
 
         rows.setAll(filtered);
