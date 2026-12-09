@@ -202,13 +202,6 @@ public class MakeReservationContentController {
                 equipmentService,
                 equipmentRowsContainer,
 
-                () -> equipmentBorrowDate,
-                () -> equipmentBorrowTime,
-                () -> returnDate,
-                () -> returnTime,
-                () -> reservationDate,
-                () -> endTime,
-
                 this::updateSummary,
                 this::resetAvailabilityCheck,
                 this::updateReturnScheduleVisibility,
@@ -669,22 +662,6 @@ public class MakeReservationContentController {
 
         equipmentCartManager.rebuildEquipmentRows();
     }
-
-    @FXML
-    private void handleDecreaseQuantity(ActionEvent event) {
-        // Dynamic equipment rows use their own event handlers.
-    }
-
-    @FXML
-    private void handleIncreaseQuantity(ActionEvent event) {
-        // Dynamic equipment rows use their own event handlers.
-    }
-
-    @FXML
-    private void handleRemoveEquipment(ActionEvent event) {
-        // Dynamic equipment rows use their own event handlers.
-    }
-
 
     // =========================================================
     // EQUIPMENT SCHEDULE VISIBILITY

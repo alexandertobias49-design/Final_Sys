@@ -14,11 +14,8 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.Map;
 import java.util.function.Consumer;
-import java.util.function.Supplier;
 
 public class EquipmentCartManager {
 
@@ -26,13 +23,6 @@ public class EquipmentCartManager {
     private final Map<Integer, Equipment> equipmentCache;
     private final EquipmentService equipmentService;
     private final VBox equipmentRowsContainer;
-
-    private final Supplier<LocalDate> equipmentBorrowDateSupplier;
-    private final Supplier<LocalTime> equipmentBorrowTimeSupplier;
-    private final Supplier<LocalDate> returnDateSupplier;
-    private final Supplier<LocalTime> returnTimeSupplier;
-    private final Supplier<LocalDate> reservationDateSupplier;
-    private final Supplier<LocalTime> eventEndTimeSupplier;
 
     private final Runnable updateSummaryCallback;
     private final Runnable resetAvailabilityCallback;
@@ -45,12 +35,6 @@ public class EquipmentCartManager {
             Map<Integer, Equipment> equipmentCache,
             EquipmentService equipmentService,
             VBox equipmentRowsContainer,
-            Supplier<LocalDate> equipmentBorrowDateSupplier,
-            Supplier<LocalTime> equipmentBorrowTimeSupplier,
-            Supplier<LocalDate> returnDateSupplier,
-            Supplier<LocalTime> returnTimeSupplier,
-            Supplier<LocalDate> reservationDateSupplier,
-            Supplier<LocalTime> eventEndTimeSupplier,
             Runnable updateSummaryCallback,
             Runnable resetAvailabilityCallback,
             Runnable updateReturnScheduleVisibilityCallback,
@@ -61,13 +45,6 @@ public class EquipmentCartManager {
         this.equipmentCache = equipmentCache;
         this.equipmentService = equipmentService;
         this.equipmentRowsContainer = equipmentRowsContainer;
-
-        this.equipmentBorrowDateSupplier = equipmentBorrowDateSupplier;
-        this.equipmentBorrowTimeSupplier = equipmentBorrowTimeSupplier;
-        this.returnDateSupplier = returnDateSupplier;
-        this.returnTimeSupplier = returnTimeSupplier;
-        this.reservationDateSupplier = reservationDateSupplier;
-        this.eventEndTimeSupplier = eventEndTimeSupplier;
 
         this.updateSummaryCallback = updateSummaryCallback;
         this.resetAvailabilityCallback = resetAvailabilityCallback;

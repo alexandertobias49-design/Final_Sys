@@ -13,15 +13,10 @@ import com.dssc.util.WindowDragHelper;
 
 public class Main extends Application {
 
-    private double dragX, dragY;
-    private boolean dragging;
-
     @Override
     public void start(Stage stage) throws Exception {
         Parent root = new FXMLLoader(
-//                getClass().getResource("/com.dssc/view/auth/student/StudentDashboard.fxml")).load();
                 getClass().getResource("/com.dssc/view/auth/Login.fxml")).load();
-//               getClass().getResource("/com.dssc/view/auth/registration.fxml")).load();
 
        //Windows Minimize
         Button btnMin = (Button) root.lookup(".btn-minimize");
