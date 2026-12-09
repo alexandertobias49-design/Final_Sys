@@ -218,7 +218,7 @@ public class AdminReservationController extends AdminRefreshable {
     private String equipmentNamesFor(int reservationId) {
         List<ReservationItem> items = reservationService.getEquipmentItems(reservationId);
         if (items.isEmpty()) {
-            return "No equipment";
+            return "-";
         }
         StringBuilder names = new StringBuilder();
         for (ReservationItem item : items) {
@@ -540,7 +540,7 @@ public class AdminReservationController extends AdminRefreshable {
                         : " \u00b7 " + reservation.getUserRole());
 
             String classroom = equipment
-                    ? "No classroom"
+                    ? "-"
                     : reservation.getClassroomName();
 
             String date = DisplayFormat.date(equipment

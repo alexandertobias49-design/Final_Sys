@@ -220,7 +220,7 @@ public class MyReservationsContentController {
     // FORMAT EQUIPMENT
     private String formatEquipment(List<ReservationItem> equipmentItems) {
         if (equipmentItems == null || equipmentItems.isEmpty()) {
-            return "No equipment";
+            return "-";
         }
 
         return equipmentItems.stream()

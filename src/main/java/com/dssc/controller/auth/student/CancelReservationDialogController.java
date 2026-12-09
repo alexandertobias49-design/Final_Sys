@@ -138,7 +138,7 @@ public class CancelReservationDialogController {
 
         lblReservationId.setText("-");
         lblClassroom.setText("-");
-        lblEquipment.setText("No equipment");
+        lblEquipment.setText("-");
         lblDate.setText("-");
         lblTime.setText("-");
         lblReturnSchedule.setText("-");
@@ -150,7 +150,7 @@ public class CancelReservationDialogController {
     private String formatEquipment(List<ReservationItem> items) {
 
         if (items == null || items.isEmpty()) {
-            return "No equipment";
+            return "-";
         }
 
         return items.stream()

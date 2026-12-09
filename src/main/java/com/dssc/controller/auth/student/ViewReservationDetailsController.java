@@ -167,7 +167,7 @@ public class ViewReservationDetailsController {
             List<ReservationItem> equipmentItems
     ) {
         if (equipmentItems == null || equipmentItems.isEmpty()) {
-            return "No equipment";
+            return "-";
         }
 
         return equipmentItems.stream()
