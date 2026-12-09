@@ -1,0 +1,160 @@
+
+/* =========================================
+   EQUIPMENT DETAILS PAGE
+   ========================================= */
+
+.details-scroll {
+    -fx-background-color: #f3f6fb;
+    -fx-background: #f3f6fb;
+    -fx-border-color: transparent;
+}
+
+.details-page {
+    -fx-background-color: #f3f6fb;
+    -fx-padding: 25px;
+}
+
+/* =========================================
+   MAIN DETAILS CARD
+   ========================================= */
+
+.details-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-padding: 25px;
+    -fx-spacing: 30px;
+}
+
+/* =========================================
+   IMAGE SECTION
+   ========================================= */
+
+.gallery-section {
+    -fx-spacing: 12px;
+}
+
+.section-heading {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #263449;
+}
+
+.image-placeholder {
+    -fx-background-color: #f1f4f8;
+    -fx-background-radius: 12px;
+    -fx-border-color: #dce3ec;
+    -fx-border-radius: 12px;
+    -fx-border-style: dashed;
+    -fx-alignment: center;
+}
+
+.no-image-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #8a96a8;
+    -fx-font-weight: bold;
+}
+
+/* =========================================
+   EQUIPMENT INFORMATION
+   ========================================= */
+
+.equipment-information {
+    -fx-spacing: 12px;
+}
+
+.equipment-title {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.equipment-meta {
+    -fx-font-size: 14px;
+    -fx-text-fill: #748196;
+}
+
+.description-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #536175;
+    -fx-line-spacing: 4px;
+}
+
+/* =========================================
+   STATUS BADGES
+   ========================================= */
+
+.status-badge {
+    -fx-padding: 6px 14px;
+    -fx-background-radius: 20px;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.status-available {
+    -fx-background-color: #e5f7ed;
+    -fx-text-fill: #16834b;
+}
+
+.status-unavailable {
+    -fx-background-color: #fdeaea;
+    -fx-text-fill: #c0392b;
+}
+
+/* =========================================
+   INFORMATION BOXES
+   ========================================= */
+
+.information-boxes {
+    -fx-spacing: 16px;
+}
+
+.information-box {
+    -fx-background-color: #f5f7fb;
+    -fx-background-radius: 10px;
+    -fx-padding: 18px;
+    -fx-border-color: #e6ebf2;
+    -fx-border-radius: 10px;
+}
+
+.information-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #758197;
+}
+
+.information-value {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #263449;
+}
+
+/* =========================================
+   ACTION BUTTONS
+   ========================================= */
+
+.select-button {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 18px;
+    -fx-cursor: hand;
+}
+
+.select-button:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.back-button {
+    -fx-background-color: #e9eef5;
+    -fx-text-fill: #344256;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 18px;
+    -fx-cursor: hand;
+}
+
+.back-button:hover {
+    -fx-background-color: #dce4ef;
+}

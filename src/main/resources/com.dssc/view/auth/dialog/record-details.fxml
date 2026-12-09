@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- StackPane: layout that layers its children on top of each other; controller class com.dssc.controller.auth.admin.RecordDetailsDialogController; CSS style "record-details-overlay". -->
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.dssc.controller.auth.admin.RecordDetailsDialogController"
+           styleClass="record-details-overlay"
+           stylesheets="@../../../css/dialog/record-details.css">
+
+    <!-- children: lists the child nodes of this container. -->
+    <children>
+
+        <!-- StackPane: layout that layers its children on top of each other; CSS style "record-details-card-container". -->
+        <StackPane maxHeight="-Infinity"
+                   maxWidth="600.0"
+                   styleClass="record-details-card-container"
+                   StackPane.alignment="CENTER">
+
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+
+                <!-- VBox: layout that stacks its children one under another; CSS style "record-details-card". -->
+                <VBox maxHeight="-Infinity"
+                      maxWidth="600.0"
+                      styleClass="record-details-card">
+
+                    <!-- children: lists the child nodes of this container. -->
+                    <children>
+
+                        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "record-details-header". -->
+                        <HBox alignment="CENTER_LEFT" styleClass="record-details-header">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- Label: shows read only text; text "Equipment Details"; controller field "dialogTitleLabel". -->
+                                <Label fx:id="dialogTitleLabel"
+                                       text="Equipment Details"
+                                       maxWidth="Infinity"
+                                       styleClass="record-details-title"
+                                       HBox.hgrow="ALWAYS"/>
+                            </children>
+                        </HBox>
+
+                        <!-- StackPane: layout that layers its children on top of each other; controller field "imageBox"; CSS style "record-details-hero". -->
+                        <StackPane fx:id="imageBox"
+                                   styleClass="record-details-hero">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- ImageView: node that shows an image; controller field "previewImage". -->
+                                <ImageView fx:id="previewImage"
+                                           fitWidth="240.0"
+                                           fitHeight="110.0"
+                                           preserveRatio="true"
+                                           smooth="true"/>
+                            </children>
+                        </StackPane>
+
+                        <!-- Label: shows read only text; text "Laptop (EQ-002)"; controller field "headingLabel". -->
+                        <Label fx:id="headingLabel"
+                               text="Laptop (EQ-002)"
+                               wrapText="true"
+                               styleClass="record-details-heading">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
+                            <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
+                                <Insets top="18.0"/>
+                            </VBox.margin>
+                        </Label>
+
+                        <!-- HBox: layout that lines its children up in one horizontal row; controller field "statsBox"; CSS style "record-details-stats". -->
+                        <HBox fx:id="statsBox"
+                              spacing="10.0"
+                              styleClass="record-details-stats">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
+                            <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
+                                <Insets top="14.0"/>
+                            </VBox.margin>
+                        </HBox>
+
+                        <!-- VBox: layout that stacks its children one under another; controller field "fieldsBox"; CSS style "record-details-fields". -->
+                        <VBox fx:id="fieldsBox"
+                              spacing="8.0"
+                              styleClass="record-details-fields">
+                            <!-- VBox.margin: extra space around this child inside its VBox. -->
+                            <VBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
+                                <Insets top="14.0"/>
+                            </VBox.margin>
+                        </VBox>
+
+                        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "record-details-footer". -->
+                        <HBox alignment="CENTER_RIGHT" styleClass="record-details-footer">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- Button: clickable button that runs a handler; text "OK"; runs handleClose() when used. -->
+                                <Button text="OK"
+                                        mnemonicParsing="false"
+                                        defaultButton="true"
+                                        minWidth="104.0"
+                                        prefWidth="104.0"
+                                        styleClass="record-details-ok-button"
+                                        onAction="#handleClose"/>
+                            </children>
+                        </HBox>
+
+                    </children>
+                </VBox>
+
+                <!-- Button: clickable button that runs a handler; runs handleClose() when used; CSS style "record-details-close-button". -->
+                <Button focusTraversable="false"
+                        minWidth="30.0"
+                        minHeight="30.0"
+                        prefWidth="30.0"
+                        prefHeight="30.0"
+                        maxWidth="30.0"
+                        maxHeight="30.0"
+                        styleClass="record-details-close-button"
+                        onAction="#handleClose"
+                        StackPane.alignment="TOP_RIGHT">
+                    <!-- graphic: sets the icon node shown on the control. -->
+                    <graphic>
+                        <!-- SVGPath: vector icon drawn from path commands; CSS style "record-details-close-icon". -->
+                        <SVGPath content="M0,0 L11,11 M11,0 L0,11"
+                                 fill="TRANSPARENT"
+                                 strokeLineCap="ROUND"
+                                 strokeWidth="1.8"
+                                 styleClass="record-details-close-icon"/>
+                    </graphic>
+                    <!-- StackPane.margin: extra space around this child inside its StackPane. -->
+                    <StackPane.margin>
+                        <!-- Insets: space amounts for top, right, bottom and left. -->
+                        <Insets top="16.0" right="16.0"/>
+                    </StackPane.margin>
+                </Button>
+
+            </children>
+        </StackPane>
+
+    </children>
+</StackPane>

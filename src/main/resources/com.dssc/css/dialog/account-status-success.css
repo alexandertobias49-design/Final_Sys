@@ -1,0 +1,163 @@
+/* =========================================================
+   ACCOUNT STATUS UPDATED DIALOG
+   Visual style reference: modern success modal (green check in
+   a pale halo, centred title and message, blue OK button).
+   All colours are looked-up colours; change them in one place.
+   ========================================================= */
+
+.root,
+.account-status-success-overlay {
+    -status-scrim: rgba(11, 27, 48, 0.45);
+    -status-surface: #FFFFFF;
+    -status-title: #0F2A47;
+    -status-muted: #6B7C93;
+    -status-close: #94A3B8;
+    -status-check: #22C55E;
+    -status-check-halo: #E7F8EE;
+    -status-accent: #1677FF;
+    -status-accent-hover: #0F63D6;
+    -status-accent-pressed: #0B54B8;
+    -status-panel: #F4F7FB;
+    -status-shadow: rgba(11, 27, 48, 0.26);
+    -status-focus: rgba(22, 119, 255, 0.30);
+}
+
+/* =========================================
+   OVERLAY
+   ========================================= */
+
+.account-status-success-overlay {
+    -fx-background-color: -status-scrim;
+    -fx-alignment: center;
+    -fx-padding: 24;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+
+/* =========================================
+   CARD
+   ========================================= */
+
+.account-status-success-card-container {
+    -fx-background-color: -status-surface;
+    -fx-background-radius: 22;
+    -fx-effect: dropshadow(gaussian, -status-shadow, 46, 0.0, 0, 18);
+}
+
+.account-status-success-card {
+    -fx-background-color: transparent;
+    -fx-padding: 34 40 30 40;
+    -fx-spacing: 0;
+    -fx-alignment: top-center;
+}
+
+/* =========================================
+   CLOSE
+   ========================================= */
+
+.account-status-success-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 15;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.account-status-success-close-button:hover {
+    -fx-background-color: -status-panel;
+}
+
+.account-status-success-close-button:pressed {
+    -fx-background-color: -status-check-halo;
+}
+
+.account-status-success-close-icon {
+    -fx-stroke: -status-close;
+    -fx-fill: transparent;
+}
+
+.account-status-success-close-button:hover .account-status-success-close-icon {
+    -fx-stroke: -status-title;
+}
+
+/* =========================================
+   SUCCESS ICON
+   ========================================= */
+
+.account-status-success-halo {
+    -fx-background-color: -status-check-halo;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 60; -fx-pref-width: 60; -fx-max-width: 60;
+    -fx-min-height: 60; -fx-pref-height: 60; -fx-max-height: 60;
+}
+
+.account-status-success-icon {
+    -fx-background-color: -status-check;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 44; -fx-pref-width: 44; -fx-max-width: 44;
+    -fx-min-height: 44; -fx-pref-height: 44; -fx-max-height: 44;
+}
+
+.account-status-success-check {
+    -fx-text-fill: -status-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 3 0;
+}
+
+/* =========================================
+   TEXT
+   ========================================= */
+
+.account-status-success-title {
+    -fx-text-fill: -status-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.account-status-success-message {
+    -fx-text-fill: -status-muted;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-line-spacing: 2px;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+/* =========================================
+   OK BUTTON
+   ========================================= */
+
+.account-status-success-ok-button {
+    -fx-background-color: -status-accent;
+    -fx-background-radius: 9;
+    -fx-border-color: transparent;
+    -fx-text-fill: -status-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-min-height: 46;
+    -fx-pref-height: 46;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.account-status-success-ok-button:hover {
+    -fx-background-color: -status-accent-hover;
+}
+
+.account-status-success-ok-button:pressed {
+    -fx-background-color: -status-accent-pressed;
+}
+
+.account-status-success-ok-button:focused {
+    -fx-effect: dropshadow(gaussian, -status-focus, 12, 0.0, 0, 0);
+}

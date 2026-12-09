@@ -1,0 +1,223 @@
+/* =========================================================
+   CANCEL RESERVATION CONFIRMATION
+   ========================================================= */
+
+.cancel-overlay {
+    -fx-background-color: transparent;
+    -fx-padding: 36;
+    -fx-alignment: center;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial;
+}
+
+/* OUTER SHADOW HOLDER */
+
+.cancel-card-container {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-max-width: 550px;
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(0, 0, 0, 0.30),
+            32,
+            0.0,
+            0,
+            10
+    );
+}
+
+/* WHITE CARD */
+
+.cancel-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-insets: 0;
+    -fx-background-radius: 24px;
+    -fx-padding: 28px 34px 30px 34px;
+    -fx-spacing: 13px;
+    -fx-alignment: top-center;
+    -fx-max-width: 550px;
+}
+
+/* WARNING ICON */
+
+.cancel-warning-halo {
+    -fx-background-color: #FDE8EA;
+    -fx-background-radius: 40px;
+    -fx-alignment: center;
+}
+
+.cancel-warning-circle {
+    -fx-background-color: #E32936;
+    -fx-background-radius: 30px;
+    -fx-alignment: center;
+}
+
+.cancel-warning-mark {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+/* HEADING */
+
+.cancel-title {
+    -fx-text-fill: #112A46;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.cancel-subtitle {
+    -fx-text-fill: #526B8E;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-line-spacing: 3px;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+/* DETAILS PANEL */
+
+.cancel-details {
+    -fx-background-color: #F3F6FA;
+    -fx-background-radius: 17px;
+    -fx-background-insets: 0;
+    -fx-padding: 12px 22px 14px 22px;
+    -fx-max-width: 482px;
+}
+
+.cancel-info-row {
+    -fx-min-height: 33px;
+    -fx-pref-height: -1;
+    -fx-padding: 6px 0 6px 0;
+    -fx-spacing: 8px;
+}
+
+.cancel-key {
+    -fx-text-fill: #4D6485;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+}
+
+.cancel-value {
+    -fx-text-fill: #102A4D;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: right;
+    -fx-alignment: center-right;
+}
+
+.cancel-purpose-value {
+    -fx-text-fill: #102A4D;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-line-spacing: 3px;
+}
+
+.cancel-divider {
+    -fx-background-color: #DCE4EE;
+}
+
+/* STATUS BADGES */
+
+.cancel-status-badge {
+    -fx-background-radius: 18px;
+    -fx-padding: 6px 13px;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.cancel-status-pending {
+    -fx-background-color: #FFF1C7;
+    -fx-text-fill: #B77912;
+}
+
+.cancel-status-approved {
+    -fx-background-color: #DDF5E5;
+    -fx-text-fill: #218346;
+}
+
+.cancel-status-rejected {
+    -fx-background-color: #FCE3E3;
+    -fx-text-fill: #C33A3A;
+}
+
+.cancel-status-other {
+    -fx-background-color: #E8EDF3;
+    -fx-text-fill: #64758A;
+}
+
+/* BUTTON ROW */
+
+.cancel-buttons {
+    -fx-alignment: center;
+    -fx-spacing: 16px;
+}
+
+/* KEEP RESERVATION */
+
+.cancel-keep-button {
+    -fx-background-color: #FFFFFF;
+    -fx-background-insets: 0;
+    -fx-background-radius: 13px;
+    -fx-border-color: #1677FF;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 13px;
+    -fx-text-fill: #1677FF;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.cancel-keep-button:hover {
+    -fx-background-color: #F0F6FF;
+}
+
+.cancel-keep-button:pressed {
+    -fx-background-color: #E0ECFF;
+}
+
+/* CONFIRM CANCELLATION */
+
+.cancel-confirm-button {
+    -fx-background-color: #E32936;
+    -fx-background-insets: 0;
+    -fx-background-radius: 13px;
+    -fx-border-color: transparent;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.cancel-confirm-button:hover {
+    -fx-background-color: #CC202D;
+}
+
+.cancel-confirm-button:pressed {
+    -fx-background-color: #B91C28;
+}
+
+/* CLOSE X */
+
+.cancel-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 18px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.cancel-close-button:hover {
+    -fx-background-color: #F1F5F9;
+}

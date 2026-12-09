@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- HBox: layout that lines its children up in one horizontal row; controller class com.dssc.controller.auth.RegistrationController; CSS style "root-pane". -->
+<HBox styleClass="root-pane" stylesheets="@../../css/registration.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.dssc.controller.auth.RegistrationController">
+
+   <!-- StackPane: layout that layers its children on top of each other; CSS style "left-panel". -->
+   <StackPane minWidth="640.0" prefHeight="650.0" prefWidth="648.0" styleClass="left-panel" HBox.hgrow="ALWAYS">
+
+      <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "left-panel-overlay". -->
+      <Region styleClass="left-panel-overlay" />
+
+      <!-- VBox: layout that stacks its children one under another; CSS style "left-panel-content". -->
+      <VBox alignment="TOP_LEFT" maxWidth="1.7976931348623157E308" styleClass="left-panel-content">
+         <!-- padding: space between the border and the content. -->
+         <padding>
+            <!-- Insets: space amounts for top, right, bottom and left. -->
+            <Insets bottom="60.0" left="60.0" right="60.0" top="55.0" />
+         </padding>
+
+         <!-- Label: shows read only text; text "DSSC"; CSS style "brand-title". -->
+         <Label styleClass="brand-title" text="DSSC" />
+
+         <!-- Label: shows read only text; text "Classroom & Equipment Reserva..."; CSS style "brand-subtitle". -->
+         <Label styleClass="brand-subtitle" text="Classroom &amp; Equipment Reservation">
+            <!-- VBox.margin: extra space around this child inside its VBox. -->
+            <VBox.margin>
+               <!-- Insets: space amounts for top, right, bottom and left. -->
+               <Insets top="2.0" />
+            </VBox.margin>
+         </Label>
+
+         <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+         <Region VBox.vgrow="ALWAYS" />
+
+         <!-- VBox: layout that stacks its children one under another. -->
+         <VBox spacing="4.0">
+            <!-- Label: shows read only text; text "Reserve rooms and borrow equi..."; CSS style "tagline-white". -->
+            <Label styleClass="tagline-white" text="Reserve rooms and borrow equipment" />
+            <!-- Label: shows read only text; text "anytime, in a few clicks."; CSS style "tagline-blue". -->
+            <Label styleClass="tagline-blue" text="anytime, in a few clicks." />
+         </VBox>
+      </VBox>
+   </StackPane>
+
+   <!-- StackPane: layout that layers its children on top of each other; CSS style "right-panel". -->
+   <StackPane minWidth="500.0" prefHeight="650.0" prefWidth="542.0" styleClass="right-panel" HBox.hgrow="ALWAYS">
+      <!-- padding: space between the border and the content. -->
+      <padding>
+         <!-- Insets: space amounts for top, right, bottom and left. -->
+         <Insets bottom="20.0" left="40.0" right="40.0" top="20.0" />
+      </padding>
+      <!-- VBox: layout that stacks its children one under another. -->
+      <VBox maxHeight="-Infinity" maxWidth="490.0" prefWidth="490.0">
+         <!-- HBox: layout that lines its children up in one horizontal row. -->
+         <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <!-- StackPane: layout that layers its children on top of each other; CSS style "logo-box". -->
+            <StackPane maxHeight="44.0" maxWidth="44.0" minHeight="44.0" minWidth="44.0" prefHeight="44.0" prefWidth="44.0" styleClass="logo-box">
+               <!-- Label: shows read only text; text "D"; CSS style "logo-letter". -->
+               <Label styleClass="logo-letter" text="D" />
+            </StackPane>
+            <!-- Label: shows read only text; text "DSSC Reserve"; CSS style "brand-name". -->
+            <Label styleClass="brand-name" text="DSSC Reserve" />
+         </HBox>
+
+         <!-- Label: shows read only text; text "Create Account"; CSS style "form-title". -->
+         <Label styleClass="form-title" text="Create Account">
+            <!-- VBox.margin: extra space around this child inside its VBox. -->
+            <VBox.margin>
+               <!-- Insets: space amounts for top, right, bottom and left. -->
+               <Insets top="32.0" />
+            </VBox.margin>
+         </Label>
+         <!-- Label: shows read only text; text "Students and faculty only. Fi..."; CSS style "form-subtitle". -->
+         <Label styleClass="form-subtitle" text="Students and faculty only. Fill out the form below.">
+            <!-- VBox.margin: extra space around this child inside its VBox. -->
+            <VBox.margin>
+               <!-- Insets: space amounts for top, right, bottom and left. -->
+               <Insets top="2.0" />
+            </VBox.margin>
+         </Label>
+
+         <!-- HBox: layout that lines its children up in one horizontal row. -->
+         <HBox spacing="18.0">
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+               <!-- VBox: layout that stacks its children one under another. -->
+               <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                  <!-- children: lists the child nodes of this container. -->
+                  <children>
+                     <!-- Label: shows read only text; text "Full Name"; CSS style "field-label". -->
+                     <Label styleClass="field-label" text="Full Name" />
+
+                     <!-- TextField: input for a single line of text; controller field "txtFullName"; CSS style "form-input". -->
+                     <TextField fx:id="txtFullName" minHeight="44.0" prefHeight="44.0" promptText="Juan Dela Cruz" styleClass="form-input" />
+
+                  </children>
+               </VBox>
+               <!-- VBox: layout that stacks its children one under another. -->
+               <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                  <!-- children: lists the child nodes of this container. -->
+                  <children>
+                     <!-- Label: shows read only text; text "School ID"; CSS style "field-label". -->
+                     <Label styleClass="field-label" text="School ID" />
+
+                     <!-- TextField: input for a single line of text; controller field "txtSchoolId"; CSS style "form-input". -->
+                     <TextField fx:id="txtSchoolId" minHeight="44.0" prefHeight="44.0" promptText="2024-00123" styleClass="form-input" />
+
+                  </children>
+               </VBox>
+            </children>
+            <!-- VBox.margin: extra space around this child inside its VBox. -->
+            <VBox.margin>
+               <!-- Insets: space amounts for top, right, bottom and left. -->
+               <Insets top="22.0" />
+            </VBox.margin>
+         </HBox>
+
+         <!-- VBox: layout that stacks its children one under another. -->
+         <VBox spacing="6.0">
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+               <!-- Label: shows read only text; text "Email Address"; CSS style "field-label". -->
+               <Label styleClass="field-label" text="Email Address" />
+
+               <!-- TextField: input for a single line of text; controller field "txtEmail"; CSS style "form-input". -->
+               <TextField fx:id="txtEmail" minHeight="44.0" prefHeight="44.0" promptText="name@dssc.edu.ph" styleClass="form-input" />
+
+            </children>
+            <!-- VBox.margin: extra space around this child inside its VBox. -->
+            <VBox.margin>
+               <!-- Insets: space amounts for top, right, bottom and left. -->
+               <Insets top="16.0" />
+            </VBox.margin>
+         </VBox>
+
+         <!-- HBox: layout that lines its children up in one horizontal row. -->
+         <HBox spacing="18.0">
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+               <!-- VBox: layout that stacks its children one under another. -->
+               <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                  <!-- children: lists the child nodes of this container. -->
+                  <children>
+                     <!-- Label: shows read only text; text "Password"; CSS style "field-label". -->
+                     <Label styleClass="field-label" text="Password" />
+
+                     <!-- PasswordField: text input that hides the typed characters; controller field "pfPassword"; CSS style "form-input". -->
+                     <PasswordField fx:id="pfPassword" minHeight="44.0" prefHeight="44.0" promptText="Create password" styleClass="form-input" />
+
+                  </children>
+               </VBox>
+               <!-- VBox: layout that stacks its children one under another. -->
+               <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                  <!-- children: lists the child nodes of this container. -->
+                  <children>
+                     <!-- Label: shows read only text; text "Confirm Password"; CSS style "field-label". -->
+                     <Label styleClass="field-label" text="Confirm Password" />
+
+                     <!-- PasswordField: text input that hides the typed characters; controller field "pfConfirmPassword"; CSS style "form-input". -->
+                     <PasswordField fx:id="pfConfirmPassword" minHeight="44.0" prefHeight="44.0" promptText="Repeat password" styleClass="form-input" />
+
+                  </children>
+               </VBox>
+            </children>
+            <!-- VBox.margin: extra space around this child inside its VBox. -->
+            <VBox.margin>
+               <!-- Insets: space amounts for top, right, bottom and left. -->
+               <Insets top="16.0" />
+            </VBox.margin>
+         </HBox>
+
+         <!-- VBox: layout that stacks its children one under another. -->
+         <VBox spacing="6.0">
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+               <!-- Label: shows read only text; text "I am a"; CSS style "field-label". -->
+               <Label styleClass="field-label" text="I am a" />
+               <!-- HBox: layout that lines its children up in one horizontal row. -->
+               <HBox spacing="18.0">
+                  <!-- children: lists the child nodes of this container. -->
+                  <children>
+
+                     <!-- RadioButton: option in a group where only one can be chosen; text "Student"; controller field "rbStudent". -->
+                     <RadioButton fx:id="rbStudent" maxWidth="1.7976931348623157E308" minHeight="44.0" mnemonicParsing="false" prefHeight="44.0" selected="true" styleClass="role-radio" text="Student" HBox.hgrow="ALWAYS">
+
+                        <!-- toggleGroup: puts this button into a toggle group. -->
+                        <toggleGroup>
+                           <!-- ToggleGroup: keeps radio buttons together so only one is selected; controller field "rolegroup". -->
+                           <ToggleGroup fx:id="rolegroup" />
+                        </toggleGroup>
+
+                     </RadioButton>
+                     <!-- RadioButton: option in a group where only one can be chosen; text "Faculty"; controller field "rbFaculty". -->
+                     <RadioButton fx:id="rbFaculty" maxWidth="1.7976931348623157E308" minHeight="44.0" mnemonicParsing="false" prefHeight="44.0" styleClass="role-radio" text="Faculty" toggleGroup="$rolegroup" HBox.hgrow="ALWAYS" />
+                  </children>
+               </HBox>
+            </children>
+            <!-- VBox.margin: extra space around this child inside its VBox. -->
+            <VBox.margin>
+               <!-- Insets: space amounts for top, right, bottom and left. -->
+               <Insets top="18.0" />
+            </VBox.margin>
+         </VBox>
+
+         <!-- Label: shows read only text; controller field "lblMessage"; CSS style "message-label". -->
+         <Label fx:id="lblMessage" minHeight="20.0" styleClass="message-label" wrapText="true">
+
+            <!-- VBox.margin: extra space around this child inside its VBox. -->
+            <VBox.margin>
+               <!-- Insets: space amounts for top, right, bottom and left. -->
+               <Insets top="10.0" />
+            </VBox.margin>
+
+         </Label>
+
+         <!-- Button: clickable button that runs a handler; text "Register"; controller field "btnRegister". -->
+         <Button fx:id="btnRegister" defaultButton="true" maxWidth="1.7976931348623157E308" minHeight="46.0" mnemonicParsing="false" onAction="#handleRegister" prefHeight="46.0" styleClass="primary-button" text="Register">
+            <!-- VBox.margin: extra space around this child inside its VBox. -->
+            <VBox.margin>
+               <!-- Insets: space amounts for top, right, bottom and left. -->
+               <Insets top="6.0" />
+            </VBox.margin>
+         </Button>
+
+         <!-- HBox: layout that lines its children up in one horizontal row. -->
+         <HBox alignment="CENTER" spacing="4.0">
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+               <!-- Label: shows read only text; text "Already have an account?"; CSS style "login-text". -->
+               <Label styleClass="login-text" text="Already have an account?" />
+
+               <!-- Hyperlink: text that looks and acts like a link; text "Login"; controller field "linkLogin". -->
+               <Hyperlink fx:id="linkLogin"
+                          styleClass="login-link"
+                          text="Login"
+                          onAction="#handleLogin" />
+
+            </children>
+            <!-- VBox.margin: extra space around this child inside its VBox. -->
+            <VBox.margin>
+               <!-- Insets: space amounts for top, right, bottom and left. -->
+               <Insets top="14.0" />
+            </VBox.margin>
+         </HBox>
+
+      </VBox>
+
+      <!-- HBox: layout that lines its children up in one horizontal row. -->
+      <HBox maxHeight="-Infinity" maxWidth="-Infinity" spacing="4.0" StackPane.alignment="TOP_RIGHT">
+         <!-- StackPane.margin: extra space around this child inside its StackPane. -->
+         <StackPane.margin>
+            <!-- Insets: space amounts for top, right, bottom and left. -->
+            <Insets right="-32.0" top="-12.0" />
+         </StackPane.margin>
+
+         <!-- Button: clickable button that runs a handler; text "—"; controller field "btnMinimize". -->
+         <Button fx:id="btnMinimize" focusTraversable="false" minHeight="30.0" minWidth="40.0" mnemonicParsing="false" onAction="#handleMinimize" prefHeight="30.0" prefWidth="40.0" styleClass="btn-minimize" text="—" />
+
+         <!-- Button: clickable button that runs a handler; text "□"; controller field "btnFullscreen". -->
+         <Button fx:id="btnFullscreen" focusTraversable="false" minHeight="30.0" minWidth="40.0" mnemonicParsing="false" onAction="#handleFullscreen" prefHeight="30.0" prefWidth="40.0" styleClass="btn-fullscreen" text="□" />
+
+         <!-- Button: clickable button that runs a handler; text "✕"; controller field "btnClose". -->
+         <Button fx:id="btnClose" focusTraversable="false" minHeight="30.0" minWidth="40.0" mnemonicParsing="false" onAction="#handleClose" prefHeight="30.0" prefWidth="40.0" styleClass="btn-close" text="✕" />
+      </HBox>
+   </StackPane>
+</HBox>

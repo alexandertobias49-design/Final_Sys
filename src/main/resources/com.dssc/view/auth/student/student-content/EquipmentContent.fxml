@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- ScrollPane: scrollable area that shows scrollbars when content is larger; controller class com.dssc.controller.auth.student.EquipmentContentController; CSS style "content-scroll". -->
+<ScrollPane fitToWidth="true"
+            hbarPolicy="NEVER"
+            styleClass="content-scroll"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.dssc.controller.auth.student.EquipmentContentController">
+
+    <!-- stylesheets: stylesheet list applied by this node. -->
+    <stylesheets>
+        <!-- URL: address of a resource such as an image file. -->
+        <URL value="@../../../../css/student/equipment-content.css" />
+    </stylesheets>
+
+    <!-- content: sets the node shown inside the control. -->
+    <content>
+        <!-- VBox: layout that stacks its children one under another. -->
+        <VBox spacing="24.0">
+            <!-- padding: space between the border and the content. -->
+            <padding>
+                <!-- Insets: space amounts for top, right, bottom and left. -->
+                <Insets bottom="26.0"
+                        left="30.0"
+                        right="30.0"
+                        top="24.0" />
+            </padding>
+
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+
+                <!-- HBox: layout that lines its children up in one horizontal row. -->
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <!-- children: lists the child nodes of this container. -->
+                    <children>
+
+                        <!-- TextField: input for a single line of text; controller field "equipmentSearchField"; runs handleEquipmentSearch() when used. -->
+                        <TextField fx:id="equipmentSearchField"
+                                   minWidth="150.0"
+                                   maxWidth="Infinity"
+                                   HBox.hgrow="ALWAYS"
+                                   promptText="Search equipment..."
+                                   styleClass="field"
+                                   onAction="#handleEquipmentSearch" />
+
+                        <!-- ComboBox: drop down list for choosing one item; controller field "equipmentCategoryComboBox"; runs handleEquipmentFilterChanged() when used. -->
+                        <ComboBox fx:id="equipmentCategoryComboBox"
+                                  minWidth="120.0"
+                                  prefWidth="170.0"
+                                  maxWidth="200.0"
+                                  promptText="All Categories"
+                                  styleClass="field, filter-combo"
+                                  onAction="#handleEquipmentFilterChanged">
+                            <!-- HBox.margin: extra space around this child inside its HBox. -->
+                            <HBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
+                                <Insets left="10.0" />
+                            </HBox.margin>
+                        </ComboBox>
+
+                        <!-- ComboBox: drop down list for choosing one item; controller field "equipmentAvailabilityComboBox"; runs handleEquipmentFilterChanged() when used. -->
+                        <ComboBox fx:id="equipmentAvailabilityComboBox"
+                                  minWidth="110.0"
+                                  prefWidth="160.0"
+                                  maxWidth="190.0"
+                                  promptText="Availability"
+                                  styleClass="field, filter-combo"
+                                  onAction="#handleEquipmentFilterChanged" />
+
+                        <!-- ComboBox: drop down list for choosing one item; controller field "equipmentSortComboBox"; runs handleEquipmentFilterChanged() when used. -->
+                        <ComboBox fx:id="equipmentSortComboBox"
+                                  minWidth="110.0"
+                                  prefWidth="160.0"
+                                  maxWidth="190.0"
+                                  promptText="Sort: Name"
+                                  styleClass="field, filter-combo"
+                                  onAction="#handleEquipmentFilterChanged" />
+
+                    </children>
+                </HBox>
+
+                <!-- FlowPane: layout that wraps children to a new line when space runs out; controller field "equipmentCardsPane"; CSS style "equipment-cards-container". -->
+                <FlowPane fx:id="equipmentCardsPane"
+                          hgap="20.0"
+                          vgap="20.0"
+                          alignment="TOP_LEFT"
+                          styleClass="equipment-cards-container" />
+
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

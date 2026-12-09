@@ -1,0 +1,135 @@
+/* =========================================================
+   REJECTION SUCCESS DIALOG
+   Visual style reference: modern reject result modal (red ✕
+   in a pale halo, centred white card, full-width blue OK
+   button, dimmed + blurred app).
+   All colours are looked-up colours; change them in .root only.
+   ========================================================= */
+
+.root,
+.reject-success-overlay {
+    -modal-scrim: rgba(11, 27, 48, 0.45);
+    -modal-surface: #FFFFFF;
+    -modal-title: #0F2A47;
+    -modal-message: #6B7C93;
+    -modal-accent: #1677FF;
+    -modal-accent-hover: #0F63D6;
+    -modal-accent-pressed: #0B54B8;
+    -modal-danger: #EF4444;
+    -modal-danger-halo: #FDE8E8;
+    -modal-shadow: rgba(11, 27, 48, 0.28);
+    -modal-focus: rgba(22, 119, 255, 0.35);
+}
+
+/* =========================================
+   OVERLAY
+   ========================================= */
+
+.reject-success-overlay {
+    -fx-background-color: -modal-scrim;
+    -fx-alignment: center;
+    -fx-padding: 24;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+
+/* =========================================
+   CARD
+   ========================================= */
+
+.reject-success-card-container {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, -modal-shadow, 46, 0.0, 0, 18);
+}
+
+.reject-success-card {
+    -fx-background-color: -modal-surface;
+    -fx-background-radius: 26;
+    -fx-padding: 40 44 40 44;
+    -fx-spacing: 0;
+    -fx-alignment: top-center;
+}
+
+/* =========================================
+   RESULT ICON
+   ========================================= */
+
+.reject-success-halo {
+    -fx-background-color: -modal-danger-halo;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 96; -fx-pref-width: 96; -fx-max-width: 96;
+    -fx-min-height: 96; -fx-pref-height: 96; -fx-max-height: 96;
+}
+
+.reject-success-icon {
+    -fx-background-color: -modal-danger;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 72; -fx-pref-width: 72; -fx-max-width: 72;
+    -fx-min-height: 72; -fx-pref-height: 72; -fx-max-height: 72;
+}
+
+.reject-success-cross {
+    -fx-text-fill: -modal-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 8 0;
+}
+
+/* =========================================
+   TEXT
+   ========================================= */
+
+.reject-success-title {
+    -fx-text-fill: -modal-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.reject-success-message {
+    -fx-text-fill: -modal-message;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-line-spacing: 3px;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+/* =========================================
+   OK BUTTON
+   ========================================= */
+
+.reject-success-ok-button {
+    -fx-background-color: -modal-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 14;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: -modal-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-min-height: 60;
+    -fx-pref-height: 60;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.reject-success-ok-button:hover {
+    -fx-background-color: -modal-accent-hover;
+}
+
+.reject-success-ok-button:pressed {
+    -fx-background-color: -modal-accent-pressed;
+}
+
+.reject-success-ok-button:focused {
+    -fx-background-color: -modal-accent;
+    -fx-effect: dropshadow(gaussian, -modal-focus, 12, 0.0, 0, 0);
+}

@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- ScrollPane: scrollable area that shows scrollbars when content is larger; controller class com.dssc.controller.auth.student.ClassroomContentController; controller field "classroomScrollPane". -->
+<ScrollPane fx:id="classroomScrollPane" fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll" stylesheets="@/com.dssc/css/student/classroom-content.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.dssc.controller.auth.student.ClassroomContentController">
+    <!-- content: sets the node shown inside the control. -->
+    <content>
+        <!-- VBox: layout that stacks its children one under another; controller field "classroomRoot"; CSS style "page-root". -->
+        <VBox fx:id="classroomRoot" spacing="23.0" styleClass="page-root">
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+                <!-- HBox: layout that lines its children up in one horizontal row; controller field "classroomFilterBar". -->
+                <HBox fx:id="classroomFilterBar" alignment="CENTER_LEFT" spacing="10.0">
+                    <!-- children: lists the child nodes of this container. -->
+                    <children>
+                        <!-- TextField: input for a single line of text; controller field "classroomSearchField"; CSS style "input-field". -->
+                        <TextField fx:id="classroomSearchField" onKeyReleased="#handleClassroomSearch" minWidth="150.0" maxWidth="Infinity" HBox.hgrow="ALWAYS" promptText="Search classroom..." styleClass="input-field">
+                            <!-- HBox.margin: extra space around this child inside its HBox. -->
+                            <HBox.margin>
+                                <!-- Insets: space amounts for top, right, bottom and left. -->
+                                <Insets right="10.0" />
+                            </HBox.margin>
+                        </TextField>
+                        <!-- ComboBox: drop down list for choosing one item; controller field "classroomCategoryComboBox"; runs handleClassroomFilterChanged() when used. -->
+                        <ComboBox fx:id="classroomCategoryComboBox" onAction="#handleClassroomFilterChanged" minWidth="120.0" prefWidth="170.0" maxWidth="200.0" promptText="All Categories" styleClass="input-combo" />
+                        <!-- ComboBox: drop down list for choosing one item; controller field "classroomAvailabilityComboBox"; runs handleClassroomFilterChanged() when used. -->
+                        <ComboBox fx:id="classroomAvailabilityComboBox" onAction="#handleClassroomFilterChanged" minWidth="110.0" prefWidth="160.0" maxWidth="190.0" promptText="Availability" styleClass="input-combo" />
+                        <!-- ComboBox: drop down list for choosing one item; controller field "classroomSortComboBox"; runs handleClassroomFilterChanged() when used. -->
+                        <ComboBox fx:id="classroomSortComboBox" onAction="#handleClassroomFilterChanged" minWidth="110.0" prefWidth="160.0" maxWidth="190.0" promptText="Sort: Name" styleClass="input-combo" />
+                    </children>
+                </HBox>
+
+                <!-- FlowPane: layout that wraps children to a new line when space runs out; controller field "classroomCardsPane". -->
+                <FlowPane fx:id="classroomCardsPane"
+                          hgap="20.0"
+                          vgap="20.0"
+                          maxWidth="1.7976931348623157E308">
+                    <!-- children: lists the child nodes of this container. -->
+                    <children>
+                        <!-- VBox: layout that stacks its children one under another; controller field "classroomCard1"; CSS style "item-card". -->
+                        <VBox fx:id="classroomCard1" styleClass="item-card" userData="CR-204">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- StackPane: layout that layers its children on top of each other; CSS style "room-image, room-image-a". -->
+                                <StackPane styleClass="room-image, room-image-a">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-floor". -->
+                                        <Region styleClass="room-floor" StackPane.alignment="BOTTOM_CENTER" />
+                                        <!-- VBox: layout that stacks its children one under another; CSS style "room-board". -->
+                                        <VBox spacing="9.0" styleClass="room-board" StackPane.alignment="TOP_CENTER">
+                                            <!-- children: lists the child nodes of this container. -->
+                                            <children>
+                                                <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-board-line-short". -->
+                                                <Region styleClass="room-board-line-short" />
+                                                <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-board-line-long". -->
+                                                <Region styleClass="room-board-line-long" />
+                                            </children>
+                                        </VBox>
+                                        <!-- VBox: layout that stacks its children one under another; CSS style "room-desks". -->
+                                        <VBox spacing="5.0" styleClass="room-desks" StackPane.alignment="BOTTOM_LEFT">
+                                            <!-- children: lists the child nodes of this container. -->
+                                            <children>
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
+                                                <HBox spacing="15.0">
+                                                    <!-- children: lists the child nodes of this container. -->
+                                                    <children>
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                    </children>
+                                                </HBox>
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
+                                                <HBox spacing="15.0">
+                                                    <!-- children: lists the child nodes of this container. -->
+                                                    <children>
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </StackPane>
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-title-row". -->
+                                <HBox alignment="CENTER_LEFT" styleClass="item-title-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Room 204"; controller field "classroomNameLabel1". -->
+                                        <Label fx:id="classroomNameLabel1" styleClass="item-title" text="Room 204" />
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <!-- Label: shows read only text; text "CR-204"; controller field "classroomCodeLabel1". -->
+                                        <Label fx:id="classroomCodeLabel1" styleClass="item-code" text="CR-204" />
+                                    </children>
+                                </HBox>
+                                <!-- Label: shows read only text; text "Capacity: 40 · Projector inst..."; controller field "classroomInfoLabel1". -->
+                                <Label fx:id="classroomInfoLabel1" styleClass="item-subtitle" text="Capacity: 40 · Projector installed" />
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-badge-row". -->
+                                <HBox styleClass="item-badge-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Available"; controller field "classroomStatusLabel1". -->
+                                        <Label fx:id="classroomStatusLabel1" styleClass="status-pill, status-available" text="Available" />
+                                    </children>
+                                </HBox>
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-actions". -->
+                                <HBox spacing="10.0" styleClass="item-actions">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Button: clickable button that runs a handler; text "View Details"; controller field "viewClassroomDetailsButton1". -->
+                                        <Button fx:id="viewClassroomDetailsButton1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="btn-outline" text="View Details" userData="CR-204" HBox.hgrow="ALWAYS" />
+                                        <!-- Button: clickable button that runs a handler; text "Select Classroom"; controller field "selectClassroomButton1". -->
+                                        <Button fx:id="selectClassroomButton1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="btn-primary" text="Select Classroom" userData="CR-204" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <!-- VBox: layout that stacks its children one under another; controller field "classroomCard2"; CSS style "item-card". -->
+                        <VBox fx:id="classroomCard2" styleClass="item-card" userData="CR-110">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- StackPane: layout that layers its children on top of each other; CSS style "room-image, room-image-b". -->
+                                <StackPane styleClass="room-image, room-image-b">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-floor". -->
+                                        <Region styleClass="room-floor" StackPane.alignment="BOTTOM_CENTER" />
+                                        <!-- VBox: layout that stacks its children one under another; CSS style "room-board". -->
+                                        <VBox spacing="9.0" styleClass="room-board" StackPane.alignment="TOP_CENTER">
+                                            <!-- children: lists the child nodes of this container. -->
+                                            <children>
+                                                <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-board-line-short". -->
+                                                <Region styleClass="room-board-line-short" />
+                                                <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-board-line-long". -->
+                                                <Region styleClass="room-board-line-long" />
+                                            </children>
+                                        </VBox>
+                                        <!-- VBox: layout that stacks its children one under another; CSS style "room-desks". -->
+                                        <VBox spacing="5.0" styleClass="room-desks" StackPane.alignment="BOTTOM_LEFT">
+                                            <!-- children: lists the child nodes of this container. -->
+                                            <children>
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
+                                                <HBox spacing="15.0">
+                                                    <!-- children: lists the child nodes of this container. -->
+                                                    <children>
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                    </children>
+                                                </HBox>
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
+                                                <HBox spacing="15.0">
+                                                    <!-- children: lists the child nodes of this container. -->
+                                                    <children>
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </StackPane>
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-title-row". -->
+                                <HBox alignment="CENTER_LEFT" styleClass="item-title-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Room 110"; controller field "classroomNameLabel2". -->
+                                        <Label fx:id="classroomNameLabel2" styleClass="item-title" text="Room 110" />
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <!-- Label: shows read only text; text "CR-110"; controller field "classroomCodeLabel2". -->
+                                        <Label fx:id="classroomCodeLabel2" styleClass="item-code" text="CR-110" />
+                                    </children>
+                                </HBox>
+                                <!-- Label: shows read only text; text "Capacity: 30 · Whiteboard, A/C"; controller field "classroomInfoLabel2". -->
+                                <Label fx:id="classroomInfoLabel2" styleClass="item-subtitle" text="Capacity: 30 · Whiteboard, A/C" />
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-badge-row". -->
+                                <HBox styleClass="item-badge-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Available"; controller field "classroomStatusLabel2". -->
+                                        <Label fx:id="classroomStatusLabel2" styleClass="status-pill, status-available" text="Available" />
+                                    </children>
+                                </HBox>
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-actions". -->
+                                <HBox spacing="10.0" styleClass="item-actions">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Button: clickable button that runs a handler; text "View Details"; controller field "viewClassroomDetailsButton2". -->
+                                        <Button fx:id="viewClassroomDetailsButton2" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="btn-outline" text="View Details" userData="CR-110" HBox.hgrow="ALWAYS" />
+                                        <!-- Button: clickable button that runs a handler; text "Select Classroom"; controller field "selectClassroomButton2". -->
+                                        <Button fx:id="selectClassroomButton2" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="btn-primary" text="Select Classroom" userData="CR-110" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <!-- VBox: layout that stacks its children one under another; controller field "classroomCard3"; CSS style "item-card". -->
+                        <VBox fx:id="classroomCard3" styleClass="item-card" userData="CR-LAB1">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- StackPane: layout that layers its children on top of each other; CSS style "room-image, room-image-c". -->
+                                <StackPane styleClass="room-image, room-image-c">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-floor". -->
+                                        <Region styleClass="room-floor" StackPane.alignment="BOTTOM_CENTER" />
+                                        <!-- VBox: layout that stacks its children one under another; CSS style "room-board". -->
+                                        <VBox spacing="9.0" styleClass="room-board" StackPane.alignment="TOP_CENTER">
+                                            <!-- children: lists the child nodes of this container. -->
+                                            <children>
+                                                <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-board-line-short". -->
+                                                <Region styleClass="room-board-line-short" />
+                                                <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-board-line-long". -->
+                                                <Region styleClass="room-board-line-long" />
+                                            </children>
+                                        </VBox>
+                                        <!-- VBox: layout that stacks its children one under another; CSS style "room-desks". -->
+                                        <VBox spacing="5.0" styleClass="room-desks" StackPane.alignment="BOTTOM_LEFT">
+                                            <!-- children: lists the child nodes of this container. -->
+                                            <children>
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
+                                                <HBox spacing="15.0">
+                                                    <!-- children: lists the child nodes of this container. -->
+                                                    <children>
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                    </children>
+                                                </HBox>
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
+                                                <HBox spacing="15.0">
+                                                    <!-- children: lists the child nodes of this container. -->
+                                                    <children>
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </StackPane>
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-title-row". -->
+                                <HBox alignment="CENTER_LEFT" styleClass="item-title-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Computer Lab 1"; controller field "classroomNameLabel3". -->
+                                        <Label fx:id="classroomNameLabel3" styleClass="item-title" text="Computer Lab 1" />
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <!-- Label: shows read only text; text "CR-LAB1"; controller field "classroomCodeLabel3". -->
+                                        <Label fx:id="classroomCodeLabel3" styleClass="item-code" text="CR-LAB1" />
+                                    </children>
+                                </HBox>
+                                <!-- Label: shows read only text; text "Capacity: 35 · 35 workstations"; controller field "classroomInfoLabel3". -->
+                                <Label fx:id="classroomInfoLabel3" styleClass="item-subtitle" text="Capacity: 35 · 35 workstations" />
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-badge-row". -->
+                                <HBox styleClass="item-badge-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Available"; controller field "classroomStatusLabel3". -->
+                                        <Label fx:id="classroomStatusLabel3" styleClass="status-pill, status-available" text="Available" />
+                                    </children>
+                                </HBox>
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-actions". -->
+                                <HBox spacing="10.0" styleClass="item-actions">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Button: clickable button that runs a handler; text "View Details"; controller field "viewClassroomDetailsButton3". -->
+                                        <Button fx:id="viewClassroomDetailsButton3" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="btn-outline" text="View Details" userData="CR-LAB1" HBox.hgrow="ALWAYS" />
+                                        <!-- Button: clickable button that runs a handler; text "Select Classroom"; controller field "selectClassroomButton3". -->
+                                        <Button fx:id="selectClassroomButton3" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="btn-primary" text="Select Classroom" userData="CR-LAB1" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <!-- VBox: layout that stacks its children one under another; controller field "classroomCard4"; CSS style "item-card". -->
+                        <VBox fx:id="classroomCard4" styleClass="item-card" userData="CR-305">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- StackPane: layout that layers its children on top of each other; CSS style "room-image, room-image-a". -->
+                                <StackPane styleClass="room-image, room-image-a">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-floor". -->
+                                        <Region styleClass="room-floor" StackPane.alignment="BOTTOM_CENTER" />
+                                        <!-- VBox: layout that stacks its children one under another; CSS style "room-board". -->
+                                        <VBox spacing="9.0" styleClass="room-board" StackPane.alignment="TOP_CENTER">
+                                            <!-- children: lists the child nodes of this container. -->
+                                            <children>
+                                                <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-board-line-short". -->
+                                                <Region styleClass="room-board-line-short" />
+                                                <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-board-line-long". -->
+                                                <Region styleClass="room-board-line-long" />
+                                            </children>
+                                        </VBox>
+                                        <!-- VBox: layout that stacks its children one under another; CSS style "room-desks". -->
+                                        <VBox spacing="5.0" styleClass="room-desks" StackPane.alignment="BOTTOM_LEFT">
+                                            <!-- children: lists the child nodes of this container. -->
+                                            <children>
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
+                                                <HBox spacing="15.0">
+                                                    <!-- children: lists the child nodes of this container. -->
+                                                    <children>
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                    </children>
+                                                </HBox>
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
+                                                <HBox spacing="15.0">
+                                                    <!-- children: lists the child nodes of this container. -->
+                                                    <children>
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </StackPane>
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-title-row". -->
+                                <HBox alignment="CENTER_LEFT" styleClass="item-title-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Room 305"; controller field "classroomNameLabel4". -->
+                                        <Label fx:id="classroomNameLabel4" styleClass="item-title" text="Room 305" />
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <!-- Label: shows read only text; text "CR-305"; controller field "classroomCodeLabel4". -->
+                                        <Label fx:id="classroomCodeLabel4" styleClass="item-code" text="CR-305" />
+                                    </children>
+                                </HBox>
+                                <!-- Label: shows read only text; text "Capacity: 50 · Lecture hall"; controller field "classroomInfoLabel4". -->
+                                <Label fx:id="classroomInfoLabel4" styleClass="item-subtitle" text="Capacity: 50 · Lecture hall" />
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-badge-row". -->
+                                <HBox styleClass="item-badge-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Unavailable"; controller field "classroomStatusLabel4". -->
+                                        <Label fx:id="classroomStatusLabel4" styleClass="status-pill, status-unavailable" text="Unavailable" />
+                                    </children>
+                                </HBox>
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-actions". -->
+                                <HBox spacing="10.0" styleClass="item-actions">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Button: clickable button that runs a handler; text "View Details"; controller field "viewClassroomDetailsButton4". -->
+                                        <Button fx:id="viewClassroomDetailsButton4" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="btn-outline" text="View Details" userData="CR-305" HBox.hgrow="ALWAYS" />
+                                        <!-- Button: clickable button that runs a handler; text "Select Classroom"; controller field "selectClassroomButton4". -->
+                                        <Button fx:id="selectClassroomButton4" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="btn-primary" text="Select Classroom" userData="CR-305" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <!-- VBox: layout that stacks its children one under another; controller field "classroomCard5"; CSS style "item-card". -->
+                        <VBox fx:id="classroomCard5" styleClass="item-card" userData="CR-118">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- StackPane: layout that layers its children on top of each other; CSS style "room-image, room-image-b". -->
+                                <StackPane styleClass="room-image, room-image-b">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-floor". -->
+                                        <Region styleClass="room-floor" StackPane.alignment="BOTTOM_CENTER" />
+                                        <!-- VBox: layout that stacks its children one under another; CSS style "room-board". -->
+                                        <VBox spacing="9.0" styleClass="room-board" StackPane.alignment="TOP_CENTER">
+                                            <!-- children: lists the child nodes of this container. -->
+                                            <children>
+                                                <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-board-line-short". -->
+                                                <Region styleClass="room-board-line-short" />
+                                                <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-board-line-long". -->
+                                                <Region styleClass="room-board-line-long" />
+                                            </children>
+                                        </VBox>
+                                        <!-- VBox: layout that stacks its children one under another; CSS style "room-desks". -->
+                                        <VBox spacing="5.0" styleClass="room-desks" StackPane.alignment="BOTTOM_LEFT">
+                                            <!-- children: lists the child nodes of this container. -->
+                                            <children>
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
+                                                <HBox spacing="15.0">
+                                                    <!-- children: lists the child nodes of this container. -->
+                                                    <children>
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                    </children>
+                                                </HBox>
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
+                                                <HBox spacing="15.0">
+                                                    <!-- children: lists the child nodes of this container. -->
+                                                    <children>
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </StackPane>
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-title-row". -->
+                                <HBox alignment="CENTER_LEFT" styleClass="item-title-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Room 118"; controller field "classroomNameLabel5". -->
+                                        <Label fx:id="classroomNameLabel5" styleClass="item-title" text="Room 118" />
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <!-- Label: shows read only text; text "CR-118"; controller field "classroomCodeLabel5". -->
+                                        <Label fx:id="classroomCodeLabel5" styleClass="item-code" text="CR-118" />
+                                    </children>
+                                </HBox>
+                                <!-- Label: shows read only text; text "Capacity: 25 · Seminar room"; controller field "classroomInfoLabel5". -->
+                                <Label fx:id="classroomInfoLabel5" styleClass="item-subtitle" text="Capacity: 25 · Seminar room" />
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-badge-row". -->
+                                <HBox styleClass="item-badge-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Available"; controller field "classroomStatusLabel5". -->
+                                        <Label fx:id="classroomStatusLabel5" styleClass="status-pill, status-available" text="Available" />
+                                    </children>
+                                </HBox>
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-actions". -->
+                                <HBox spacing="10.0" styleClass="item-actions">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Button: clickable button that runs a handler; text "View Details"; controller field "viewClassroomDetailsButton5". -->
+                                        <Button fx:id="viewClassroomDetailsButton5" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="btn-outline" text="View Details" userData="CR-118" HBox.hgrow="ALWAYS" />
+                                        <!-- Button: clickable button that runs a handler; text "Select Classroom"; controller field "selectClassroomButton5". -->
+                                        <Button fx:id="selectClassroomButton5" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="btn-primary" text="Select Classroom" userData="CR-118" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <!-- VBox: layout that stacks its children one under another; controller field "classroomCard6"; CSS style "item-card". -->
+                        <VBox fx:id="classroomCard6" styleClass="item-card" userData="CR-AVR">
+                            <!-- children: lists the child nodes of this container. -->
+                            <children>
+                                <!-- StackPane: layout that layers its children on top of each other; CSS style "room-image, room-image-c". -->
+                                <StackPane styleClass="room-image, room-image-c">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-floor". -->
+                                        <Region styleClass="room-floor" StackPane.alignment="BOTTOM_CENTER" />
+                                        <!-- VBox: layout that stacks its children one under another; CSS style "room-board". -->
+                                        <VBox spacing="9.0" styleClass="room-board" StackPane.alignment="TOP_CENTER">
+                                            <!-- children: lists the child nodes of this container. -->
+                                            <children>
+                                                <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-board-line-short". -->
+                                                <Region styleClass="room-board-line-short" />
+                                                <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-board-line-long". -->
+                                                <Region styleClass="room-board-line-long" />
+                                            </children>
+                                        </VBox>
+                                        <!-- VBox: layout that stacks its children one under another; CSS style "room-desks". -->
+                                        <VBox spacing="5.0" styleClass="room-desks" StackPane.alignment="BOTTOM_LEFT">
+                                            <!-- children: lists the child nodes of this container. -->
+                                            <children>
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
+                                                <HBox spacing="15.0">
+                                                    <!-- children: lists the child nodes of this container. -->
+                                                    <children>
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                    </children>
+                                                </HBox>
+                                                <!-- HBox: layout that lines its children up in one horizontal row. -->
+                                                <HBox spacing="15.0">
+                                                    <!-- children: lists the child nodes of this container. -->
+                                                    <children>
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                        <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "room-desk". -->
+                                                        <Region styleClass="room-desk" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </StackPane>
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-title-row". -->
+                                <HBox alignment="CENTER_LEFT" styleClass="item-title-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "AVR"; controller field "classroomNameLabel6". -->
+                                        <Label fx:id="classroomNameLabel6" styleClass="item-title" text="AVR" />
+                                        <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <!-- Label: shows read only text; text "CR-AVR"; controller field "classroomCodeLabel6". -->
+                                        <Label fx:id="classroomCodeLabel6" styleClass="item-code" text="CR-AVR" />
+                                    </children>
+                                </HBox>
+                                <!-- Label: shows read only text; text "Capacity: 120 · Audio-visual ..."; controller field "classroomInfoLabel6". -->
+                                <Label fx:id="classroomInfoLabel6" styleClass="item-subtitle" text="Capacity: 120 · Audio-visual room" />
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-badge-row". -->
+                                <HBox styleClass="item-badge-row">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Label: shows read only text; text "Available"; controller field "classroomStatusLabel6". -->
+                                        <Label fx:id="classroomStatusLabel6" styleClass="status-pill, status-available" text="Available" />
+                                    </children>
+                                </HBox>
+                                <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-actions". -->
+                                <HBox spacing="10.0" styleClass="item-actions">
+                                    <!-- children: lists the child nodes of this container. -->
+                                    <children>
+                                        <!-- Button: clickable button that runs a handler; text "View Details"; controller field "viewClassroomDetailsButton6". -->
+                                        <Button fx:id="viewClassroomDetailsButton6" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="btn-outline" text="View Details" userData="CR-AVR" HBox.hgrow="ALWAYS" />
+                                        <!-- Button: clickable button that runs a handler; text "Select Classroom"; controller field "selectClassroomButton6". -->
+                                        <Button fx:id="selectClassroomButton6" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="btn-primary" text="Select Classroom" userData="CR-AVR" HBox.hgrow="ALWAYS" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </FlowPane>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

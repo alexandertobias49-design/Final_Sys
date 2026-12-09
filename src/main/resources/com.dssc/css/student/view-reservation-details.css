@@ -1,0 +1,209 @@
+/* =========================================================
+   VIEW RESERVATION DETAILS
+   DSSC RESERVATION SYSTEM
+   ========================================================= */
+
+/* Transparent overlay: the dim/blur is applied to the owner
+   window by the controller, not by this popup. The padding
+   leaves room so the drop shadow is not clipped by the stage. */
+.dlg-overlay {
+    -fx-background-color: transparent;
+    -fx-padding: 40;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial;
+    -fx-font-size: 13px;
+    -fx-alignment: center;
+}
+
+/* =========================================================
+   OUTER CARD CONTAINER
+   Transparent container.
+   Shadow only - no white background or square border.
+   ========================================================= */
+
+.dlg-card-container {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-max-width: 500px;
+
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(0, 0, 0, 0.30),
+            35,
+            0.0,
+            0,
+            12
+    );
+}
+
+/* =========================================================
+   ACTUAL WHITE CARD
+   ========================================================= */
+
+.dlg-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 24px;
+    -fx-background-insets: 0;
+
+    -fx-padding: 32px 28px 25px 28px;
+    -fx-spacing: 13px;
+    -fx-alignment: top-center;
+
+    -fx-max-width: 500px;
+}
+
+/* =========================================================
+   INFORMATION ICON
+   ========================================================= */
+
+.dlg-icon-ring {
+    -fx-background-color: #DBE9FF;
+    -fx-background-radius: 38;
+}
+
+.dlg-icon-circle {
+    -fx-background-color: #0A69FF;
+    -fx-background-radius: 27;
+}
+
+.dlg-icon-text {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.dlg-title {
+    -fx-text-fill: #112A46;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.dlg-subtitle {
+    -fx-text-fill: #3E567A;
+    -fx-font-size: 14px;
+}
+
+/* =========================================================
+   DETAILS BOX
+   ========================================================= */
+
+.dlg-details {
+    -fx-background-color: #F4F7FB;
+    -fx-background-radius: 20;
+}
+
+.dlg-info-row {
+    -fx-min-height: 42;
+    -fx-pref-height: -1;
+    -fx-padding: 8 0 8 0;
+}
+
+.dlg-key {
+    -fx-text-fill: #4A607E;
+    -fx-font-size: 13px;
+}
+
+.dlg-value {
+    -fx-text-fill: #112A46;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: RIGHT;
+}
+
+.dlg-purpose-value {
+    -fx-text-fill: #112A46;
+    -fx-font-size: 13px;
+    -fx-font-weight: normal;
+    -fx-line-spacing: 4;
+}
+
+.dlg-remarks-value {
+    -fx-text-fill: #112A46;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-line-spacing: 4;
+}
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+
+.dlg-divider {
+    -fx-background-color: #E0E7F0;
+}
+
+/* =========================================================
+   STATUS BADGE
+   ========================================================= */
+
+.dlg-status-badge {
+    -fx-background-radius: 18;
+    -fx-padding: 7 12 7 12;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.dlg-badge-pending {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #B45309;
+}
+
+.dlg-badge-approved {
+    -fx-background-color: #D9F5E3;
+    -fx-text-fill: #1E8A3E;
+}
+
+.dlg-badge-rejected {
+    -fx-background-color: #FDE0E0;
+    -fx-text-fill: #C62828;
+}
+
+.dlg-badge-unknown {
+    -fx-background-color: #E8EDF3;
+    -fx-text-fill: #64758A;
+}
+
+/* =========================================================
+   X CLOSE BUTTON
+   ========================================================= */
+
+.dlg-icon-close {
+    -fx-background-color: transparent;
+    -fx-background-radius: 18;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.dlg-icon-close:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+.dlg-btn-close {
+    -fx-background-color: #0A69FF;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.dlg-btn-close:hover {
+    -fx-background-color: #0759DB;
+}
+
+.dlg-btn-close:pressed {
+    -fx-background-color: #0648B4;
+}

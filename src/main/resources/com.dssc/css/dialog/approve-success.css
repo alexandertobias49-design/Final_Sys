@@ -1,0 +1,286 @@
+/* =========================================================
+   APPROVAL SUCCESS DIALOG
+   Visual style reference: modern approve result modal (green
+   check in a pale halo, centred white card, reservation code
+   pill, optional remarks box with counter, full-width blue OK
+   button, dimmed + blurred app).
+   All colours are looked-up colours; change them in .root only.
+   ========================================================= */
+
+.root,
+.approve-success-overlay {
+    -modal-scrim: rgba(11, 27, 48, 0.45);
+    -modal-surface: #FFFFFF;
+    -modal-title: #0F2A47;
+    -modal-message: #6B7C93;
+    -modal-soft: #93A3B8;
+    -modal-panel: #EEF3FA;
+    -modal-border: #DCE5F1;
+    -modal-accent: #1677FF;
+    -modal-accent-hover: #0F63D6;
+    -modal-accent-pressed: #0B54B8;
+    -modal-check: #22C55E;
+    -modal-check-halo: #E7F8EE;
+    -modal-close: #94A3B8;
+    -modal-shadow: rgba(11, 27, 48, 0.28);
+    -modal-focus: rgba(22, 119, 255, 0.30);
+}
+
+/* =========================================
+   OVERLAY
+   ========================================= */
+
+.approve-success-overlay {
+    -fx-background-color: -modal-scrim;
+    -fx-alignment: center;
+    -fx-padding: 24;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+
+/* =========================================
+   CARD
+   ========================================= */
+
+.approve-success-card-container {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, -modal-shadow, 46, 0.0, 0, 18);
+}
+
+.approve-success-card {
+    -fx-background-color: -modal-surface;
+    -fx-background-radius: 26;
+    -fx-padding: 34 34 30 34;
+    -fx-spacing: 0;
+    -fx-alignment: top-center;
+}
+
+/* =========================================
+   SUCCESS ICON
+   ========================================= */
+
+.approve-success-halo {
+    -fx-background-color: -modal-check-halo;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 84; -fx-pref-width: 84; -fx-max-width: 84;
+    -fx-min-height: 84; -fx-pref-height: 84; -fx-max-height: 84;
+}
+
+.approve-success-icon {
+    -fx-background-color: -modal-check;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 60; -fx-pref-width: 60; -fx-max-width: 60;
+    -fx-min-height: 60; -fx-pref-height: 60; -fx-max-height: 60;
+}
+
+.approve-success-check {
+    -fx-text-fill: -modal-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 5 0;
+}
+
+/* =========================================
+   TEXT
+   ========================================= */
+
+.approve-success-title {
+    -fx-text-fill: -modal-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.approve-success-message {
+    -fx-text-fill: -modal-message;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 13.5px;
+    -fx-line-spacing: 3px;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+/* =========================================
+   RESERVATION CODE
+   ========================================= */
+
+.approve-success-code-pill {
+    -fx-background-color: -modal-panel;
+    -fx-background-radius: 10;
+    -fx-padding: 7 16 7 16;
+    -fx-alignment: center;
+}
+
+.approve-success-code {
+    -fx-text-fill: -modal-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* =========================================
+   REMARKS
+   ========================================= */
+
+.approve-success-remarks-header {
+    -fx-alignment: center-left;
+}
+
+.approve-success-remarks-title {
+    -fx-text-fill: -modal-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+}
+
+.approve-success-remarks-optional {
+    -fx-text-fill: -modal-soft;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 12.5px;
+}
+
+.approve-success-input {
+    -fx-background-color: -modal-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: -modal-border;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 12;
+    -fx-padding: 10;
+    -fx-text-fill: -modal-title;
+    -fx-prompt-text-fill: -modal-soft;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-min-height: 92;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.approve-success-input:focused {
+    -fx-border-color: -modal-accent;
+    -fx-effect: dropshadow(gaussian, -modal-focus, 12, 0.0, 0, 0);
+}
+
+.approve-success-input .content {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+}
+
+.approve-success-input .scroll-pane,
+.approve-success-input .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Thin modern scrollbar inside the remarks box. */
+.approve-success-input .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+    -fx-padding: 0;
+}
+
+.approve-success-input .scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.approve-success-input .scroll-bar .thumb {
+    -fx-background-color: -modal-border;
+    -fx-background-radius: 8;
+    -fx-background-insets: 1;
+}
+
+.approve-success-input .scroll-bar .thumb:hover {
+    -fx-background-color: -modal-soft;
+}
+
+.approve-success-input .scroll-bar .increment-button,
+.approve-success-input .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+}
+
+.approve-success-input .scroll-bar .increment-arrow,
+.approve-success-input .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+.approve-success-counter {
+    -fx-text-fill: -modal-soft;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 11.5px;
+    -fx-alignment: center-right;
+    -fx-text-alignment: right;
+}
+
+/* =========================================
+   OK BUTTON
+   ========================================= */
+
+.approve-success-ok-button {
+    -fx-background-color: -modal-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: -modal-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-min-height: 50;
+    -fx-pref-height: 50;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.approve-success-ok-button:hover {
+    -fx-background-color: -modal-accent-hover;
+}
+
+.approve-success-ok-button:pressed {
+    -fx-background-color: -modal-accent-pressed;
+}
+
+.approve-success-ok-button:focused {
+    -fx-background-color: -modal-accent;
+    -fx-effect: dropshadow(gaussian, -modal-focus, 12, 0.0, 0, 0);
+}
+
+/* =========================================
+   CLOSE
+   ========================================= */
+
+.approve-success-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 15;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.approve-success-close-button:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.approve-success-close-button:pressed {
+    -fx-background-color: -modal-border;
+}
+
+.approve-success-close-icon {
+    -fx-stroke: -modal-close;
+    -fx-fill: transparent;
+}
+
+.approve-success-close-button:hover .approve-success-close-icon {
+    -fx-stroke: -modal-title;
+}

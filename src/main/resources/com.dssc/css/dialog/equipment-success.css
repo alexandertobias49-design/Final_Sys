@@ -1,0 +1,168 @@
+/* =========================================================
+   EQUIPMENT SUCCESS DIALOG
+   Visual style reference: modern success modal (green check in
+   a pale halo, centred white card, blue OK button, dimmed +
+   blurred app).
+   All colours are looked-up colours; change them in .root only.
+   ========================================================= */
+
+.root,
+.equipment-success-overlay {
+    -modal-scrim: rgba(11, 27, 48, 0.45);
+    -modal-surface: #FFFFFF;
+    -modal-title: #0F2A47;
+    -modal-message: #6B7C93;
+    -modal-accent: #1677FF;
+    -modal-accent-hover: #0F63D6;
+    -modal-accent-pressed: #0B54B8;
+    -modal-check: #22C55E;
+    -modal-check-halo: #E7F8EE;
+    -modal-close: #94A3B8;
+    -modal-border: #DCE5F1;
+    -modal-shadow: rgba(11, 27, 48, 0.28);
+    -modal-focus: rgba(22, 119, 255, 0.35);
+}
+
+/* =========================================
+   OVERLAY
+   ========================================= */
+
+.equipment-success-overlay {
+    -fx-background-color: -modal-scrim;
+    -fx-alignment: center;
+    -fx-padding: 24;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+}
+
+/* =========================================
+   CARD
+   ========================================= */
+
+.equipment-success-card-container {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, -modal-shadow, 46, 0.0, 0, 18);
+}
+
+.equipment-success-card {
+    -fx-background-color: -modal-surface;
+    -fx-background-radius: 24;
+    -fx-padding: 30 40 30 40;
+    -fx-spacing: 0;
+    -fx-alignment: top-center;
+}
+
+/* =========================================
+   SUCCESS ICON
+   ========================================= */
+
+.equipment-success-halo {
+    -fx-background-color: -modal-check-halo;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 84; -fx-pref-width: 84; -fx-max-width: 84;
+    -fx-min-height: 84; -fx-pref-height: 84; -fx-max-height: 84;
+}
+
+.equipment-success-icon {
+    -fx-background-color: -modal-check;
+    -fx-background-radius: 100;
+    -fx-alignment: center;
+    -fx-min-width: 60; -fx-pref-width: 60; -fx-max-width: 60;
+    -fx-min-height: 60; -fx-pref-height: 60; -fx-max-height: 60;
+}
+
+.equipment-success-check {
+    -fx-text-fill: -modal-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 5 0;
+}
+
+/* =========================================
+   TEXT
+   ========================================= */
+
+.equipment-success-title {
+    -fx-text-fill: -modal-title;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.equipment-success-message {
+    -fx-text-fill: -modal-message;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 13.5px;
+    -fx-line-spacing: 3px;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+/* =========================================
+   OK BUTTON
+   ========================================= */
+
+.equipment-success-ok-button {
+    -fx-background-color: -modal-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: -modal-surface;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-min-height: 48;
+    -fx-pref-height: 48;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.equipment-success-ok-button:hover {
+    -fx-background-color: -modal-accent-hover;
+}
+
+.equipment-success-ok-button:pressed {
+    -fx-background-color: -modal-accent-pressed;
+}
+
+.equipment-success-ok-button:focused {
+    -fx-background-color: -modal-accent;
+    -fx-effect: dropshadow(gaussian, -modal-focus, 12, 0.0, 0, 0);
+}
+
+/* =========================================
+   CLOSE
+   ========================================= */
+
+.equipment-success-close-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 15;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.equipment-success-close-button:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.equipment-success-close-button:pressed {
+    -fx-background-color: -modal-border;
+}
+
+.equipment-success-close-icon {
+    -fx-stroke: -modal-close;
+    -fx-fill: transparent;
+}
+
+.equipment-success-close-button:hover .equipment-success-close-icon {
+    -fx-stroke: -modal-title;
+}

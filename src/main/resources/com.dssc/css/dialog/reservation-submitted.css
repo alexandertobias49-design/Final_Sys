@@ -1,0 +1,163 @@
+
+/* =========================================
+   RESERVATION SUCCESS OVERLAY
+   ========================================= */
+
+.success-overlay {
+    -fx-background-color: rgba(18, 43, 71, 0.55);
+    -fx-alignment: center;
+}
+
+/* =========================================
+   SUCCESS CARD
+   ========================================= */
+
+.success-card-container {
+    -fx-max-width: 430px;
+}
+
+.success-card {
+    -fx-background-color: white;
+    -fx-background-radius: 24px;
+    -fx-padding: 25px 28px 25px 28px;
+    -fx-spacing: 13px;
+    -fx-alignment: center;
+    -fx-max-width: 430px;
+}
+
+/* =========================================
+   SUCCESS ICON
+   ========================================= */
+
+.success-halo {
+    -fx-background-color: #dcfce7;
+    -fx-background-radius: 100px;
+    -fx-min-width: 76px;
+    -fx-min-height: 76px;
+    -fx-max-width: 76px;
+    -fx-max-height: 76px;
+    -fx-alignment: center;
+}
+
+.success-icon {
+    -fx-background-color: #22c55e;
+    -fx-background-radius: 100px;
+    -fx-min-width: 56px;
+    -fx-min-height: 56px;
+    -fx-max-width: 56px;
+    -fx-max-height: 56px;
+    -fx-alignment: center;
+    -fx-text-fill: white;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+/* =========================================
+   TEXT
+   ========================================= */
+
+.dialog-title {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #122b47;
+}
+
+.dialog-message {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-text-fill: #6b7f99;
+    -fx-text-alignment: center;
+    -fx-wrap-text: true;
+}
+
+.status-row {
+    -fx-alignment: center;
+    -fx-spacing: 8px;
+}
+
+.status-label {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-text-fill: #6b7f99;
+}
+
+.pending-badge {
+    -fx-background-color: #fdeeba;
+    -fx-background-radius: 20px;
+    -fx-padding: 5px 14px;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b45309;
+}
+
+.admin-note {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12px;
+    -fx-text-fill: #6b7f99;
+    -fx-text-alignment: center;
+    -fx-wrap-text: true;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.dialog-buttons {
+    -fx-alignment: center;
+    -fx-spacing: 10px;
+}
+
+.view-reservations-button {
+    -fx-background-color: #1a73ff;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 15px;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+}
+
+.view-reservations-button:hover {
+    -fx-background-color: #0f62e6;
+}
+
+.make-another-button {
+    -fx-background-color: white;
+    -fx-text-fill: #1a73ff;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 15px;
+    -fx-border-color: #d5e3f5;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+}
+
+.make-another-button:hover {
+    -fx-background-color: #eff6ff;
+}
+
+/* =========================================
+   CLOSE BUTTON - RED X
+   ========================================= */
+
+.success-close-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #dc2626;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-padding: 3px 10px;
+    -fx-background-radius: 20px;
+    -fx-cursor: hand;
+}
+
+.success-close-button:hover {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #b91c1c;
+}

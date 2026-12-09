@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- VBox: layout that stacks its children one under another; controller class com.dssc.controller.auth.admin.AdminDashboardContentController. -->
+<VBox spacing="18.0" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.dssc.controller.auth.admin.AdminDashboardContentController">
+
+    <!-- FlowPane: layout that wraps children to a new line when space runs out; controller field "statGrid"; CSS style "stat-grid". -->
+    <FlowPane fx:id="statGrid" alignment="TOP_LEFT" hgap="14.0" styleClass="stat-grid"
+             vgap="12.0">
+        <!-- children: lists the child nodes of this container. -->
+        <children>
+            <!-- VBox: layout that stacks its children one under another; CSS style "stat-card". -->
+            <VBox maxWidth="1.7976931348623157E308" minWidth="150.0" prefWidth="152.0" spacing="8.0"
+                  styleClass="stat-card">
+                <!-- children: lists the child nodes of this container. -->
+                <children>
+                    <!-- HBox: layout that lines its children up in one horizontal row. -->
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <!-- children: lists the child nodes of this container. -->
+                        <children>
+                            <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "stat-icon, stat-icon-navy". -->
+                            <Region styleClass="stat-icon, stat-icon-navy"/>
+                            <!-- Label: shows read only text; text "Total Users"; CSS style "stat-label". -->
+                            <Label maxWidth="1.7976931348623157E308" styleClass="stat-label"
+                                   text="Total Users" textOverrun="ELLIPSIS"/>
+                        </children>
+                    </HBox>
+                    <!-- Label: shows read only text; text "0"; controller field "totalUsersLabel". -->
+                    <Label fx:id="totalUsersLabel" styleClass="stat-value" text="0"/>
+                </children>
+            </VBox>
+            <!-- VBox: layout that stacks its children one under another; CSS style "stat-card". -->
+            <VBox maxWidth="1.7976931348623157E308" minWidth="150.0" prefWidth="152.0" spacing="8.0"
+                  styleClass="stat-card">
+                <!-- children: lists the child nodes of this container. -->
+                <children>
+                    <!-- HBox: layout that lines its children up in one horizontal row. -->
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <!-- children: lists the child nodes of this container. -->
+                        <children>
+                            <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "stat-icon, stat-icon-blue". -->
+                            <Region styleClass="stat-icon, stat-icon-blue"/>
+                            <!-- Label: shows read only text; text "Classrooms"; CSS style "stat-label". -->
+                            <Label maxWidth="1.7976931348623157E308" styleClass="stat-label"
+                                   text="Classrooms" textOverrun="ELLIPSIS"/>
+                        </children>
+                    </HBox>
+                    <!-- Label: shows read only text; text "0"; controller field "totalClassroomsLabel". -->
+                    <Label fx:id="totalClassroomsLabel" styleClass="stat-value" text="0"/>
+                </children>
+            </VBox>
+            <!-- VBox: layout that stacks its children one under another; CSS style "stat-card". -->
+            <VBox maxWidth="1.7976931348623157E308" minWidth="150.0" prefWidth="152.0" spacing="8.0"
+                  styleClass="stat-card">
+                <!-- children: lists the child nodes of this container. -->
+                <children>
+                    <!-- HBox: layout that lines its children up in one horizontal row. -->
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <!-- children: lists the child nodes of this container. -->
+                        <children>
+                            <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "stat-icon, stat-icon-navy". -->
+                            <Region styleClass="stat-icon, stat-icon-navy"/>
+                            <!-- Label: shows read only text; text "Equipment"; CSS style "stat-label". -->
+                            <Label maxWidth="1.7976931348623157E308" styleClass="stat-label"
+                                   text="Equipment" textOverrun="ELLIPSIS"/>
+                        </children>
+                    </HBox>
+                    <!-- Label: shows read only text; text "0"; controller field "totalEquipmentLabel". -->
+                    <Label fx:id="totalEquipmentLabel" styleClass="stat-value" text="0"/>
+                </children>
+            </VBox>
+            <!-- VBox: layout that stacks its children one under another; CSS style "stat-card". -->
+            <VBox maxWidth="1.7976931348623157E308" minWidth="150.0" prefWidth="152.0" spacing="8.0"
+                  styleClass="stat-card">
+                <!-- children: lists the child nodes of this container. -->
+                <children>
+                    <!-- HBox: layout that lines its children up in one horizontal row. -->
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <!-- children: lists the child nodes of this container. -->
+                        <children>
+                            <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "stat-icon, stat-icon-amber". -->
+                            <Region styleClass="stat-icon, stat-icon-amber"/>
+                            <!-- Label: shows read only text; text "Pending"; CSS style "stat-label". -->
+                            <Label maxWidth="1.7976931348623157E308" styleClass="stat-label"
+                                   text="Pending" textOverrun="ELLIPSIS"/>
+                        </children>
+                    </HBox>
+                    <!-- Label: shows read only text; text "0"; controller field "pendingLabel". -->
+                    <Label fx:id="pendingLabel" styleClass="stat-value" text="0"/>
+                </children>
+            </VBox>
+            <!-- VBox: layout that stacks its children one under another; CSS style "stat-card". -->
+            <VBox maxWidth="1.7976931348623157E308" minWidth="150.0" prefWidth="152.0" spacing="8.0"
+                  styleClass="stat-card">
+                <!-- children: lists the child nodes of this container. -->
+                <children>
+                    <!-- HBox: layout that lines its children up in one horizontal row. -->
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <!-- children: lists the child nodes of this container. -->
+                        <children>
+                            <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "stat-icon, stat-icon-green". -->
+                            <Region styleClass="stat-icon, stat-icon-green"/>
+                            <!-- Label: shows read only text; text "Approved"; CSS style "stat-label". -->
+                            <Label maxWidth="1.7976931348623157E308" styleClass="stat-label"
+                                   text="Approved" textOverrun="ELLIPSIS"/>
+                        </children>
+                    </HBox>
+                    <!-- Label: shows read only text; text "0"; controller field "approvedLabel". -->
+                    <Label fx:id="approvedLabel" styleClass="stat-value" text="0"/>
+                </children>
+            </VBox>
+            <!-- VBox: layout that stacks its children one under another; CSS style "stat-card". -->
+            <VBox maxWidth="1.7976931348623157E308" minWidth="150.0" prefWidth="152.0" spacing="8.0"
+                  styleClass="stat-card">
+                <!-- children: lists the child nodes of this container. -->
+                <children>
+                    <!-- HBox: layout that lines its children up in one horizontal row. -->
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <!-- children: lists the child nodes of this container. -->
+                        <children>
+                            <!-- Region: invisible box used for spacing or a CSS drawn shape; CSS style "stat-icon, stat-icon-red". -->
+                            <Region styleClass="stat-icon, stat-icon-red"/>
+                            <!-- Label: shows read only text; text "Rejected"; CSS style "stat-label". -->
+                            <Label maxWidth="1.7976931348623157E308" styleClass="stat-label"
+                                   text="Rejected" textOverrun="ELLIPSIS"/>
+                        </children>
+                    </HBox>
+                    <!-- Label: shows read only text; text "0"; controller field "rejectedLabel". -->
+                    <Label fx:id="rejectedLabel" styleClass="stat-value" text="0"/>
+                </children>
+            </VBox>
+        </children>
+    </FlowPane>
+
+    <!-- HBox: layout that lines its children up in one horizontal row. -->
+    <HBox minHeight="0.0" spacing="18.0" VBox.vgrow="ALWAYS">
+        <!-- children: lists the child nodes of this container. -->
+        <children>
+
+            <!-- VBox: layout that stacks its children one under another; CSS style "card". -->
+            <VBox maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="12.0"
+                  styleClass="card" HBox.hgrow="ALWAYS">
+                <!-- children: lists the child nodes of this container. -->
+                <children>
+                    <!-- Label: shows read only text; text "Recent Reservation Requests"; CSS style "card-title". -->
+                    <Label styleClass="card-title" text="Recent Reservation Requests"/>
+                    <!-- TableView: table that lists rows of data; controller field "recentTable"; CSS style "recent-table". -->
+                    <TableView fx:id="recentTable" minHeight="150.0" prefHeight="240.0" styleClass="recent-table"
+                               VBox.vgrow="ALWAYS">
+                        <!-- columns: lists the columns of the table. -->
+                        <columns>
+                            <!-- TableColumn: one column definition inside a TableView; controller field "recentIdColumn"; CSS style "col-id". -->
+                            <TableColumn fx:id="recentIdColumn" minWidth="70.0" prefWidth="85.0" text="ID"
+                                         styleClass="col-id"/>
+                            <!-- TableColumn: one column definition inside a TableView; controller field "recentUserColumn". -->
+                            <TableColumn fx:id="recentUserColumn" prefWidth="155.0" text="User"/>
+                            <!-- TableColumn: one column definition inside a TableView; controller field "recentResourceColumn". -->
+                            <TableColumn fx:id="recentResourceColumn" prefWidth="120.0" text="Classroom / Equipment"/>
+                            <!-- TableColumn: one column definition inside a TableView; controller field "recentScheduleColumn". -->
+                            <TableColumn fx:id="recentScheduleColumn" prefWidth="190.0" text="Schedule"/>
+                            <!-- TableColumn: one column definition inside a TableView; controller field "recentStatusColumn"; CSS style "col-status". -->
+                            <TableColumn fx:id="recentStatusColumn" minWidth="95.0" prefWidth="105.0" text="Status"
+                                         styleClass="col-status"/>
+                        </columns>
+                        <!-- columnResizePolicy: tells the table how the columns share the width. -->
+                        <columnResizePolicy>
+                            <!-- TableView: table that lists rows of data. -->
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                    </TableView>
+                </children>
+            </VBox>
+
+            <!-- VBox: layout that stacks its children one under another; CSS style "card". -->
+            <VBox maxHeight="-Infinity" maxWidth="320.0" minWidth="280.0" prefWidth="300.0"
+                  spacing="12.0" styleClass="card">
+                <!-- children: lists the child nodes of this container. -->
+                <children>
+                    <!-- Label: shows read only text; text "Quick Management Actions"; CSS style "card-title". -->
+                    <Label styleClass="card-title" text="Quick Management Actions"/>
+                    <!-- ScrollPane: scrollable area that shows scrollbars when content is larger; CSS style "card-scroll". -->
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="card-scroll"
+                                VBox.vgrow="ALWAYS">
+                        <!-- content: sets the node shown inside the control. -->
+                        <content>
+                            <!-- VBox: layout that stacks its children one under another. -->
+                            <VBox spacing="8.0">
+                    <!-- Button: clickable button that runs a handler; text "+ Add Classroom"; runs handleAddClassroom() when used. -->
+                    <Button maxWidth="1.7976931348623157E308" minHeight="38.0"
+                            mnemonicParsing="false" onAction="#handleAddClassroom"
+                            styleClass="primary-button" text="+ Add Classroom"/>
+                    <!-- Button: clickable button that runs a handler; text "+ Add Equipment"; runs handleAddEquipment() when used. -->
+                    <Button maxWidth="1.7976931348623157E308" minHeight="38.0"
+                            mnemonicParsing="false" onAction="#handleAddEquipment"
+                            styleClass="primary-button" text="+ Add Equipment"/>
+                    <!-- Button: clickable button that runs a handler; text "Review Pending Requests"; runs handleReviewPending() when used. -->
+                    <Button maxWidth="1.7976931348623157E308" minHeight="38.0"
+                            mnemonicParsing="false" onAction="#handleReviewPending"
+                            styleClass="secondary-button" text="Review Pending Requests"/>
+                    <!-- Button: clickable button that runs a handler; text "Manage Users"; runs handleManageUsers() when used. -->
+                    <Button maxWidth="1.7976931348623157E308" minHeight="38.0"
+                            mnemonicParsing="false" onAction="#handleManageUsers"
+                            styleClass="secondary-button" text="Manage Users"/>
+                    <!-- Label: shows read only text; controller field "statusLabel"; CSS style "hint-text". -->
+                    <Label fx:id="statusLabel" maxWidth="1.7976931348623157E308" styleClass="hint-text"
+                           text="" wrapText="true"/>
+                            </VBox>
+                        </content>
+                    </ScrollPane>
+                </children>
+            </VBox>
+        </children>
+    </HBox>
+</VBox>

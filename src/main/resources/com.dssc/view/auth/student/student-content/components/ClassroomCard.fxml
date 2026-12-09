@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- VBox: layout that stacks its children one under another; controller class com.dssc.controller.auth.student.ClassroomCardController; controller field "classroomCard". -->
+<VBox fx:id="classroomCard"
+      spacing="0.0"
+      minWidth="270.0"
+      prefWidth="290.0"
+      maxWidth="380.0"
+      styleClass="item-card"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.dssc.controller.auth.student.ClassroomCardController">
+
+    <!-- children: lists the child nodes of this container. -->
+    <children>
+
+        <!-- StackPane: layout that layers its children on top of each other; controller field "classroomImage"; CSS style "room-image". -->
+        <StackPane fx:id="classroomImage"
+                   maxWidth="Infinity"
+                   minHeight="130.0"
+                   prefHeight="150.0"
+                   maxHeight="170.0"
+                   styleClass="room-image">
+
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+
+                <!-- ImageView: node that shows an image; controller field "classroomImageView". -->
+                <ImageView fx:id="classroomImageView"
+                           fitWidth="300.0"
+                           fitHeight="150.0"
+                           preserveRatio="false"
+                           smooth="true"/>
+
+                <!-- Label: shows read only text; text "No Image"; controller field "classroomNoImageLabel". -->
+                <Label fx:id="classroomNoImageLabel"
+                       text="No Image"
+                       styleClass="no-image-label"/>
+
+            </children>
+        </StackPane>
+
+        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-title-row". -->
+        <HBox alignment="CENTER_LEFT"
+              spacing="8.0"
+              styleClass="item-title-row">
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+                <!-- Label: shows read only text; text "Classroom Name"; controller field "classroomNameLabel". -->
+                <Label fx:id="classroomNameLabel"
+                       styleClass="item-title"
+                       text="Classroom Name"
+                       maxWidth="Infinity"
+                       textOverrun="ELLIPSIS"/>
+
+                <!-- Region: invisible box used for spacing or a CSS drawn shape. -->
+                <Region HBox.hgrow="ALWAYS" minWidth="8.0"/>
+
+                <!-- Label: shows read only text; text "CR-000"; controller field "classroomCodeLabel". -->
+                <Label fx:id="classroomCodeLabel"
+                       styleClass="item-code"
+                       text="CR-000"/>
+            </children>
+        </HBox>
+
+        <!-- Label: shows read only text; text "Category | Building | Capacity"; controller field "classroomInfoLabel". -->
+        <Label fx:id="classroomInfoLabel"
+               styleClass="item-subtitle"
+               text="Category | Building | Capacity"
+               maxWidth="Infinity"
+               wrapText="true"/>
+
+        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-badge-row". -->
+        <HBox styleClass="item-badge-row">
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+                <!-- Label: shows read only text; text "Active"; controller field "classroomStatusLabel". -->
+                <Label fx:id="classroomStatusLabel"
+                       styleClass="status-pill, status-available"
+                       text="Active"/>
+            </children>
+        </HBox>
+
+        <!-- HBox: layout that lines its children up in one horizontal row; CSS style "item-actions". -->
+        <HBox spacing="10.0"
+              styleClass="item-actions">
+            <!-- children: lists the child nodes of this container. -->
+            <children>
+
+                <!-- Button: clickable button that runs a handler; text "View Details"; controller field "viewDetailsButton". -->
+                <Button fx:id="viewDetailsButton"
+                        onAction="#handleViewDetails"
+                        maxWidth="1.7976931348623157E308"
+                        mnemonicParsing="false"
+                        styleClass="btn-outline"
+                        text="View Details"
+                        HBox.hgrow="ALWAYS"/>
+
+                <!-- Button: clickable button that runs a handler; text "Select Classroom"; controller field "selectClassroomButton". -->
+                <Button fx:id="selectClassroomButton"
+                        maxWidth="1.7976931348623157E308"
+                        mnemonicParsing="false"
+                        styleClass="btn-primary"
+                        text="Select Classroom"
+                        onAction="#handleSelectClassroom"
+                        HBox.hgrow="ALWAYS"/>
+
+            </children>
+        </HBox>
+
+    </children>
+</VBox>

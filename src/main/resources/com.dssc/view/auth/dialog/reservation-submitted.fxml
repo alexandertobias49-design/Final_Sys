@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- StackPane: layout that layers its children on top of each other; CSS style "success-overlay". -->
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           styleClass="success-overlay"
+           stylesheets="@../../../css/dialog/reservation-submitted.css">
+
+    <!-- StackPane: layout that layers its children on top of each other; controller field "successCardContainer"; CSS style "success-card-container". -->
+    <StackPane fx:id="successCardContainer"
+               styleClass="success-card-container">
+
+        <!-- VBox: layout that stacks its children one under another; controller field "successCard"; CSS style "success-card". -->
+        <VBox fx:id="successCard"
+              alignment="CENTER"
+              styleClass="success-card">
+
+            <!-- StackPane: layout that layers its children on top of each other; CSS style "success-halo". -->
+            <StackPane styleClass="success-halo">
+                <!-- Label: shows read only text; text "✓"; CSS style "success-icon". -->
+                <Label text="✓"
+                       styleClass="success-icon"/>
+            </StackPane>
+
+            <!-- Label: shows read only text; text "Reservation Submitted!"; CSS style "dialog-title". -->
+            <Label text="Reservation Submitted!"
+                   styleClass="dialog-title"/>
+
+            <!-- Label: shows read only text; text "Your reservation was saved su..."; controller field "reservationMessage". -->
+            <Label fx:id="reservationMessage"
+                   text="Your reservation was saved successfully."
+                   styleClass="dialog-message"
+                   wrapText="true"
+                   alignment="CENTER"/>
+
+            <!-- HBox: layout that lines its children up in one horizontal row; CSS style "status-row". -->
+            <HBox alignment="CENTER"
+                  styleClass="status-row">
+
+                <!-- Label: shows read only text; text "Status:"; CSS style "status-label". -->
+                <Label text="Status:"
+                       styleClass="status-label"/>
+
+                <!-- Label: shows read only text; text "Pending"; CSS style "pending-badge". -->
+                <Label text="Pending"
+                       styleClass="pending-badge"/>
+
+            </HBox>
+
+            <!-- Label: shows read only text; text "Please wait for the admin to ..."; CSS style "admin-note". -->
+            <Label text="Please wait for the admin to review your request."
+                   styleClass="admin-note"
+                   wrapText="true"
+                   alignment="CENTER"/>
+
+            <!-- HBox: layout that lines its children up in one horizontal row; CSS style "dialog-buttons". -->
+            <HBox alignment="CENTER"
+                  styleClass="dialog-buttons">
+
+                <!-- Button: clickable button that runs a handler; text "View My Reservations"; controller field "viewReservationsButton". -->
+                <Button fx:id="viewReservationsButton"
+                        text="View My Reservations"
+                        styleClass="view-reservations-button"/>
+
+                <!-- Button: clickable button that runs a handler; text "Make Another"; controller field "makeAnotherButton". -->
+                <Button fx:id="makeAnotherButton"
+                        text="Make Another"
+                        styleClass="make-another-button"/>
+
+            </HBox>
+
+        </VBox>
+
+        <!-- Button: clickable button that runs a handler; text "×"; controller field "closeSuccessButton". -->
+        <Button fx:id="closeSuccessButton"
+                text="×"
+                styleClass="success-close-button"
+                StackPane.alignment="TOP_RIGHT"/>
+
+    </StackPane>
+
+</StackPane>

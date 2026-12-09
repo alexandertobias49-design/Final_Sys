@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- ScrollPane: scrollable area that shows scrollbars when content is larger; controller class com.dssc.controller.auth.student.ClassroomDetailsController; CSS style "details-scroll". -->
+<ScrollPane fitToWidth="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            styleClass="details-scroll"
+            stylesheets="@/com.dssc/css/student/classroom-details.css"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.dssc.controller.auth.student.ClassroomDetailsController">
+
+    <!-- content: sets the node shown inside the control. -->
+    <content>
+        <!-- VBox: layout that stacks its children one under another; CSS style "details-page". -->
+        <VBox spacing="24.0"
+              styleClass="details-page">
+
+            <!-- HBox: layout that lines its children up in one horizontal row; CSS style "details-card". -->
+            <HBox spacing="30.0"
+                  styleClass="details-card">
+
+                <!-- VBox: layout that stacks its children one under another; CSS style "gallery-section". -->
+                <VBox spacing="12.0"
+                      prefWidth="420.0"
+                      minWidth="320.0"
+                      styleClass="gallery-section">
+
+                    <!-- Label: shows read only text; text "Classroom Image"; CSS style "section-heading". -->
+                    <Label text="Classroom Image"
+                           styleClass="section-heading"/>
+
+                    <!-- VBox: layout that stacks its children one under another; CSS style "image-placeholder". -->
+                    <VBox alignment="CENTER"
+                          minHeight="260.0"
+                          prefHeight="300.0"
+                          styleClass="image-placeholder">
+
+                        <!-- ImageView: node that shows an image; controller field "classroomImageView". -->
+                        <ImageView fx:id="classroomImageView"
+                                   fitWidth="380.0"
+                                   fitHeight="280.0"
+                                   preserveRatio="true"
+                                   smooth="true"/>
+
+                        <!-- Label: shows read only text; text "No Image"; controller field "classroomNoImageLabel". -->
+                        <Label fx:id="classroomNoImageLabel"
+                               text="No Image"
+                               styleClass="no-image-label"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <!-- VBox: layout that stacks its children one under another; CSS style "classroom-information". -->
+                <VBox spacing="12.0"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="classroom-information">
+
+                    <!-- Label: shows read only text; text "Classroom Name"; controller field "classroomNameLabel". -->
+                    <Label fx:id="classroomNameLabel"
+                           text="Classroom Name"
+                           styleClass="classroom-title"/>
+
+                    <!-- Label: shows read only text; text "Classroom Code • Category"; controller field "classroomMetaLabel". -->
+                    <Label fx:id="classroomMetaLabel"
+                           text="Classroom Code • Category"
+                           styleClass="classroom-meta"/>
+
+                    <!-- Label: shows read only text; text "Status"; controller field "classroomStatusLabel". -->
+                    <Label fx:id="classroomStatusLabel"
+                           text="Status"
+                           styleClass="status-badge"/>
+
+                    <!-- Label: shows read only text; text "Description"; CSS style "section-heading". -->
+                    <Label text="Description"
+                           styleClass="section-heading">
+
+                        <!-- VBox.margin: extra space around this child inside its VBox. -->
+                        <VBox.margin>
+                            <!-- Insets: space amounts for top, right, bottom and left. -->
+                            <Insets top="18.0"/>
+                        </VBox.margin>
+
+                    </Label>
+
+                    <!-- Label: shows read only text; text "Classroom description will ap..."; controller field "classroomDescriptionLabel". -->
+                    <Label fx:id="classroomDescriptionLabel"
+                           text="Classroom description will appear here."
+                           wrapText="true"
+                           styleClass="description-text"/>
+
+                    <!-- HBox: layout that lines its children up in one horizontal row; CSS style "information-boxes". -->
+                    <HBox spacing="16.0"
+                          styleClass="information-boxes">
+
+                        <!-- VBox: layout that stacks its children one under another; CSS style "information-box". -->
+                        <VBox spacing="8.0"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="information-box">
+
+                            <!-- Label: shows read only text; text "Capacity"; CSS style "information-label". -->
+                            <Label text="Capacity"
+                                   styleClass="information-label"/>
+
+                            <!-- Label: shows read only text; text "0"; controller field "classroomCapacityLabel". -->
+                            <Label fx:id="classroomCapacityLabel"
+                                   text="0"
+                                   styleClass="information-value"/>
+
+                        </VBox>
+
+                        <!-- VBox: layout that stacks its children one under another; CSS style "information-box". -->
+                        <VBox spacing="8.0"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="information-box">
+
+                            <!-- Label: shows read only text; text "Location"; CSS style "information-label". -->
+                            <Label text="Location"
+                                   styleClass="information-label"/>
+
+                            <!-- Label: shows read only text; text "Location"; controller field "classroomLocationLabel". -->
+                            <Label fx:id="classroomLocationLabel"
+                                   text="Location"
+                                   styleClass="information-value"/>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- HBox: layout that lines its children up in one horizontal row. -->
+                    <HBox spacing="12.0">
+
+                        <!-- children: lists the child nodes of this container. -->
+                        <children>
+
+                            <!-- Button: clickable button that runs a handler; text "Select Classroom"; controller field "selectClassroomButton". -->
+                            <Button fx:id="selectClassroomButton"
+                                    text="Select Classroom"
+                                    maxWidth="1.7976931348623157E308"
+                                    HBox.hgrow="ALWAYS"
+                                    styleClass="select-button"
+                                    onAction="#handleSelectClassroom"/>
+
+                            <!-- Button: clickable button that runs a handler; text "Back"; controller field "backButton". -->
+                            <Button fx:id="backButton"
+                                    text="Back"
+                                    onAction="#handleBack"
+                                    prefWidth="130.0"
+                                    styleClass="back-button"/>
+
+                        </children>
+
+                        <!-- VBox.margin: extra space around this child inside its VBox. -->
+                        <VBox.margin>
+                            <!-- Insets: space amounts for top, right, bottom and left. -->
+                            <Insets top="25.0"/>
+                        </VBox.margin>
+
+                    </HBox>
+
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+    </content>
+
+</ScrollPane>
