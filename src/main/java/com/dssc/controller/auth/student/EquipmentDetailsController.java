@@ -119,6 +119,10 @@ public class EquipmentDetailsController {
         equipmentStatusLabel.setText(statusText);
 
         updateStatusStyle(statusText);
+
+        // Same rule as the equipment card: no stock or inactive means
+        // the item cannot be added to a reservation.
+        addToReservationButton.setDisable(unavailable);
     }
 
     // Load equipment image or show fallback
@@ -173,6 +177,11 @@ public class EquipmentDetailsController {
     private void handleAddToReservation() {
 
         if (dashboardController == null || currentEquipment == null) {
+            return;
+        }
+
+        // Unavailable equipment can never be added.
+        if (addToReservationButton.isDisable()) {
             return;
         }
 
